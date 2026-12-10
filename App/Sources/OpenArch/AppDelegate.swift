@@ -240,14 +240,38 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// asks it to quit. A page's own DevTools connection tells it, then Chrome
     /// quits as usual (pages close without "Leave site?", as OpenArch closes
     /// tabs anyway).
+    ///
+    /// Should Chrome not take it, OpenArch must not stay behind half quit:
+    /// the library no longer saves, and every later ⌘Q or "Neu starten" is
+    /// turned away as a quit already under way. So a page that cannot pass
+    /// it on hands over to a blank page, and when OpenArch is still running
+    /// after |quitDeadline| seconds it ends itself. The library was saved
+    /// as the quit began, and the updater only waits for the process to end.
     private func releaseChromeForQuit() {
         log("quitting")
+        after(Self.quitDeadline) {
+            log("Chrome did not quit within \(Self.quitDeadline) s; OpenArch ends itself")
+            // What would have been saved at willTerminate, which never comes.
+            ShortTitles.shared.save()
+            _exit(0)
+        }
         let loaded = browsers.lazy.flatMap(\.allTabs).compactMap { $0.pane as? OACPane }.first { $0.isLoaded }
-        if let loaded {
-            loaded.callDevToolsMethod("Browser.close", params: [:], completion: nil)
+        guard let loaded else {
+            // No page is open (every tab asleep): a blank one, only for this.
+            closeChromeFromBlankPage()
             return
         }
-        // No page is open (every tab asleep): a blank one, only for this.
+        loaded.callDevToolsMethod("Browser.close", params: [:]) { [weak self] result in
+            if result == nil { self?.closeChromeFromBlankPage() }
+        }
+    }
+
+    /// How long a quit may take before OpenArch ends itself.
+    static let quitDeadline: Double = 15
+
+    private func closeChromeFromBlankPage() {
+        guard quitHelperPage == nil else { return }
+        log("asking Chrome to quit from a blank page")
         let page = OACPane(profile: OACProfile.default, url: "about:blank")
         page.load()
         page.callDevToolsMethod("Browser.close", params: [:], completion: nil)
