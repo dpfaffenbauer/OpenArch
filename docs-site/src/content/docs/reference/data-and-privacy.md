@@ -56,7 +56,6 @@ These are the only things OpenArch itself sends. Each row says what goes where, 
 | A Spotify track's audio and its cover | Spotify's servers, fetched by OpenArch's helper instead of the page | While a track plays with [Streaming services in Chromium](/browsing/protected-media/#streaming-services-in-chromium) on | **Settings › Allgemein › Geschützte Inhalte › Streamingdienste in Chromium abspielen** (off unless you turn it on) |
 | The style sheets, fonts and images of Netflix's or Disney+'s player | The service's servers, fetched once more by Safari's engine, without cookies, for the copy of the player's controls | While a film plays with that setting on | The same setting |
 | What the AI features give Claude | Anthropic, through Claude Code on your Mac | When you use them | Don't use them; see [How OpenArch talks to Claude](/ai/how-it-works/) |
-| A question for Claude or ChatGPT on the web | claude.ai or chatgpt.com, in the address | When you choose it in the command bar | See [Claude and ChatGPT on the web](/ai/web-chats/) |
 
 ## What stays on your Mac
 

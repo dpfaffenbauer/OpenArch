@@ -63,7 +63,6 @@ export default defineConfig({
             'ai/tidy-tabs',
             'ai/agent-chats',
             'ai/ai-control',
-            'ai/web-chats',
           ],
         },
         {

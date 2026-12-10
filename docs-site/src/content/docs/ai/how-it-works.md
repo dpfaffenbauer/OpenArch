@@ -3,12 +3,7 @@ title: "How OpenArch talks to Claude"
 description: "OpenArch has no AI of its own and no API key: it runs Claude Code on your Mac, on your own login. What it starts, what Claude gets and where it all ends up."
 ---
 
-OpenArch contains no language model, and it holds no API key. Its AI features take one of two routes:
-
-- **Claude Code on your Mac.** [Chat with the page](/ai/page-chat/), [skills](/ai/skills/), the [Morning Brief](/ai/morning-brief/), [tidying tabs](/ai/tidy-tabs/) and [agent chats](/ai/agent-chats/) start the `claude` command line tool in the background and read its answers. Claude Code runs on your login, the same one it uses in Terminal, and the usage counts against your Claude plan.
-- **Claude or ChatGPT on the web.** A question typed into the command bar can open a new chat on claude.ai or chatgpt.com in a tab, where you are signed in already. That route is a web page like any other; see [Claude and ChatGPT on the web](/ai/web-chats/).
-
-The rest of this page is about the first route.
+OpenArch contains no language model, and it holds no API key. [Chat with the page](/ai/page-chat/), [skills](/ai/skills/), the [Morning Brief](/ai/morning-brief/), [tidying tabs](/ai/tidy-tabs/) and [agent chats](/ai/agent-chats/) start the `claude` command line tool on your Mac in the background and read its answers. Claude Code runs on your login, the same one it uses in Terminal, and the usage counts against your Claude plan.
 
 ## What you need
 

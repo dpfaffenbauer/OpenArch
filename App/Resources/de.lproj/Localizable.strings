@@ -17,7 +17,6 @@
 "%@ beenden?" = "%@ beenden?";
 "%@ durchsuchen" = "%@ durchsuchen";
 "%@ durchsuchen …" = "%@ durchsuchen …";
-"%@ fragen" = "%@ fragen";
 "%@ gehörte zu „%@“ und gilt jetzt hier." = "%@ gehörte zu „%@“ und gilt jetzt hier.";
 "%@ in %@. Dein Browserfenster wartet." = "%@ in %@. Dein Browserfenster wartet.";
 "%@ ist bereit" = "%@ ist bereit";
@@ -252,7 +251,6 @@
 "Claude bekommt Adresse, Titel und Text der Seite. Markierter Text wird zum Fokus, mit @ nimmst du weitere Tabs dazu. Läuft mit deinem Claude-Login, ohne API-Schlüssel." = "Claude bekommt Adresse, Titel und Text der Seite. Markierter Text wird zum Fokus, mit @ nimmst du weitere Tabs dazu. Läuft mit deinem Claude-Login, ohne API-Schlüssel.";
 "Claude denkt nach …" = "Claude denkt nach …";
 "Claude sortiert %lld Tabs …" = "Claude sortiert %lld Tabs …";
-"Claude öffnet claude.ai, ChatGPT öffnet chatgpt.com." = "Claude öffnet claude.ai, ChatGPT öffnet chatgpt.com.";
 "Comic Sans MS" = "Comic Sans MS";
 "Connectors" = "Connectors";
 "Cookies und gespeicherte Daten dieser Website löschen?" = "Cookies und gespeicherte Daten dieser Website löschen?";
@@ -361,7 +359,6 @@
 "Ein Ordner mit je einem Web-Store-Link pro Extension, falls du sie lieber neu installierst." = "Ein Ordner mit je einem Web-Store-Link pro Extension, falls du sie lieber neu installierst.";
 "Ein Profil hält Logins, Cookies, Verlauf, Passwörter und Extensions getrennt, etwa für ein zweites Google-Konto. Welches Profil ein Space nutzt, stellst du im Space ein (Doppelklick auf seinen Namen)." = "Ein Profil hält Logins, Cookies, Verlauf, Passwörter und Extensions getrennt, etwa für ein zweites Google-Konto. Welches Profil ein Space nutzt, stellst du im Space ein (Doppelklick auf seinen Namen).";
 "Ein Profil mit diesem Namen gibt es schon." = "Ein Profil mit diesem Namen gibt es schon.";
-"Ein Satz oder eine Frage in der Befehlsleiste (⌘T) öffnet mit Enter einen neuen Chat, mit deinem Login dort und damit deinem Abo, ganz ohne API-Schlüssel. Kurze Suchen bleiben bei der Suchmaschine, der Chat steht eine Zeile darunter." = "Ein Satz oder eine Frage in der Befehlsleiste (⌘T) öffnet mit Enter einen neuen Chat, mit deinem Login dort und damit deinem Abo, ganz ohne API-Schlüssel. Kurze Suchen bleiben bei der Suchmaschine, der Chat steht eine Zeile darunter.";
 "Ein Teil von OpenArch ist abgestürzt" = "Ein Teil von OpenArch ist abgestürzt";
 "Ein laufendes Video mit Ton spielt in einem kleinen Fenster weiter, wenn du den Tab verlässt." = "Ein laufendes Video mit Ton spielt in einem kleinen Fenster weiter, wenn du den Tab verlässt.";
 "Eine Farbe pro Space, und hell oder dunkel für Seiten und Fenster. Das Fenster dahinter zeigt es sofort." = "Eine Farbe pro Space, und hell oder dunkel für Seiten und Fenster. Das Fenster dahinter zeigt es sofort.";
@@ -415,8 +412,6 @@
 "Frag zu dieser Seite … (@ für Tabs)" = "Frag zu dieser Seite … (@ für Tabs)";
 "Frag zur Auswahl …" = "Frag zur Auswahl …";
 "Fragen" = "Fragen";
-"Fragen an" = "Fragen an";
-"Fragen in der Befehlsleiste" = "Fragen in der Befehlsleiste";
 "Futura" = "Futura";
 "Füge einen OpenArch-Link ein (https://openarch.app/s/#…)." = "Füge einen OpenArch-Link ein (https://openarch.app/s/#…).";
 "Für Claude Code, Playwright oder Puppeteer: Seiten öffnen, klicken, Formulare ausfüllen, Screenshots, Konsole und Netzwerk." = "Für Claude Code, Playwright oder Puppeteer: Seiten öffnen, klicken, Formulare ausfüllen, Screenshots, Konsole und Netzwerk.";

@@ -410,8 +410,6 @@ struct Settings: Codable, Equatable {
     /// Links from pinned tabs and favorites to other sites, and ⇧-clicks on
     /// any link, open in Peek.
     var peek = true
-    /// Where the command bar sends a question.
-    var askAI = AIChat.claude
     /// Minutes after which a tab nobody looks at goes to sleep (its page is
     /// closed until you come back to it); 0 = never.
     var sleepAfterMinutes = 120
@@ -512,7 +510,6 @@ struct Settings: Codable, Equatable {
             ?? defaults.pictureInPictureExceptions
         pictureInPictureFrame = try container.decodeIfPresent(CGRect.self, forKey: .pictureInPictureFrame)
         peek = try container.decodeIfPresent(Bool.self, forKey: .peek) ?? defaults.peek
-        askAI = try container.decodeIfPresent(AIChat.self, forKey: .askAI) ?? defaults.askAI
         sleepAfterMinutes = try container.decodeIfPresent(Int.self, forKey: .sleepAfterMinutes) ?? defaults.sleepAfterMinutes
         keepChatSitesAwake = try container.decodeIfPresent(Bool.self, forKey: .keepChatSitesAwake) ?? defaults.keepChatSitesAwake
         keepAwakeSites = try container.decodeIfPresent([String].self, forKey: .keepAwakeSites) ?? defaults.keepAwakeSites
@@ -648,38 +645,6 @@ struct SiteSearch: Codable, Equatable, Identifiable {
         SiteSearch(name: "ChatGPT", keyword: "gpt", url: "https://chatgpt.com/?q=%s"),
         SiteSearch(name: "Perplexity", keyword: "pp", url: "https://www.perplexity.ai/search?q=%s"),
     ]
-}
-
-/// The chat a question from the command bar goes to: a new chat on the
-/// site, signed in as you, so it runs on your own subscription. No API key.
-enum AIChat: String, Codable, CaseIterable, Identifiable {
-    case off, claude, chatGPT
-
-    var id: String { rawValue }
-
-    var name: String {
-        switch self {
-        case .off: L("Aus")
-        case .claude: "Claude"
-        case .chatGPT: "ChatGPT"
-        }
-    }
-
-    /// A new chat with |question| in it, or nil when off.
-    func url(for question: String) -> String? {
-        let template = switch self {
-        case .off: ""
-        case .claude: "https://claude.ai/new?q=%s"
-        case .chatGPT: "https://chatgpt.com/?q=%s"
-        }
-        guard !template.isEmpty else { return nil }
-        return SiteSearch(name: name, keyword: "", url: template).url(for: question)
-    }
-
-    /// A sentence or a question rather than a few search words.
-    static func readsLikeQuestion(_ text: String) -> Bool {
-        text.hasSuffix("?") || text.split(whereSeparator: \.isWhitespace).count >= 5
-    }
 }
 
 /// A link rule: links from other apps whose address matches |pattern| open

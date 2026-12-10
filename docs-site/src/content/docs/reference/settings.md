@@ -147,12 +147,6 @@ See [Share folders and spaces](/sharing/share/).
 
 ## KI
 
-### Fragen in der Befehlsleiste
-
-| Setting | What it does | Default |
-| --- | --- | --- |
-| **Fragen an** | Where a sentence or a question typed in the command bar goes, as a new chat on the site, signed in as you: **Claude** (claude.ai), **ChatGPT** (chatgpt.com) or **Aus** (off). See [Claude and ChatGPT on the web](/ai/web-chats/). | Claude |
-
 ### Agents in der Sidebar
 
 | Setting | What it does | Default |

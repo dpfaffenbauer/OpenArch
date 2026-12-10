@@ -634,26 +634,6 @@ private struct TabTitlesSection: View {
     }
 }
 
-/// Questions from the command bar go to a new chat on Claude or ChatGPT,
-/// signed in as you there.
-private struct AskAISection: View {
-    @Bindable var library: Library
-
-    var body: some View {
-        Section(title: "Fragen in der Befehlsleiste",
-                footer: "Ein Satz oder eine Frage in der Befehlsleiste (⌘T) öffnet mit Enter einen neuen Chat, mit deinem Login dort und damit deinem Abo, ganz ohne API-Schlüssel. Kurze Suchen bleiben bei der Suchmaschine, der Chat steht eine Zeile darunter.") {
-            Row(symbol: "bubble.left.and.text.bubble.right", color: .purple, title: "Fragen an",
-                detail: "Claude öffnet claude.ai, ChatGPT öffnet chatgpt.com.", showsDivider: false) {
-                Picker("", selection: $library.settings.askAI) {
-                    ForEach(AIChat.allCases) { Text($0.name).tag($0) }
-                }
-                .labelsHidden().fixedSize()
-            }
-        }
-        .onChange(of: library.settings) { library.setNeedsSave() }
-    }
-}
-
 /// Agent chats: Claude Code in the sidebar, on the login of the claude
 /// command line tool.
 private struct AgentChatsSection: View {
@@ -760,7 +740,6 @@ private struct AIPage: View {
     var body: some View {
         let running = OACEngine.remoteDebuggingPort
         TabTitlesSection(library: app.library)
-        AskAISection(library: app.library)
         AgentChatsSection(library: app.library)
         MorningBriefSection(app: app, library: app.library)
         Section(title: "KI-Steuerung",

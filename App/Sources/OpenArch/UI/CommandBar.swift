@@ -110,7 +110,7 @@ struct CommandResult: Identifiable {
         switch id[..<colon] {
         case "open", "history", "archive":
             return InternalURL.display(value)
-        case "search", "ask", "sitesearch":
+        case "search", "sitesearch":
             return value
         case "tab":
             if case .item(let item) = icon { return InternalURL.display(item.currentURL) }
@@ -332,10 +332,6 @@ final class CommandBarModel {
                                              subtitle: modeVerb, action: { [unowned self] in self.open(url) }))
                 seenURLs.insert(url)
             }
-        } else if let ask = askResult(text) {
-            // A sentence or a question goes to the chat; a few words stay a
-            // search, with the chat one row down.
-            results += AIChat.readsLikeQuestion(text) ? [ask, searchResult(text)] : [searchResult(text), ask]
         } else {
             results.append(searchResult(text))
         }
@@ -419,14 +415,6 @@ final class CommandBarModel {
         case .editURL: L("Öffnen")
         case .newSplit: L("In Split View öffnen")
         }
-    }
-
-    /// A new chat on Claude or ChatGPT with the input as the question.
-    private func askResult(_ text: String) -> CommandResult? {
-        let chat = browser.library.settings.askAI
-        guard let url = chat.url(for: text) else { return nil }
-        return CommandResult(id: "ask:\(text)", icon: .url(url), title: text, subtitle: L("%@ fragen", chat.name),
-                             action: { [unowned self] in self.open(url) })
     }
 
     /// A new agent chat (Claude Code in the sidebar) with the input as its

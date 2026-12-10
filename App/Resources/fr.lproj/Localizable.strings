@@ -17,7 +17,6 @@
 "%@ beenden?" = "Quitter %@ ?";
 "%@ durchsuchen" = "Rechercher sur %@";
 "%@ durchsuchen …" = "Rechercher sur %@…";
-"%@ fragen" = "Demander à %@";
 "%@ gehörte zu „%@“ und gilt jetzt hier." = "%@ appartenait à « %@ » et s’applique désormais ici.";
 "%@ in %@. Dein Browserfenster wartet." = "%@ dans %@. Votre fenêtre de navigateur vous attend.";
 "%@ ist bereit" = "%@ est prêt";
@@ -252,7 +251,6 @@
 "Claude bekommt Adresse, Titel und Text der Seite. Markierter Text wird zum Fokus, mit @ nimmst du weitere Tabs dazu. Läuft mit deinem Claude-Login, ohne API-Schlüssel." = "Claude reçoit l’adresse, le titre et le texte de la page. Le texte sélectionné devient le sujet principal, et @ permet d’ajouter d’autres onglets. Fonctionne avec votre compte Claude, sans clé d’API.";
 "Claude denkt nach …" = "Claude réfléchit…";
 "Claude sortiert %lld Tabs …" = "Claude trie %lld onglets…";
-"Claude öffnet claude.ai, ChatGPT öffnet chatgpt.com." = "Claude ouvre claude.ai, ChatGPT ouvre chatgpt.com.";
 "Comic Sans MS" = "Comic Sans MS";
 "Connectors" = "Connecteurs";
 "Cookies und gespeicherte Daten dieser Website löschen?" = "Supprimer les cookies et les données enregistrées de ce site ?";
@@ -361,7 +359,6 @@
 "Ein Ordner mit je einem Web-Store-Link pro Extension, falls du sie lieber neu installierst." = "Un dossier avec un lien vers le Web Store pour chaque extension, si vous préférez les réinstaller.";
 "Ein Profil hält Logins, Cookies, Verlauf, Passwörter und Extensions getrennt, etwa für ein zweites Google-Konto. Welches Profil ein Space nutzt, stellst du im Space ein (Doppelklick auf seinen Namen)." = "Un profil sépare les connexions, les cookies, l’historique, les mots de passe et les extensions, par exemple pour un deuxième compte Google. Le profil utilisé par un Space se choisit dans le Space (double-cliquez sur son nom).";
 "Ein Profil mit diesem Namen gibt es schon." = "Un profil portant ce nom existe déjà.";
-"Ein Satz oder eine Frage in der Befehlsleiste (⌘T) öffnet mit Enter einen neuen Chat, mit deinem Login dort und damit deinem Abo, ganz ohne API-Schlüssel. Kurze Suchen bleiben bei der Suchmaschine, der Chat steht eine Zeile darunter." = "Une phrase ou une question dans la barre de commandes (⌘T) ouvre une nouvelle discussion avec Entrée, avec votre connexion sur ce site et donc votre abonnement, sans aucune clé d’API. Les recherches courtes restent sur le moteur de recherche, la discussion est proposée une ligne en dessous.";
 "Ein Teil von OpenArch ist abgestürzt" = "Une partie d’OpenArch a planté";
 "Ein laufendes Video mit Ton spielt in einem kleinen Fenster weiter, wenn du den Tab verlässt." = "Une vidéo en cours de lecture avec du son continue dans une petite fenêtre quand vous quittez l’onglet.";
 "Eine Farbe pro Space, und hell oder dunkel für Seiten und Fenster. Das Fenster dahinter zeigt es sofort." = "Une couleur par Space, et un mode clair ou sombre pour les pages et les fenêtres. La fenêtre à l’arrière-plan l’affiche aussitôt.";
@@ -415,8 +412,6 @@
 "Frag zu dieser Seite … (@ für Tabs)" = "Poser une question sur cette page… (@ pour les onglets)";
 "Frag zur Auswahl …" = "Poser une question sur la sélection…";
 "Fragen" = "Demander";
-"Fragen an" = "Poser les questions à";
-"Fragen in der Befehlsleiste" = "Questions dans la barre de commandes";
 "Futura" = "Futura";
 "Füge einen OpenArch-Link ein (https://openarch.app/s/#…)." = "Collez un lien OpenArch (https://openarch.app/s/#…).";
 "Für Claude Code, Playwright oder Puppeteer: Seiten öffnen, klicken, Formulare ausfüllen, Screenshots, Konsole und Netzwerk." = "Pour Claude Code, Playwright ou Puppeteer : ouvrir des pages, cliquer, remplir des formulaires, captures d’écran, console et réseau.";
