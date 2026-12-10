@@ -133,6 +133,7 @@ address such as `github.com` (with its subdomains), `*.atlassian.net` or
 | Setting | What it does | Default |
 | --- | --- | --- |
 | **In Little OpenArch öffnen** | Off: links from Mail, Slack and other apps open as a new tab in the window. On: they open in a small window, from which one click brings them into a space. See [Windows](/browsing/windows/). | Off |
+| **Little OpenArch aus jeder App** | <kbd>⌥⌘N</kbd> (or your own shortcut for it) opens Little OpenArch while another app is in front, too. | On |
 | **Standardbrowser** | As under **Allgemein**. | |
 
 ## Teilen

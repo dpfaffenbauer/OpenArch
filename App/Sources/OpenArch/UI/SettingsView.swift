@@ -545,6 +545,10 @@ private struct LinksPage: View {
                 detail: "Aus: Links aus Mail, Slack & Co. öffnen als neuer Tab im Fenster. An: in einem kleinen Fenster, aus dem du sie mit einem Klick in einen Space holst.") {
                 Toggle("", isOn: $library.settings.linksInLittleOpenArch).labelsHidden().toggleStyle(.switch)
             }
+            Row(symbol: "command", color: .pink, title: "Little OpenArch aus jeder App",
+                detail: "⌥⌘N öffnet ein Little-OpenArch-Fenster auch, wenn gerade eine andere App vorne ist. Das Kürzel änderst du unter Tastatur.") {
+                Toggle("", isOn: $library.settings.littleOpenArchEverywhere).labelsHidden().toggleStyle(.switch)
+            }
             Row(symbol: "arrow.right.square", color: .teal, title: "Zu offenem Tab wechseln",
                 detail: "Ist die Adresse schon in einem Tab offen, wechselt OpenArch dorthin, statt sie noch einmal zu öffnen.") {
                 Toggle("", isOn: $library.settings.linksToOpenTab).labelsHidden().toggleStyle(.switch)

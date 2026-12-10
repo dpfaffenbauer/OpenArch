@@ -2165,6 +2165,10 @@ final class SelfTest {
               let little = LittleOpenArchWindowController.show(url: "https://example.com/little", app: app) else {
             return expect(false, "Little OpenArch opens")
         }
+        // Its shortcut works from other apps too: the menu's key has a key
+        // code on this keyboard layout, for the system-wide hotkey.
+        expect(LittleOpenArchHotKey.keyCode(for: "n") != nil && app.library.settings.littleOpenArchEverywhere,
+               "Little OpenArch's shortcut has a key code for the hotkey in other apps")
         // A Ctrl-click opens the link in the space, a plain click stays here.
         let ctrlLink = "https://example.com/little-ctrl-click"
         let opened = little.openInSpace(ctrlLink, modifiers: [.control])

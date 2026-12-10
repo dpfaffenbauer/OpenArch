@@ -562,6 +562,7 @@
 "Links von %@ immer in „%@“ öffnen" = "Always open links from %@ in “%@”";
 "Links wie in Arc, oder rechts. Gilt für alle Fenster; die Ampel bleibt oben links." = "On the left like in Arc, or on the right. Applies to all windows; the window controls stay at the top left.";
 "Little OpenArch" = "Little OpenArch";
+"Little OpenArch aus jeder App" = "Little OpenArch from Any App";
 "Logins" = "Logins";
 "Logins aus Arc" = "Logins from Arc";
 "Logins und Passwörter" = "Logins and passwords";
@@ -1060,3 +1061,4 @@
 "„Neuer Agent-Chat“ im Plus-Menü der Sidebar, in der Befehlsleiste (⌘T) und unter Ablage." = "“New Agent Chat” in the sidebar's plus menu, in the command bar (⌘T), and under File.";
 "⌘T" = "⌘T";
 "⌘T öffnet einen Tab, ⌘S blendet die Sidebar aus, ⌃1–9 wechselt den Space. Einstellungen › Allgemein zeigt diese Einführung noch einmal." = "⌘T opens a tab, ⌘S hides the sidebar, ⌃1–9 switches Spaces. Settings › General shows this introduction again.";
+"⌥⌘N öffnet ein Little-OpenArch-Fenster auch, wenn gerade eine andere App vorne ist. Das Kürzel änderst du unter Tastatur." = "⌥⌘N opens a Little OpenArch window even while another app is in front. Change the shortcut under Keyboard.";

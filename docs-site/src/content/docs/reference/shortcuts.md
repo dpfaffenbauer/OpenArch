@@ -140,7 +140,7 @@ Right after "Tabs mit KI aufräumen", while its message shows,
 | --- | --- | --- |
 | <kbd>⌘N</kbd> | **Neues Fenster** | Another window on the same spaces and tabs. |
 | <kbd>⇧⌘N</kbd> | **Neues privates Fenster** | A private window, with no history. |
-| <kbd>⌥⌘N</kbd> | **Neues Little-OpenArch-Fenster** | A small window for a quick link. In it, <kbd>⌘L</kbd> edits its address and <kbd>⌘W</kbd> closes it. |
+| <kbd>⌥⌘N</kbd> | **Neues Little-OpenArch-Fenster** | A small window for a quick link. Works in other apps too. In it, <kbd>⌘L</kbd> edits its address and <kbd>⌘W</kbd> closes it. |
 | <kbd>⇧⌘W</kbd> | **Fenster schließen** | Closes the window. |
 | – | **Geschlossenes Fenster wieder öffnen** | Brings back the last closed window, tabs and all. |
 | <kbd>⌘M</kbd> | **Minimieren** | Minimizes the window. |

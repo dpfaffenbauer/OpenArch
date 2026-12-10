@@ -562,6 +562,7 @@
 "Links von %@ immer in „%@“ öffnen" = "Toujours ouvrir les liens de %@ dans « %@ »";
 "Links wie in Arc, oder rechts. Gilt für alle Fenster; die Ampel bleibt oben links." = "À gauche comme dans Arc, ou à droite. S’applique à toutes les fenêtres ; les boutons de fenêtre restent en haut à gauche.";
 "Little OpenArch" = "Little OpenArch";
+"Little OpenArch aus jeder App" = "Little OpenArch depuis n’importe quelle app";
 "Logins" = "Connexions";
 "Logins aus Arc" = "Connexions d’Arc";
 "Logins und Passwörter" = "Connexions et mots de passe";
@@ -1060,3 +1061,4 @@
 "„Neuer Agent-Chat“ im Plus-Menü der Sidebar, in der Befehlsleiste (⌘T) und unter Ablage." = "« Nouvelle discussion avec un agent » dans le menu + de la barre latérale, dans la barre de commandes (⌘T) et dans le menu Fichier.";
 "⌘T" = "⌘T";
 "⌘T öffnet einen Tab, ⌘S blendet die Sidebar aus, ⌃1–9 wechselt den Space. Einstellungen › Allgemein zeigt diese Einführung noch einmal." = "⌘T ouvre un onglet, ⌘S masque la barre latérale, ⌃1–9 change de Space. Réglages › Général affiche de nouveau cette introduction.";
+"⌥⌘N öffnet ein Little-OpenArch-Fenster auch, wenn gerade eine andere App vorne ist. Das Kürzel änderst du unter Tastatur." = "⌥⌘N ouvre une fenêtre Little OpenArch même lorsqu’une autre app est au premier plan. Modifiez le raccourci sous Clavier.";

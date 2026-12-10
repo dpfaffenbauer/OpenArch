@@ -390,6 +390,8 @@ struct Settings: Codable, Equatable {
     /// instead of a new tab in the window. (A new key: the old one was on by
     /// default, and links now go to the window unless this is chosen.)
     var linksInLittleOpenArch = false
+    /// Little OpenArch's shortcut (⌥⌘N) opens it from any app, as in Arc.
+    var littleOpenArchEverywhere = true
     /// A link from another app whose address is already open in a tab
     /// switches to that tab instead of opening it again.
     var linksToOpenTab = true
@@ -501,6 +503,8 @@ struct Settings: Codable, Equatable {
         showSidebarAddress = try container.decodeIfPresent(Bool.self, forKey: .showSidebarAddress) ?? defaults.showSidebarAddress
         sidebarWidth = try container.decodeIfPresent(Double.self, forKey: .sidebarWidth) ?? defaults.sidebarWidth
         linksInLittleOpenArch = try container.decodeIfPresent(Bool.self, forKey: .linksInLittleOpenArch) ?? defaults.linksInLittleOpenArch
+        littleOpenArchEverywhere = try container.decodeIfPresent(Bool.self, forKey: .littleOpenArchEverywhere)
+            ?? defaults.littleOpenArchEverywhere
         linksToOpenTab = try container.decodeIfPresent(Bool.self, forKey: .linksToOpenTab) ?? defaults.linksToOpenTab
         siteSearches = try container.decodeIfPresent([SiteSearch].self, forKey: .siteSearches) ?? defaults.siteSearches
         linkRules = try container.decodeIfPresent([LinkRule].self, forKey: .linkRules) ?? defaults.linkRules

@@ -98,7 +98,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 MainActor.assumeIsolated { self?.showAbout(nil) }
             }
             LiveFolders.shared.start(library)
-            if !selfTest { Sharing.shared.start(library) }
+            if !selfTest {
+                Sharing.shared.start(library)
+                LittleOpenArchHotKey.install(app: self)
+            }
             MorningBrief.shared.start(library)
             ClaudeSessions.shared.start(library)
             Meetings.shared.onReminder = { [weak self] meeting in
@@ -438,6 +441,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc func newLittleOpenArch(_ sender: Any?) {
         LittleOpenArchWindowController.show(url: nil, app: self)
+    }
+
+    /// Little OpenArch's shortcut, pressed while another app is in front:
+    /// only the small window comes forward, not the main window.
+    func openLittleOpenArchFromAnywhere() {
+        guard onboarding == nil else { return NSApp.activate() }
+        if mainBrowser == nil { openWindow(isPrivate: false, showingCommandBar: false) }
+        LittleOpenArchWindowController.show(url: nil, app: self)?.window?.makeKeyAndOrderFront(nil)
+        NSApp.activate()
     }
 
     /// Restarts OpenArch (e.g. after turning on AI control).
