@@ -29,13 +29,16 @@ final class ExtensionChanges {
     }
 }
 
-/// The pinned extensions in the sidebar, below the address (as Arc has
-/// them), while the toolbar above the page, which has them too, is hidden.
-/// A click runs the extension on the page in front; its popup opens at the
-/// pointer.
+/// The pinned extensions in the sidebar while the toolbar above the page,
+/// which has them too, is hidden: inside the address while the pointer is
+/// on it (as Arc has them), or in a row of their own when the sidebar shows
+/// no address. A click runs the extension on the page in front; its popup
+/// opens at the pointer.
 struct SidebarExtensions: View {
     let browser: BrowserWindowController
     let theme: SpaceTheme
+    /// Small, in the address's right end, instead of a row.
+    var inAddress = false
 
     var body: some View {
         let pane = browser.state.activeItem?.kind == .tab ? browser.state.activeItem?.pane as? OACPane : nil
@@ -45,17 +48,17 @@ struct SidebarExtensions: View {
         let _ = browser.state.activeItem?.currentURL
         let pinned = OACPane.panesHaveWindows ? [] : (pane?.extensions ?? []).filter(\.pinned)
         if let pane, !pinned.isEmpty {
-            HStack(spacing: 2) {
+            HStack(spacing: inAddress ? 0 : 2) {
                 ForEach(pinned, id: \.identifier) { info in
-                    SidebarExtensionButton(info: info, theme: theme) {
+                    SidebarExtensionButton(info: info, theme: theme, compact: inAddress) {
                         pane.runExtension(info.identifier, from: NSRect(origin: NSEvent.mouseLocation, size: .zero))
                     } unpin: {
                         pane.setExtension(info.identifier, pinned: false)
                     }
                 }
-                Spacer(minLength: 0)
+                if !inAddress { Spacer(minLength: 0) }
             }
-            .padding(.horizontal, 2)
+            .padding(.horizontal, inAddress ? 0 : 2)
         }
     }
 }
@@ -63,6 +66,7 @@ struct SidebarExtensions: View {
 private struct SidebarExtensionButton: View {
     let info: OACExtensionInfo
     let theme: SpaceTheme
+    var compact = false
     let run: () -> Void
     let unpin: () -> Void
     @State private var hovering = false
@@ -72,9 +76,9 @@ private struct SidebarExtensionButton: View {
             Image(nsImage: info.icon)
                 .resizable()
                 .interpolation(.high)
-                .frame(width: 16, height: 16)
+                .frame(width: compact ? 14 : 16, height: compact ? 14 : 16)
                 .opacity(info.activeOnPage ? 1 : 0.4)
-                .frame(width: IconButton.width, height: 26)
+                .frame(width: compact ? 22 : IconButton.width, height: compact ? 22 : 26)
                 .background(RoundedRectangle(cornerRadius: 6).fill(theme.foreground.opacity(hovering ? 0.1 : 0)))
                 .overlay(alignment: .topTrailing) {
                     if !info.badge.isEmpty {

@@ -70,8 +70,9 @@ struct SidebarView: View {
                 AddressPill(browser: browser, theme: theme)
                     .padding(.bottom, 8)
             }
-            // The toolbar above the page has them while it shows.
-            if !browser.library.settings.showChromeToolbar {
+            // The toolbar above the page has them while it shows, the
+            // address while the sidebar has one.
+            if !browser.library.settings.showChromeToolbar && !browser.library.settings.showSidebarAddress {
                 SidebarExtensions(browser: browser, theme: theme)
                     .padding(.bottom, 6)
             }
@@ -762,6 +763,12 @@ private struct AddressPill: View {
                 .lineLimit(1)
                 .opacity(url == nil ? 0.55 : 0.9)
             Spacer(minLength: 4)
+            // The pinned extensions, while the toolbar above the page,
+            // which has them otherwise, is hidden.
+            if hovering, !browser.library.settings.showChromeToolbar {
+                SidebarExtensions(browser: browser, theme: theme, inAddress: true)
+                    .fixedSize()
+            }
             if hovering, active != nil {
                 Button { browser.copyURL() } label: {
                     Image(systemName: "link").font(.system(size: 11, weight: .semibold))
