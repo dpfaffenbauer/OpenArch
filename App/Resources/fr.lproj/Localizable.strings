@@ -32,6 +32,7 @@
 "%@ · %lld Lesezeichen · %@" = "%@ · %lld signets · %@";
 "%@-Lesezeichen" = "Signets %@";
 "%@-Suche" = "Recherche %@";
+"%@/s" = "%@/s";
 "%@: %lld Cookies (Logins) und %lld Passwörter übernommen.%@" = "%@ : %lld cookies (connexions) et %lld mots de passe importés.%@";
 "%@: %lld Passwörter übernommen%@." = "%@ : %lld mots de passe importés%@.";
 "%@: sie kommen ins Archiv (Bibliothek › Archiv, ⇧⌘T), von wo du sie wieder öffnen kannst. Die Ordner gehen verloren." = "%@ : ils iront dans les archives (Bibliothèque › Archives, ⇧⌘T), d’où vous pourrez les rouvrir. Les dossiers seront perdus.";
@@ -69,6 +70,7 @@
 "%lld schon von einem früheren Import da, nicht doppelt angelegt" = "%lld déjà présents grâce à une importation précédente, non dupliqués";
 "%lld ungelesen" = "%lld non lus";
 "%lld von %lld" = "%lld sur %lld";
+"%lld weitere" = "%lld autres";
 "%lld weitere zeigen" = "Afficher %lld autres";
 "%lld-mal" = "%lld fois";
 "(Binärdatei)" = "(Fichier binaire)";
@@ -225,6 +227,7 @@
 "Browser" = "Navigateur";
 "Browser-Einstellungen" = "Réglages du navigateur";
 "Bänder" = "Bandes";
+"CPU" = "CPU";
 "CSS" = "CSS";
 "Charter" = "Charter";
 "Chat löschen" = "Supprimer la discussion";
@@ -315,6 +318,7 @@
 "Die Library.json dieser Sicherung lässt sich nicht lesen." = "Le fichier Library.json de cette sauvegarde est illisible.";
 "Die Namen macht Apples Modell auf diesem Mac. Es bekommt nur den Titel ohne Zähler und E-Mail-Adressen und den Host der Seite, nie ihren Inhalt, den Verlauf oder den Rest der Adresse. Umbenannte Tabs, Favoriten, Ordner, Splits und private Fenster bleiben, wie sie sind. Ausschalten löscht die Namen." = "Les noms sont générés par le modèle d’Apple sur ce Mac. Il ne reçoit que le titre, sans compteurs ni adresses e-mail, et l’hôte de la page, jamais son contenu, l’historique ou le reste de l’adresse. Les onglets, favoris, dossiers, splits et fenêtres privées renommés restent tels quels. La désactivation supprime les noms.";
 "Die Schritte vom ersten Start noch einmal: Import aus Arc, Konten, Farben, Standardbrowser." = "Refaire les étapes du premier démarrage : import depuis Arc, comptes, couleurs, navigateur par défaut.";
+"Die Seite wurde beendet" = "La page a été arrêtée";
 "Die Spaces, die du mitnehmen willst. Arc selbst bleibt, wie es ist." = "Les Spaces que vous souhaitez emporter. Arc lui-même reste tel quel.";
 "Die Sprache von OpenArch. „System“ folgt macOS und nimmt Englisch, wenn macOS eine Sprache wählt, die OpenArch nicht hat. Die Änderung gilt nach einem Neustart." = "La langue d’OpenArch. « Système » suit macOS et utilise l’anglais si macOS choisit une langue qu’OpenArch ne propose pas. La modification s’applique après un redémarrage.";
 "Die Stable-Version %@ lässt sich nicht automatisch installieren." = "La version Stable %@ ne peut pas être installée automatiquement.";
@@ -421,6 +425,8 @@
 "Gelöscht; der Link zeigt noch den letzten Stand." = "Supprimé ; le lien affiche toujours la dernière version.";
 "Georgia" = "Georgia";
 "Geprüft %@" = "Vérifié %@";
+"Gesamt: %@ CPU · %@" = "Total : %@ CPU · %@";
+"Gesamten Verlauf anzeigen" = "Afficher tout l’historique";
 "Geschlossenen Tab wieder öffnen" = "Rouvrir l’onglet fermé";
 "Geschlossenen Tab wiederherstellen" = "Restaurer l’onglet fermé";
 "Geschlossenes Fenster wieder öffnen" = "Rouvrir la fenêtre fermée";
@@ -615,6 +621,7 @@
 "Nebeneinander anzeigen" = "Afficher côte à côte";
 "Nein" = "Non";
 "Netflix und Disney+ in Chromium" = "Netflix et Disney+ dans Chromium";
+"Netzwerk" = "Réseau";
 "Neu anfangen" = "Partir de zéro";
 "Neu laden" = "Recharger";
 "Neu laden (⌘R)" = "Recharger (⌘R)";
@@ -745,6 +752,7 @@
 "Profile werden **nicht** zwischen Computern synchronisiert." = "Les profils ne sont **pas** synchronisés entre les ordinateurs.";
 "Profile, Sidebar und Verlauf" = "Profils, barre latérale et historique";
 "Projekt" = "Projet";
+"Prozess beenden" = "Arrêter le processus";
 "QR-Code des Links" = "Code QR du lien";
 "Quellcode auf GitHub" = "Code source sur GitHub";
 "Quelltext anzeigen" = "Afficher le code source";
@@ -816,6 +824,7 @@
 "Spaces verwalten …" = "Gérer les Spaces…";
 "Spaces, Favoriten, Ordner und Tabs, dazu Logins und Cookies, Passwörter, Verlauf, Website-Daten und Extensions. OpenArch startet dafür neu." = "Spaces, favoris, dossiers et onglets, ainsi que les connexions et cookies, mots de passe, historique, données de sites web et extensions. OpenArch redémarre pour cela.";
 "Spaces: " = "Spaces : ";
+"Speicher" = "Mémoire";
 "Spielt" = "Lecture en cours";
 "Split View" = "Split View";
 "Split View aufheben" = "Quitter Split View";
@@ -869,6 +878,7 @@
 "Tabs mit KI aufräumen" = "Ranger les onglets avec l’IA";
 "Tabs unter dem Strich archivieren" = "Archiver les onglets sous la ligne";
 "Tabs, die du so lange nicht angesehen hast, geben ihren Speicher frei und laden neu, wenn du zurückkommst. Tabs mit Ton, ungespeicherten Eingaben oder in einem Anruf bleiben wach." = "Les onglets que vous n’avez pas consultés pendant cette durée libèrent leur mémoire et se rechargent à votre retour. Les onglets qui diffusent du son, contiennent une saisie non enregistrée ou sont en cours d’appel restent actifs.";
+"Task-Manager" = "Gestionnaire de tâches";
 "Tastatur" = "Clavier";
 "Tasten drücken …" = "Appuyez sur les touches…";
 "Teilen" = "Partager";
@@ -1013,6 +1023,8 @@
 "https://github.com/dpfaffenbauer/OpenArch" = "https://github.com/dpfaffenbauer/OpenArch";
 "https://openarch.app/s/#…" = "https://openarch.app/s/#…";
 "https://…?q=%s" = "https://…?q=%s";
+"in %@" = "dans %@";
+"in %@ und %lld weiteren" = "dans %@ et %lld autres";
 "jetzt" = "maintenant";
 "keinem Kürzel" = "aucun raccourci";
 "macOS fragt gleich nach dem Schlüssel von OpenArch" = "macOS va vous demander la clé d’OpenArch";

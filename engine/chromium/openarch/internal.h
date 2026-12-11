@@ -15,6 +15,7 @@
 #import "openarch/include/OACEngine.h"
 #import "openarch/include/OACPane.h"
 #import "openarch/include/OACProfile.h"
+#import "openarch/include/OACTaskManager.h"
 
 class BrowserWindowInterface;
 class Profile;
@@ -82,6 +83,11 @@ BrowserWindowInterface* HiddenBrowserForProfile(Profile* profile);
 // dialogs, focus and bounds), and the page of it the user is in.
 NSWindow* HostWindowForBrowser(BrowserWindowInterface* browser);
 content::WebContents* FocusedContentsForBrowser(BrowserWindowInterface* browser);
+
+// task_manager.mm: the task of the page in |contents| while OACTaskManager
+// runs (-1 otherwise), and the end of measuring when Chrome shuts down.
+int64_t TaskIdForContents(content::WebContents* contents);
+void StopTaskManager();
 
 std::string ToStdString(NSString* string);
 NSString* ToNSString(const std::string& string);

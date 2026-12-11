@@ -226,6 +226,57 @@ final class SelfTest {
             }
             return
         }
+        // --task-manager: the Task-Manager window over a few tabs, to look
+        // at from outside.
+        if CommandLine.arguments.contains("--task-manager") {
+            populate()
+            after(0.5) { self.selectToday() }
+            after(4) {
+                for tab in self.browser.state.space.pinned.allTabs.prefix(4) { self.browser.loadInBackground(tab) }
+                (NSApp.delegate as? AppDelegate)?.showTaskManager(nil)
+                Swift.print("[selftest] task manager window \(TaskManagerWindowController.shared.window?.windowNumber ?? 0)")
+                // --snapshot <file>: a picture of it after a few refreshes.
+                if let index = CommandLine.arguments.firstIndex(of: "--snapshot"), index + 1 < CommandLine.arguments.count {
+                    let file = URL(fileURLWithPath: CommandLine.arguments[index + 1])
+                    after(6) {
+                        guard let window = TaskManagerWindowController.shared.window, let view = window.contentView,
+                              let layer = view.layer else { return }
+                        let scale = window.backingScaleFactor
+                        let size = view.bounds.size
+                        guard let context = CGContext(data: nil, width: Int(size.width * scale), height: Int(size.height * scale),
+                                                      bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return }
+                        context.scaleBy(x: scale, y: scale)
+                        view.effectiveAppearance.performAsCurrentDrawingAppearance {
+                            context.setFillColor(NSColor.windowBackgroundColor.cgColor)
+                        }
+                        context.fill(CGRect(origin: .zero, size: size))
+                        if view.isFlipped {
+                            context.translateBy(x: 0, y: size.height)
+                            context.scaleBy(x: 1, y: -1)
+                        }
+                        layer.render(in: context)
+                        if let image = context.makeImage() {
+                            try? NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])?.write(to: file)
+                        }
+                        Swift.print("[selftest] task manager snapshot \(file.path)")
+                    }
+                }
+            }
+            return
+        }
+        // --task-manager-test: only the Task-Manager window (SelfTestTaskManager.swift).
+        if CommandLine.arguments.contains("--task-manager-test") {
+            populate()
+            after(0.5) { self.selectToday() }
+            after(4) {
+                self.taskManagerTest {
+                    Swift.print("[selftest] DONE failures=\(self.failures.count) \(self.failures)")
+                    if !CommandLine.arguments.contains("--stay") { Self.quit() }
+                }
+            }
+            return
+        }
         // --ai-test: only the AI features (SelfTestAI.swift), in a few seconds.
         if CommandLine.arguments.contains("--ai-test") {
             populate()

@@ -32,6 +32,7 @@
 #include "chrome/browser/file_select_helper.h"
 #include "chrome/browser/openarch_engine_hooks.h"
 #include "chrome/browser/profiles/profile.h"
+#include "chrome/browser/task_manager/web_contents_tags.h"
 #include "chrome/common/pref_names.h"
 #include "components/prefs/pref_change_registrar.h"
 #include "components/prefs/scoped_user_pref_update.h"
@@ -1370,6 +1371,8 @@ content::WebContents* FocusedContentsForBrowser(BrowserWindowInterface* browser)
     _ownedContents = std::move(contents);
     _privateDelegate = std::make_unique<PrivatePageDelegate>(_contents);
     _contents->SetDelegate(_privateDelegate.get());
+    // A tab for Chrome's task manager too, as the tab strip makes the others.
+    task_manager::WebContentsTags::CreateForTabContents(_contents);
   }
   // Its dialogs show over OpenArch's window, not Chrome's hidden one (after
   // the tab joined the tab strip, which makes Chrome's window their host).
@@ -2112,6 +2115,10 @@ constexpr int kMaxEntryBytes = 64 * 1024;
     };
   }
   return _toolbar;
+}
+
+- (int64_t)taskIdentifier {
+  return openarch::TaskIdForContents(_contents);
 }
 
 - (NSArray<OACExtensionInfo*>*)extensions {

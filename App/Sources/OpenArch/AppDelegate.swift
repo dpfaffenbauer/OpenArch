@@ -519,6 +519,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         AboutWindowController.shared.show(selfTest: selfTest)
     }
 
+    @objc func showTaskManager(_ sender: Any?) {
+        TaskManagerWindowController.shared.show(app: self)
+    }
+
     @objc func showSettings(_ sender: Any?) {
         if settingsWindow == nil {
             let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 640, height: 580),
@@ -1013,6 +1017,8 @@ enum MainMenu {
         let windowMenu = submenu("Fenster", [
             item("Minimieren", #selector(NSWindow.performMiniaturize(_:)), "m", toDelegate: false),
             item("Zoomen", #selector(NSWindow.performZoom(_:)), toDelegate: false),
+            .separator(),
+            item("Task-Manager", #selector(AppDelegate.showTaskManager(_:))),
             .separator(),
             item("Alle nach vorne bringen", #selector(NSApplication.arrangeInFront(_:)), toDelegate: false),
         ])

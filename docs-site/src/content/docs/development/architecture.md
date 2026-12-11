@@ -10,7 +10,7 @@ Swift / AppKit / SwiftUI app        App/Sources/OpenArch
   sidebar, command bar, spaces, library, Arc import, AI features
         │  a narrow Objective-C API
 OpenArchCore (the bridge's headers)  App/Sources/OpenArchCore
-  OACEngine, OACProfile, OACPage, OACPane
+  OACEngine, OACProfile, OACPage, OACPane, OACTaskManager
         │
 OpenArch's layer (Objective-C++)    engine/chromium/openarch
   inside Chrome's framework (Chromium Framework.framework)

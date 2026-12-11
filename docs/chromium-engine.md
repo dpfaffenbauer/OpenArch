@@ -3,8 +3,8 @@
 OpenArch runs on Chrome's own framework (`//chrome:chrome_framework`) with a
 layer of OpenArch's code compiled in. The Swift app talks to it through the
 bridge, `App/Sources/OpenArchCore/include` (`OACEngine`, `OACPane`,
-`OACProfile`, `OACPage`); the layer implements those headers. The Chrome
-version is pinned in `engine/chromium/VERSION`.
+`OACProfile`, `OACPage`, `OACTaskManager`); the layer implements those
+headers. The Chrome version is pinned in `engine/chromium/VERSION`.
 
 The shape follows Cra (github.com/VictorKildahl/cra, MIT,
 `docs/chromium-engine.md` there).
@@ -85,6 +85,13 @@ The shape follows Cra (github.com/VictorKildahl/cra, MIT,
   sleeping one that wakes up have Back and Forward again.
 - Camera and microphone (Chrome's `MediaStreamCaptureIndicator`), renderer
   crashes, Peek on ⇧-click, the hand-off of navigations to WebKit pages.
+- The task manager (`task_manager.mm`, `OACTaskManager`): Chrome's own
+  (`task_manager::TaskManagerInterface`), observed while OpenArch's
+  Task-Manager window is open, so Chrome measures only then. Each refresh
+  goes to the app as a list of tasks (kind, Chrome's title, process, CPU,
+  memory footprint, network, the task a frame belongs to);
+  `OACPane.taskIdentifier` is a page's task, which is how a row gets its
+  tab. Private pages, which no tab strip holds, are tagged as tabs for it.
 - Chrome's language: the app bundle gets Chromium's (empty) `.lproj`
   folders, so Chrome picks the user's language, not English.
 
@@ -123,6 +130,9 @@ The shape follows Cra (github.com/VictorKildahl/cra, MIT,
   next one carry on), a chain of up to 20 jobs of five hours with the tree
   passed on as an artifact, ~15–17 hours in all. It publishes
   `Chromium.app`, zipped, as the pre-release `engine-<version>-<key>`.
+  Each job builds the layer first (`ninja openarch:core`), then `chrome`:
+  a mistake in the layer, or a Chrome it no longer fits, fails the first
+  job instead of the third, where ninja would get to it by itself.
 - The key (`scripts/fetch-chromium-engine.sh --key`) is a hash of what the
   engine is built from here: `engine/chromium` (the layer, hooks,
   `apply.sh`), the bridge's headers and the build scripts. A push to main or
@@ -130,9 +140,6 @@ The shape follows Cra (github.com/VictorKildahl/cra, MIT,
   not built again. `build.yml` needs the release for its key, so a pull
   request that changes the layer is mergeable once its engine is built.
 - `App/build.sh` takes `OPENARCH_ENGINE_APP`, else a local build in
-  Each job builds the layer first (`ninja openarch:core`), then `chrome`:
-  a mistake in the layer, or a Chrome it no longer fits, fails the first
-  job instead of the third, where ninja would get to it by itself.
   `~/chromium`, else downloads the release for its version and key into
   `Vendor/engine`.
 - `.github/workflows/update-chromium-engine.yml`, daily

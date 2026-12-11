@@ -1,8 +1,8 @@
 # OpenArch's layer in Chrome's framework (docs/chromium-engine.md): the
-# bridge's Objective-C classes (OACEngine, OACPane, OACProfile, see
-# include/, copied from App/Sources/OpenArchCore/include) and
-# OpenArchEngineMain. Linked into //chrome:chrome_dll by
-# engine/chromium/apply.sh.
+# bridge's Objective-C classes (OACEngine, OACPane, OACProfile,
+# OACTaskManager, see include/, copied from
+# App/Sources/OpenArchCore/include) and OpenArchEngineMain. Linked into
+# //chrome:chrome_dll by engine/chromium/apply.sh.
 
 assert(is_mac)
 
@@ -16,11 +16,13 @@ source_set("core") {
     "include/OACEngine.h",
     "include/OACPane.h",
     "include/OACProfile.h",
+    "include/OACTaskManager.h",
     "internal.h",
     "page_window.h",
     "page_window.mm",
     "pane.mm",
     "profile.mm",
+    "task_manager.mm",
     "toolbar.h",
     "toolbar.mm",
   ]
@@ -43,6 +45,7 @@ source_set("core") {
     "//chrome/browser/profiles:profile",
     "//chrome/browser/profiles:profile_manager",
     "//chrome/browser/profiles/keep_alive",
+    "//chrome/browser/task_manager",
     "//chrome/browser/ui:browser_commands",
     "//chrome/browser/ui/browser_window",
     "//chrome/browser/ui/browser_window:create_browser_window",

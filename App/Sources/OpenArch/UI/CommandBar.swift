@@ -545,6 +545,7 @@ final class CommandBarModel {
             ("Passwörter", "key", nil, { browser.openChromePage("chrome://password-manager") }),
             ("Browser-Einstellungen", "gearshape.2", nil, { browser.openChromePage("chrome://settings") }),
             ("OpenArch-Einstellungen", "gearshape", #selector(AppDelegate.showSettings(_:)), { (NSApp.delegate as? AppDelegate)?.showSettings(nil) }),
+            ("Task-Manager", "gauge.with.dots.needle.50percent", #selector(AppDelegate.showTaskManager(_:)), { (NSApp.delegate as? AppDelegate)?.showTaskManager(nil) }),
             ("Aus Arc importieren", "square.and.arrow.down", nil, { (NSApp.delegate as? AppDelegate)?.importFromArc(nil) }),
             ("Aus anderem Browser importieren", "square.and.arrow.down", nil, { (NSApp.delegate as? AppDelegate)?.importFromOtherBrowser(nil) }),
         ]

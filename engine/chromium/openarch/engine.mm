@@ -76,6 +76,7 @@ void RunReadyBlocks() {
 }
 
 void StopBridge() {
+  StopTaskManager();
   delete g_keep_alive;
   g_keep_alive = nullptr;
 }

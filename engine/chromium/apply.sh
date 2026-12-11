@@ -508,7 +508,7 @@ edit("components/os_crypt/common/BUILD.gn", '''if (is_apple) {
 
 # 4. The framework exports OpenArch's entry and the bridge's classes.
 classes = ["OACApplication", "OACEngineSettings", "OACEngine", "OACProfile", "OACPane", "OACDownload",
-           "OACExtensionInfo"]
+           "OACExtensionInfo", "OACTask", "OACTaskManager"]
 for path in ["chrome/app/framework.exports", "chrome/app/framework.order"]:
     if path.endswith(".exports"):
         edit(path, "_ChromeMain\n", "_ChromeMain\n_OpenArchEngineMain\n", "_OpenArchEngineMain")

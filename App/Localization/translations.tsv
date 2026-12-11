@@ -213,6 +213,7 @@
 2f039474b8	The update is not signed with OpenArch's Developer ID.	La mise à jour n’est pas signée avec le Developer ID d’OpenArch.	La actualización no está firmada con el Developer ID de OpenArch.	L’aggiornamento non è firmato con il Developer ID di OpenArch.
 2f3f246253	Find on Page	Rechercher sur la page	Buscar en la página	Cerca nella pagina
 2f41780aad	Your version is newer than the latest on %@ (build %lld). It stays until %@ catches up.	Votre version est plus récente que la dernière sur %@ (build %lld). Elle est conservée jusqu’à ce que %@ la rattrape.	Tu versión es más reciente que la última de %@ (compilación %lld). Se mantendrá hasta que %@ la alcance.	La tua versione è più recente dell'ultima su %@ (build %lld). Resterà finché %@ non la raggiungerà.
+2fc092f2a0	The page was ended	La page a été arrêtée	Se ha finalizado la página	La pagina è stata terminata
 302c8ecbdd	Unreadable: %@	Illisible : %@	No se puede leer: %@	Illeggibile: %@
 306c014e53	%lld bookmarks and %lld folders imported	%lld signets et %lld dossiers importés	%lld marcadores y %lld carpetas importados	%lld segnalibri e %lld cartelle importati
 30c0e53c70	New Google Slides Presentation	Nouvelle présentation Google Slides	Nueva presentación de Google	Nuova presentazione Google Slides
@@ -265,6 +266,7 @@
 38ab8bc145	#%02X%02X%02X	#%02X%02X%02X	#%02X%02X%02X	#%02X%02X%02X
 38c8b8be18	This session is still running in a terminal. Anything you write here continues it separately.	Cette session est encore ouverte dans un Terminal. Ce que vous écrivez ici la poursuit séparément.	Esta sesión sigue abierta en un terminal. Lo que escribas aquí la continuará por separado.	Questa sessione è ancora in esecuzione in un terminale. Ciò che scrivi qui la prosegue separatamente.
 38d81cd7cc	Links from other apps	Liens provenant d’autres apps	Enlaces de otras aplicaciones	Link da altre app
+38da1ad4f9	in %@ and %lld more	dans %@ et %lld autres	en %@ y %lld más	in %@ e altri %lld
 392eff35fa	This is a share from this Mac.	Il s’agit d’un partage de ce Mac.	Esto lo comparte este Mac.	Questa è una condivisione di questo Mac.
 394eacb058	Tidy Up Tabs with AI	Ranger les onglets avec l’IA	Ordenar pestañas con IA	Riordina le schede con l’IA
 3a1c346a60	Don’t include selection	Ne pas inclure la sélection	No incluir la selección	Non includere la selezione
@@ -309,6 +311,7 @@
 4080624342	Back	Précédent	Atrás	Indietro
 40e983281b	Microphone	Micro	Micrófono	Microfono
 4115474175	Open next to tab	Ouvrir à côté de l’onglet	Abrir junto a la pestaña	Apri accanto alla scheda
+413d798ef5	%@/s	%@/s	%@/s	%@/s
 416e8f6fe7	Default (%@)	Par défaut (%@)	Predeterminado (%@)	Predefinito (%@)
 4186a39a56	Unpin: move to the tabs below the line	Désépingler : vers les onglets sous la ligne	Dejar de fijar: pasa a las pestañas debajo de la línea	Non fissare: sposta tra le schede sotto la linea
 41c792ce62	On the left like in Arc, or on the right. Applies to all windows; the window controls stay at the top left.	À gauche comme dans Arc, ou à droite. S’applique à toutes les fenêtres ; les boutons de fenêtre restent en haut à gauche.	A la izquierda como en Arc, o a la derecha. Se aplica a todas las ventanas; los botones de la ventana siguen arriba a la izquierda.	A sinistra come in Arc, oppure a destra. Si applica a tutte le finestre; i pulsanti della finestra restano in alto a sinistra.
@@ -342,6 +345,7 @@
 47bf2a7f7a	Logins from Arc	Connexions d’Arc	Inicios de sesión de Arc	Login da Arc
 47e0a7ec04	Protected content	Contenu protégé	Contenido protegido	Contenuti protetti
 4828575e9d	Next track	Titre suivant	Siguiente título	Titolo successivo
+484a4a9f9c	%lld more	%lld autres	%lld más	altri %lld
 48a3ccfd79	Show Again	Afficher de nouveau	Mostrar de nuevo	Mostra di nuovo
 48d2a9ac0c	%lld duplicate entries will be skipped.	%lld les entrées en double sont omises.	Se omitirán %lld entradas duplicadas.	%lld voci duplicate vengono omesse.
 493f3d2af9	 Without “Keep up to date”, no server is needed at all.	 Sans « Maintenir à jour », aucun serveur n’est nécessaire.	 Sin “Mantener actualizado”, no necesita ningún servidor.	 Senza “Mantieni aggiornato” funziona senza alcun server.
@@ -457,6 +461,7 @@
 63e45bd9a5	Delete Space…	Supprimer le Space…	Eliminar Space…	Elimina Space…
 64acf7e2a7	Agents	Agents	Agentes	Agenti
 651d8f6e17	The tab inside it will also be removed.	L’onglet qu’il contient sera aussi supprimé.	La pestaña que contiene también se eliminará.	Anche la scheda al suo interno verrà rimossa.
+654468b850	Task Manager	Gestionnaire de tâches	Administrador de tareas	Task Manager
 6548044047	the website	ce site	el sitio web	il sito
 656bcfe284	Extensions	Extensions	Extensiones	Estensioni
 6693de24d6	These bookmarks are password-protected.	Ces signets sont protégés par mot de passe.	Estos marcadores están protegidos con contraseña.	Questi segnalibri sono protetti da password.
@@ -511,6 +516,7 @@
 709a23220f	Name	Nom	Nombre	Nome
 70bb813787	No	Non	No	No
 70f2ebc47b	Show History	Afficher l’historique	Mostrar historial	Mostra cronologia
+7139d76ed2	Network	Réseau	Red	Rete
 71859e7945	Choose a backup folder (“OpenArch Backup…” or “OpenArch Export…”).	Choisissez un dossier de sauvegarde (« OpenArch Backup… » ou « OpenArch Export… »).	Elige una carpeta de copia de seguridad (“OpenArch Backup…” u “OpenArch Export…”).	Scegli una cartella di backup (“OpenArch Backup…” o “OpenArch Export…”).
 7186d49858	New Little OpenArch Window	Nouvelle fenêtre Little OpenArch	Nueva ventana de Little OpenArch	Nuova finestra Little OpenArch
 71c87ac774	Last Tab	Dernier onglet	Última pestaña	Ultima scheda
@@ -573,6 +579,7 @@
 815ac5f06d	The file could not be read.	Le fichier n’a pas pu être lu.	No se ha podido leer el archivo.	Impossibile leggere il file.
 81755774cd	The agent will be stopped and the chat removed.	L’agent sera arrêté et la discussion supprimée.	El agente se detendrá y el chat se eliminará.	L’agente verrà fermato e la chat rimossa.
 81bfff2538	For new live shares. Leave empty for share.openarch.app; your own server must run relay/ from OpenArch's source code and use https.	Pour les nouveaux partages en direct. Laissez vide pour share.openarch.app ; un serveur personnel doit exécuter relay/ du code source d’OpenArch et utiliser https.	Para nuevos contenidos compartidos en directo. Déjalo vacío para usar share.openarch.app; un servidor propio debe ejecutar relay/ del código fuente de OpenArch y usar https.	Per le nuove condivisioni live. Lascia vuoto per share.openarch.app; un server personale deve eseguire relay/ dal codice sorgente di OpenArch e usare https.
+81f333daf4	in %@	dans %@	en %@	in %@
 823988c04a	JavaScript Console	Console JavaScript	Consola de JavaScript	Console JavaScript
 82d7ec9e71	This is not an OpenArch link.	Ce n’est pas un lien OpenArch.	No es un enlace de OpenArch.	Questo non è un link OpenArch.
 83008f45ae	Camera	Caméra	Cámara	Fotocamera
@@ -692,6 +699,7 @@
 9eeb28a0cc	Space bar	Espace	Barra espaciadora	Barra spaziatrice
 9f011632c8	Always Allow	Toujours autoriser	Permitir siempre	Consenti sempre
 9f50b3eb22	Favorites	Favoris	Favoritos	Preferiti
+9f8e6d6309	Memory	Mémoire	Memoria	Memoria
 9fe0383b0f	GitHub unreachable, try again	GitHub inaccessible, réessayer	No se puede acceder a GitHub; vuelve a intentarlo	GitHub non raggiungibile, riprova
 a019153bb8	Create Now	Créer maintenant	Crear ahora	Crea ora
 a0a8cb4ba5	Stop sharing “%@”?	Arrêter de partager « %@ » ?	¿Dejar de compartir “%@”?	Interrompere la condivisione di “%@”?
@@ -781,6 +789,7 @@ b397917842	Last: %@	Dernière : %@	Última: %@	Ultimo: %@
 b4068697ae	Peek	Peek	Peek	Peek
 b46c7b3245	For Claude Code, Playwright, or Puppeteer: open pages, click, fill out forms, screenshots, console, and network.	Pour Claude Code, Playwright ou Puppeteer : ouvrir des pages, cliquer, remplir des formulaires, captures d’écran, console et réseau.	Para Claude Code, Playwright o Puppeteer: abrir páginas, hacer clic, rellenar formularios, capturas de pantalla, consola y red.	Per Claude Code, Playwright o Puppeteer: aprire pagine, fare clic, compilare moduli, screenshot, console e rete.
 b4b0955355	Unfollow	Ne plus suivre	Dejar de seguir	Smetti di seguire
+b4b37fa5f0	End Process	Arrêter le processus	Finalizar proceso	Termina processo
 b508768094	Update ready	Mise à jour prête	Actualización lista	Aggiornamento pronto
 b51dc66943	Show	Afficher	Mostrar	Mostra
 b53c432e1a	OpenArch Settings	Réglages d’OpenArch	Ajustes de OpenArch	Impostazioni di OpenArch
@@ -847,6 +856,7 @@ c2208abde9	github.com	github.com	github.com	github.com
 c246149e41	Import All	Tout importer	Importar todo	Importa tutto
 c26ec40ac4	A shortcut needs ⌘ or ⌃.	Un raccourci nécessite ⌘ ou ⌃.	Un atajo necesita ⌘ o ⌃.	Una scorciatoia richiede ⌘ o ⌃.
 c2a4bbefb5	Import %lld passwords?	Importer %lld mots de passe ?	¿Importar %lld contraseñas?	Importare %lld password?
+c30a8706fe	Total: %@ CPU · %@	Total : %@ CPU · %@	Total: %@ CPU · %@	Totale: %@ CPU · %@
 c328b288fa	New Calendar Event	Nouvel événement de calendrier	Nuevo evento de calendario	Nuovo evento di calendario
 c3b0c89b95	Shared with you	Partagé avec vous	Compartido contigo	Condiviso con te
 c3f46fe977	Move to Folder	Déplacer vers un dossier	Mover a carpeta	Sposta nella cartella
@@ -1115,6 +1125,7 @@ fe06eb6459	Tab	Tab	Pestaña	Scheda
 fe236ddc12	1 pinned tab	1 onglet épinglé	1 pestaña fijada	1 scheda fissata
 fe5f0a65da	by Dominik Pfaffenbauer	par Dominik Pfaffenbauer	por Dominik Pfaffenbauer	di Dominik Pfaffenbauer
 fe9db8e44a	No extensions found in Arc.	Aucune extension trouvée dans Arc.	No se encontraron extensiones en Arc.	Nessuna estensione trovata in Arc.
+ff221d4752	CPU	CPU	CPU	CPU
 ff230f1d0f	Open Image in New Tab	Ouvrir l’image dans un nouvel onglet	Abrir imagen en una nueva pestaña	Apri l'immagine in una nuova scheda
 ff4fc0276e	Profiles	Profils	Perfiles	Profili
 ff637165ee	Current	Actuel	Actual	Attuale

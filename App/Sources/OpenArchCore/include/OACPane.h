@@ -244,6 +244,9 @@ OAC_EXPORT
 - (void)executeChromeCommand:(NSInteger)commandID;
 - (void)showDevTools;
 - (void)setAudioMuted:(BOOL)muted;
+/// The page's task in OACTaskManager's list (OACTask.identifier), or -1
+/// while the list is not running or the page does not exist yet.
+@property(readonly) int64_t taskIdentifier;
 /// The extensions with a toolbar action, for this page.
 @property(readonly) NSArray<OACExtensionInfo*>* extensions;
 /// Runs an extension's action on this page, as a click on its button;
