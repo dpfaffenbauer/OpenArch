@@ -29,6 +29,22 @@ class LocalizationExtractionTests(unittest.TestCase):
             with self.subTest(value=value):
                 self.assertFalse(localize.interesting(path, value, False, False))
 
+    def test_keys_and_matched_values_are_not_ui_strings(self):
+        text = '''switch defaults.string(forKey: "AppleActionOnDoubleClick") {
+        case "None": return
+        case "Maximize", "Fill": performZoom(nil)
+        case .media: return "Medien"
+        }
+        let title = bundle.localizedString(forKey: "Alle Downloads", value: nil, table: nil)'''
+        found = {value: (localize.is_lookup(text, start), localize.is_ui_call(text, start))
+                 for start, _, value, _, _ in localize.swift_strings(text)}
+        for value in ["AppleActionOnDoubleClick", "None", "Maximize", "Fill"]:
+            with self.subTest(value=value):
+                self.assertEqual(found[value], (True, False))
+        self.assertFalse(found["Medien"][0])
+        # A localized string's key is shown, whatever precedes it.
+        self.assertTrue(found["Alle Downloads"][1])
+
     def test_every_extracted_key_has_translations(self):
         translations = localize.read_translations()
         for key in localize.extract():

@@ -197,6 +197,13 @@ def is_ui_call(text: str, start: int) -> bool:
     return False
 
 
+def is_lookup(text: str, start: int) -> bool:
+    """A string that is looked up or compared, never shown: a key of the
+    user defaults (forKey: "…") and a value a switch matches (case "…")."""
+    before = context_before(text, start, 80)
+    return bool(re.search(r'\bforKey:\s*$|\bcase\s+(?:"[^"\n]*"\s*,\s*)*$', before))
+
+
 def interesting(path: pathlib.Path, value: str, interpolated: bool, ui: bool) -> bool:
     if not value.strip() or len(value) < 2 or interpolated or not any(c.isalpha() for c in value):
         return False
@@ -250,7 +257,10 @@ def extract(problems: list[str] | None = None):
         text = path.read_text()
         for start, end, value, line, interpolated in swift_strings(text):
             where = f"{path.relative_to(ROOT)}:{line}"
-            if interesting(path, value, interpolated, is_ui_call(text, start)):
+            ui = is_ui_call(text, start)
+            if not ui and is_lookup(text, start):
+                continue
+            if interesting(path, value, interpolated, ui):
                 keys.setdefault(value, where)
             elif problems is not None and interpolated_ui(text, start, value, interpolated):
                 problems.append(f"{where}: interpolated text, use L(\"… %@ …\", …): {value!r}")
