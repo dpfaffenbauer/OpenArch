@@ -176,26 +176,22 @@ prune() {
   rm -rf "$trash"
 }
 
-# Builds chrome (Chromium.app) until BUILD_UNTIL_MINUTE minutes after
-# JOB_START. Sets the step output "status" to "finished", or to "running"
-# when the next job has to carry on.
-build() {
-  export DEPOT_TOOLS_UPDATE=0
-  local stop budget stopped="${RUNNER_TEMP:-/tmp}/ninja-stopped" ninja_pid watchdog rc=0
-  stop=$(( ${JOB_START:?JOB_START is required} + ${BUILD_UNTIL_MINUTE:-300} * 60 ))
+# Runs ninja for the target $2 until the time $1 (seconds since 1970). Sets
+# NINJA_RESULT to "finished", to "running" when the time was up and ninja
+# stopped, or to "failed" (NINJA_RC is its exit code then).
+ninja_until() {
+  local stop="$1" target="$2" budget stopped="${RUNNER_TEMP:-/tmp}/ninja-stopped" ninja_pid watchdog rc=0
   budget=$(( stop - $(date +%s) ))
   rm -f "$stopped"
-  if (( budget < 600 )); then
-    echo "Less than 10 minutes left, leaving the build to the next job"
-    output status=running
+  if (( budget < 60 )); then
+    NINJA_RESULT=running
     return
   fi
-  echo "Building for at most $(( budget / 60 )) minutes. Disk: $(disk)"
 
   # Ninja is resumable by design: on SIGTERM it stops the compilers, deletes
   # their half-written outputs and exits, and the next job's ninja redoes
   # only those steps. A watchdog sends that signal when the time is up.
-  NINJA_STATUS="[%p %f/%t %e] " "$NINJA" -C "$OUT" -j "$(sysctl -n hw.ncpu)" chrome &
+  NINJA_STATUS="[%p %f/%t %e] " "$NINJA" -C "$OUT" -j "$(sysctl -n hw.ncpu)" "$target" &
   ninja_pid=$!
   (
     sleep "$budget"
@@ -208,17 +204,58 @@ build() {
   ) 2> /dev/null &
   watchdog=$!
   wait "$ninja_pid" || rc=$?
+  # Its sleep first, which would outlive it.
+  pkill -P "$watchdog" 2> /dev/null || true
   kill "$watchdog" 2> /dev/null || true
   wait "$watchdog" 2> /dev/null || true
 
-  echo "Disk: $(disk)"
   if [[ -f "$stopped" ]]; then
-    output status=running
+    NINJA_RESULT=running
   elif (( rc == 0 )); then
-    output status=finished
+    NINJA_RESULT=finished
   else
-    fail "ninja failed with exit code $rc."
+    NINJA_RESULT=failed
+    NINJA_RC=$rc
   fi
+}
+
+# Builds chrome (Chromium.app) until BUILD_UNTIL_MINUTE minutes after
+# JOB_START. Sets the step output "status" to "finished", or to "running"
+# when the next job has to carry on.
+build() {
+  export DEPOT_TOOLS_UPDATE=0
+  local stop budget
+  stop=$(( ${JOB_START:?JOB_START is required} + ${BUILD_UNTIL_MINUTE:-300} * 60 ))
+  budget=$(( stop - $(date +%s) ))
+  if (( budget < 600 )); then
+    echo "Less than 10 minutes left, leaving the build to the next job"
+    output status=running
+    return
+  fi
+  echo "Building for at most $(( budget / 60 )) minutes. Disk: $(disk)"
+
+  # OpenArch's layer first: ninja would get to it half a day in, and a
+  # mistake in it (or a Chrome it no longer fits) fails the build then. What
+  # this builds on the way, the headers Chrome generates, chrome needs too.
+  # In the later jobs it is done already and takes a moment.
+  NINJA_RESULT=finished
+  if "$NINJA" -C "$OUT" -n openarch:core > /dev/null 2>&1; then
+    ninja_until "$stop" openarch:core
+    [[ "$NINJA_RESULT" != failed ]] ||
+      fail "OpenArch's layer (engine/chromium/openarch) does not compile: ninja failed with exit code $NINJA_RC."
+  else
+    echo "::warning::ninja has no target openarch:core; the layer is compiled along with chrome."
+  fi
+  if [[ "$NINJA_RESULT" == finished ]]; then
+    ninja_until "$stop" chrome
+  fi
+
+  echo "Disk: $(disk)"
+  case "$NINJA_RESULT" in
+    running) output status=running ;;
+    finished) output status=finished ;;
+    *) fail "ninja failed with exit code $NINJA_RC." ;;
+  esac
 }
 
 # Zips Chromium.app (the framework with its helpers, the .lproj folders

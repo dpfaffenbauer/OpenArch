@@ -130,6 +130,9 @@ The shape follows Cra (github.com/VictorKildahl/cra, MIT,
   not built again. `build.yml` needs the release for its key, so a pull
   request that changes the layer is mergeable once its engine is built.
 - `App/build.sh` takes `OPENARCH_ENGINE_APP`, else a local build in
+  Each job builds the layer first (`ninja openarch:core`), then `chrome`:
+  a mistake in the layer, or a Chrome it no longer fits, fails the first
+  job instead of the third, where ninja would get to it by itself.
   `~/chromium`, else downloads the release for its version and key into
   `Vendor/engine`.
 - `.github/workflows/update-chromium-engine.yml`, daily
