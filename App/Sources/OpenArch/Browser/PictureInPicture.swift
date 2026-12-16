@@ -65,6 +65,9 @@ extension BrowserWindowController {
         } else {
             // A page gone full screen took its own desktop: the window is
             // off screen because of it, and floating would end full screen.
+            // The page's own window shows before the page counts as full
+            // screen, and AppKit takes a moment to move it there (issue #75).
+            guard !PictureInPictureWindows.pageFullScreenShown else { return }
             for tab in visibleTabs where tab.pane?.isFullScreen != true {
                 pictureInPictureOnLeaving(tab)
             }
@@ -179,6 +182,17 @@ final class PictureInPictureWindows {
     private func adoptNewWindows() {
         for window in NSApp.windows where managed[ObjectIdentifier(window)] == nil && Self.isPictureInPicture(window) {
             adopt(window)
+        }
+    }
+
+    /// A page's own full screen window (Chromium's, pane.mm, or WebKit's) is
+    /// on screen, full screen or on its way there: it fills a whole screen
+    /// from the start.
+    static var pageFullScreenShown: Bool {
+        NSApp.windows.contains { window in
+            guard window.isVisible, !(window is BrowserWindow) else { return false }
+            return window.styleMask.contains(.fullScreen)
+                || (window.collectionBehavior.contains(.fullScreenPrimary) && window.frame == window.screen?.frame)
         }
     }
 

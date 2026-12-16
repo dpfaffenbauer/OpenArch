@@ -2332,8 +2332,13 @@ final class SelfTest {
         library.settings.pictureInPictureExceptions = []
         let tab = browser.openInNewTab("https://example.com/fullscreen")
         func paneInPlace() -> Bool {
-            guard let (_, expected) = browser.expectedPaneFrames.first, let window = tab.pane?.window else { return false }
-            return window.parent === browser.window && abs(window.frame.minX - expected.minX) < 2 && abs(window.frame.width - expected.width) < 2
+            guard let (_, expected) = browser.expectedPaneFrames.first, let pane = tab.pane, !pane.isFullScreen else { return false }
+            let frame = pane.screenFrame
+            return abs(frame.minX - expected.minX) < 2 && abs(frame.width - expected.width) < 2
+        }
+        // The page's own window on its full screen space (pane.mm).
+        func pageWindowFullScreen() -> Bool {
+            NSApp.windows.contains { !($0 is BrowserWindow) && $0.isVisible && $0.styleMask.contains(.fullScreen) }
         }
         // A player as on Twitter: a video playing in a box that goes full
         // screen. Off screen a playing video floats, and floating would end
@@ -2348,28 +2353,61 @@ final class SelfTest {
                 player.appendChild(video); document.body.appendChild(player); video.play();
                 """)
         }
-        after(3) { tab.pane?.executeJavaScript("document.getElementById('player').requestFullscreen()", userGesture: true) }
-        after(6.5) {
-            let window = tab.pane?.window
-            self.expect(window?.styleMask.contains(.fullScreen) == true && window?.parent == nil,
-                        "a page going full screen gets its own full screen space")
-            // Its own desktop puts OpenArch's window off screen; the video
-            // plays with sound (as the page reports it).
+        // The video plays with sound (as the page reports it).
+        func playsWithSound() {
             var media = tab.media ?? MediaState()
             media.playing = true
             media.video = true
             media.audible = true
             media.pip = false
             tab.media = media
+        }
+        // Chromium lets the page go full screen that the user is in: the one
+        // with the focus in the key window, else Chrome's own active tab,
+        // which running a Chrome command for the page makes it.
+        after(2.5) {
+            self.browser.window?.makeKey()
+            tab.pane?.focus()
+            tab.pane?.executeChromeCommand(OACChromeCommand.zoomNormal.rawValue)
+        }
+        after(3) {
+            playsWithSound()
+            tab.pane?.callDevToolsMethod("Runtime.evaluate", params: [
+                "expression": "document.getElementById('player').requestFullscreen().then(() => 'granted', (e) => 'refused: ' + e.message)",
+                "awaitPromise": true, "returnByValue": true, "userGesture": true,
+            ]) { result in
+                let answer = (result?["result"] as? [String: Any])?["value"] as? String ?? "no answer"
+                if answer != "granted" { Swift.print("[selftest] full screen refused (\(answer)): OpenArch must be the active app") }
+            }
+        }
+        // The page's own window puts OpenArch's window off screen while it
+        // is still on its way to its desktop (issue #75): that is no reason
+        // to float either.
+        after(3) {
+            self.eventually({ PictureInPictureWindows.pageFullScreenShown || tab.pane?.isFullScreen == true }, timeout: 3) { _ in
+                for delay in [0, 0.2, 0.5, 1.0] {
+                    after(delay) {
+                        playsWithSound()
+                        self.browser.windowVisibilityChanged(onScreen: false)
+                    }
+                }
+            }
+        }
+        after(6.5) {
+            self.expect(pageWindowFullScreen() && tab.pane?.isFullScreen == true && tab.media?.pip != true,
+                        "a page going full screen gets its own full screen space, and does not float on the way "
+                        + "(pip: \(tab.media?.pip == true))")
+            // And once it is there.
+            playsWithSound()
             self.browser.windowVisibilityChanged(onScreen: false)
         }
         after(9) {
-            self.expect(tab.pane?.window?.styleMask.contains(.fullScreen) == true && tab.media?.pip != true,
+            self.expect(pageWindowFullScreen() && tab.media?.pip != true,
                         "a full screen video does not float when OpenArch's window goes off screen for it (pip: \(tab.media?.pip == true))")
             tab.pane?.executeJavaScript("document.exitFullscreen()")
         }
         after(12.5) {
-            self.expect(tab.pane?.window?.styleMask.contains(.fullScreen) == false && paneInPlace(),
+            self.expect(!pageWindowFullScreen() && paneInPlace(),
                         "after full screen the page is back in the window")
             self.browser.window?.toggleFullScreen(nil)
         }

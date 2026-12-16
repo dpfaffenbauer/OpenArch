@@ -154,6 +154,8 @@
           break;
         }
         case 'pip':
+          // Never while the page is full screen: picture-in-picture would end it.
+          if (document.fullscreenElement) break;
           if (bridge) invokeBridge('pip');
           else if (el instanceof HTMLVideoElement && !el.paused && !el.disablePictureInPicture && !document.pictureInPictureElement) {
             await el.requestPictureInPicture();
