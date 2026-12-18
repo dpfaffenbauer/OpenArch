@@ -135,6 +135,13 @@ settings.extraSwitches += ["disable-features=KeychainKeyProviderUserDataDirProte
 // dialog, Chrome shows the same question as a full-page warning in the page,
 // which works in OpenArch's window.
 settings.extraSwitches += ["disable-features=HttpsFirstDialogUi"]
+// Chrome floats a playing video by itself once its window is covered, for
+// sites with a media session picture-in-picture action (YouTube). A page
+// going full screen covers OpenArch's window with its own, and Chrome then
+// floated the video instead of keeping it full screen (issue #75), past
+// OpenArch's own rules and its setting. OpenArch decides when a video floats
+// (PictureInPicture.swift).
+settings.extraSwitches += ["disable-features=AutoPictureInPictureOnWindowOccluded"]
 if let index = arguments.firstIndex(of: "--remote-debugging-port"), index + 1 < arguments.count {
     settings.remoteDebuggingPort = Int(arguments[index + 1]) ?? 0
 } else if !AppPaths.isSelfTest {
