@@ -1081,7 +1081,9 @@ content::WebContents* FocusedContentsForBrowser(BrowserWindowInterface* browser)
 }
 
 - (BOOL)isFullScreen {
-  return _contents && _contents->IsFullscreen();
+  // The page window can occlude the browser before Chromium reports
+  // fullscreen. Keep automatic PiP suppressed throughout the transition.
+  return [self pageFullScreen] || (_contents && _contents->IsFullscreen());
 }
 
 // Whether the page has a beforeunload handler, which closing it to sleep
