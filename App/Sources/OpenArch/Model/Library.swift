@@ -14,6 +14,11 @@ final class Library {
     /// Today tabs closed or archived, newest first (for ⌘⇧T and the command bar).
     private(set) var archive: [ArchivedTab] = []
     var selectedSpaceID: UUID?
+    /// The separate windows as last saved; at launch, the ones to bring back.
+    @ObservationIgnored private(set) var separateWindows: [SeparateWindowData] = []
+    /// The open separate windows, asked at every save. Set once the saved
+    /// ones are back, so a save before that keeps them.
+    @ObservationIgnored var separateWindowsSnapshot: (() -> [SeparateWindowData])?
 
     @ObservationIgnored private var saveScheduled = false
     @ObservationIgnored private let fileURL = AppPaths.support.appendingPathComponent("Library.json")
@@ -121,9 +126,13 @@ final class Library {
         while let parent = root.parent { root = parent }
         let space = space(containing: item) ?? home
         let index = space.map { root.container === $0.today } == true ? root.indexInParent : nil
+        // Its page's history, or the one it went to sleep with.
+        let session = item.pane.flatMap { PageSession(of: $0, at: item.currentURL) } ?? item.session
         archive.insert(ArchivedTab(title: item.displayTitle, url: item.currentURL, date: Date(),
-                                   spaceID: space?.id, index: index), at: 0)
+                                   spaceID: space?.id, index: index,
+                                   sessionID: session.flatMap(ClosedTabSessions.save)), at: 0)
         if archive.count > 500 {
+            for dropped in archive[500...] { ClosedTabSessions.delete(dropped.sessionID) }
             archive.removeLast(archive.count - 500)
         }
     }
@@ -132,6 +141,8 @@ final class Library {
         archive.isEmpty ? nil : archive.removeFirst()
     }
 
+    /// Takes |tab| out of the archive because it comes back: its history
+    /// stays for the tab it becomes (ClosedTabSessions.take).
     func removeArchived(_ tab: ArchivedTab) {
         if let index = archive.firstIndex(of: tab) {
             archive.remove(at: index)
@@ -139,8 +150,15 @@ final class Library {
         }
     }
 
+    /// Takes |tab| out of the archive for good, with its history.
+    func deleteArchived(_ tab: ArchivedTab) {
+        removeArchived(tab)
+        ClosedTabSessions.delete(tab.sessionID)
+    }
+
     func clearArchive() {
         archive.removeAll()
+        ClosedTabSessions.deleteAll()
         setNeedsSave()
     }
 
@@ -166,12 +184,14 @@ final class Library {
 
     func save() {
         guard !isFrozen else { return }
+        if let separateWindowsSnapshot { separateWindows = separateWindowsSnapshot() }
         let data = LibraryData(
             profiles: profiles.map { ProfileData(id: $0.id, name: $0.name, favorites: $0.favorites.items.map(\.data)) },
             spaces: spaces.map(\.data),
             settings: settings,
             archive: archive,
-            selectedSpaceID: selectedSpaceID)
+            selectedSpaceID: selectedSpaceID,
+            separateWindows: separateWindows.isEmpty ? nil : separateWindows)
         do {
             let encoder = JSONEncoder()
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
@@ -232,7 +252,9 @@ final class Library {
         // Before themes, grain was one setting for every space.
         spaces = data.spaces.map { Space(data: $0, legacyGrain: settings.grain) }
         archive = data.archive ?? []
+        ClosedTabSessions.deleteAll(besides: Set(archive.compactMap(\.sessionID)))
         selectedSpaceID = data.selectedSpaceID
+        separateWindows = data.separateWindows ?? []
     }
 
     /// Replaces spaces and favorites with an import (e.g. from Arc).
@@ -328,6 +350,8 @@ struct ArchivedTab: Codable, Hashable {
     /// Where the tab was, so ⌘⇧T puts it back there.
     var spaceID: UUID?
     var index: Int?
+    /// Its back/forward history, if it had a page (ClosedTabSessions).
+    var sessionID: UUID?
 }
 
 struct Settings: Codable, Equatable {
@@ -366,6 +390,8 @@ struct Settings: Codable, Equatable {
     /// instead of a new tab in the window. (A new key: the old one was on by
     /// default, and links now go to the window unless this is chosen.)
     var linksInLittleOpenArch = false
+    /// Little OpenArch's shortcut (⌥⌘N) opens it from any app, as in Arc.
+    var littleOpenArchEverywhere = true
     /// A link from another app whose address is already open in a tab
     /// switches to that tab instead of opening it again.
     var linksToOpenTab = true
@@ -386,8 +412,6 @@ struct Settings: Codable, Equatable {
     /// Links from pinned tabs and favorites to other sites, and ⇧-clicks on
     /// any link, open in Peek.
     var peek = true
-    /// Where the command bar sends a question.
-    var askAI = AIChat.claude
     /// Minutes after which a tab nobody looks at goes to sleep (its page is
     /// closed until you come back to it); 0 = never.
     var sleepAfterMinutes = 120
@@ -404,6 +428,11 @@ struct Settings: Codable, Equatable {
     /// Streaming services (Spotify, Netflix …) open in WebKit, which plays
     /// their DRM with Apple's FairPlay (see ProtectedMedia).
     var protectedMediaWebKit = true
+    /// Spotify, Netflix and Disney+ stay Chromium pages and play with
+    /// Apple's FairPlay: music in a helper process (FairPlay), video in a
+    /// view over the page (ProtectedVideo). Off: it is new and depends on
+    /// the services' players, and WebKit plays them too.
+    var fairPlayInChromium = false
     /// Chromium's Widevine for sites that accept it without Verified Media
     /// Path. Off until the licence question with Google is settled.
     var widevine = false
@@ -474,6 +503,8 @@ struct Settings: Codable, Equatable {
         showSidebarAddress = try container.decodeIfPresent(Bool.self, forKey: .showSidebarAddress) ?? defaults.showSidebarAddress
         sidebarWidth = try container.decodeIfPresent(Double.self, forKey: .sidebarWidth) ?? defaults.sidebarWidth
         linksInLittleOpenArch = try container.decodeIfPresent(Bool.self, forKey: .linksInLittleOpenArch) ?? defaults.linksInLittleOpenArch
+        littleOpenArchEverywhere = try container.decodeIfPresent(Bool.self, forKey: .littleOpenArchEverywhere)
+            ?? defaults.littleOpenArchEverywhere
         linksToOpenTab = try container.decodeIfPresent(Bool.self, forKey: .linksToOpenTab) ?? defaults.linksToOpenTab
         siteSearches = try container.decodeIfPresent([SiteSearch].self, forKey: .siteSearches) ?? defaults.siteSearches
         linkRules = try container.decodeIfPresent([LinkRule].self, forKey: .linkRules) ?? defaults.linkRules
@@ -483,13 +514,13 @@ struct Settings: Codable, Equatable {
             ?? defaults.pictureInPictureExceptions
         pictureInPictureFrame = try container.decodeIfPresent(CGRect.self, forKey: .pictureInPictureFrame)
         peek = try container.decodeIfPresent(Bool.self, forKey: .peek) ?? defaults.peek
-        askAI = try container.decodeIfPresent(AIChat.self, forKey: .askAI) ?? defaults.askAI
         sleepAfterMinutes = try container.decodeIfPresent(Int.self, forKey: .sleepAfterMinutes) ?? defaults.sleepAfterMinutes
         keepChatSitesAwake = try container.decodeIfPresent(Bool.self, forKey: .keepChatSitesAwake) ?? defaults.keepChatSitesAwake
         keepAwakeSites = try container.decodeIfPresent([String].self, forKey: .keepAwakeSites) ?? defaults.keepAwakeSites
         httpsOnly = try container.decodeIfPresent(Bool.self, forKey: .httpsOnly) ?? defaults.httpsOnly
         devToolsDock = try container.decodeIfPresent(DevToolsDock.self, forKey: .devToolsDock) ?? defaults.devToolsDock
         protectedMediaWebKit = try container.decodeIfPresent(Bool.self, forKey: .protectedMediaWebKit) ?? defaults.protectedMediaWebKit
+        fairPlayInChromium = try container.decodeIfPresent(Bool.self, forKey: .fairPlayInChromium) ?? defaults.fairPlayInChromium
         widevine = try container.decodeIfPresent(Bool.self, forKey: .widevine) ?? defaults.widevine
         allowedExternalApps = try container.decodeIfPresent([String].self, forKey: .allowedExternalApps) ?? defaults.allowedExternalApps
         shareRelay = try container.decodeIfPresent(String.self, forKey: .shareRelay) ?? defaults.shareRelay
@@ -527,6 +558,7 @@ extension Settings {
         OACProfile.setPreference("https_only_mode_enabled", value: httpsOnly)
         OACPane.devToolsDock = devToolsDock.dock
         ProtectedMedia.isEnabled = protectedMediaWebKit
+        FairPlay.isEnabled = fairPlayInChromium
         appearance.apply()
     }
 
@@ -617,38 +649,6 @@ struct SiteSearch: Codable, Equatable, Identifiable {
         SiteSearch(name: "ChatGPT", keyword: "gpt", url: "https://chatgpt.com/?q=%s"),
         SiteSearch(name: "Perplexity", keyword: "pp", url: "https://www.perplexity.ai/search?q=%s"),
     ]
-}
-
-/// The chat a question from the command bar goes to: a new chat on the
-/// site, signed in as you, so it runs on your own subscription. No API key.
-enum AIChat: String, Codable, CaseIterable, Identifiable {
-    case off, claude, chatGPT
-
-    var id: String { rawValue }
-
-    var name: String {
-        switch self {
-        case .off: L("Aus")
-        case .claude: "Claude"
-        case .chatGPT: "ChatGPT"
-        }
-    }
-
-    /// A new chat with |question| in it, or nil when off.
-    func url(for question: String) -> String? {
-        let template = switch self {
-        case .off: ""
-        case .claude: "https://claude.ai/new?q=%s"
-        case .chatGPT: "https://chatgpt.com/?q=%s"
-        }
-        guard !template.isEmpty else { return nil }
-        return SiteSearch(name: name, keyword: "", url: template).url(for: question)
-    }
-
-    /// A sentence or a question rather than a few search words.
-    static func readsLikeQuestion(_ text: String) -> Bool {
-        text.hasSuffix("?") || text.split(whereSeparator: \.isWhitespace).count >= 5
-    }
 }
 
 /// A link rule: links from other apps whose address matches |pattern| open

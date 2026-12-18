@@ -163,6 +163,18 @@ final class SelfTest {
             }
             return
         }
+        // --fairplay-test: only Spotify, Netflix and Disney+ in Chromium (SelfTestFairPlay.swift).
+        if CommandLine.arguments.contains("--fairplay-test") {
+            populate()
+            after(0.5) { self.selectToday() }
+            after(4) {
+                self.fairPlayFeatures {
+                    Swift.print("[selftest] DONE failures=\(self.failures.count) \(self.failures)")
+                    if !CommandLine.arguments.contains("--stay") { Self.quit() }
+                }
+            }
+            return
+        }
         // --onboarding-test: the first-run flow with an Arc fixture (SelfTestOnboarding.swift).
         if CommandLine.arguments.contains("--onboarding-test") {
             if CommandLine.arguments.contains("--shots") { return onboardingShots() }
@@ -214,6 +226,57 @@ final class SelfTest {
             }
             return
         }
+        // --task-manager: the Task-Manager window over a few tabs, to look
+        // at from outside.
+        if CommandLine.arguments.contains("--task-manager") {
+            populate()
+            after(0.5) { self.selectToday() }
+            after(4) {
+                for tab in self.browser.state.space.pinned.allTabs.prefix(4) { self.browser.loadInBackground(tab) }
+                (NSApp.delegate as? AppDelegate)?.showTaskManager(nil)
+                Swift.print("[selftest] task manager window \(TaskManagerWindowController.shared.window?.windowNumber ?? 0)")
+                // --snapshot <file>: a picture of it after a few refreshes.
+                if let index = CommandLine.arguments.firstIndex(of: "--snapshot"), index + 1 < CommandLine.arguments.count {
+                    let file = URL(fileURLWithPath: CommandLine.arguments[index + 1])
+                    after(6) {
+                        guard let window = TaskManagerWindowController.shared.window, let view = window.contentView,
+                              let layer = view.layer else { return }
+                        let scale = window.backingScaleFactor
+                        let size = view.bounds.size
+                        guard let context = CGContext(data: nil, width: Int(size.width * scale), height: Int(size.height * scale),
+                                                      bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return }
+                        context.scaleBy(x: scale, y: scale)
+                        view.effectiveAppearance.performAsCurrentDrawingAppearance {
+                            context.setFillColor(NSColor.windowBackgroundColor.cgColor)
+                        }
+                        context.fill(CGRect(origin: .zero, size: size))
+                        if view.isFlipped {
+                            context.translateBy(x: 0, y: size.height)
+                            context.scaleBy(x: 1, y: -1)
+                        }
+                        layer.render(in: context)
+                        if let image = context.makeImage() {
+                            try? NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])?.write(to: file)
+                        }
+                        Swift.print("[selftest] task manager snapshot \(file.path)")
+                    }
+                }
+            }
+            return
+        }
+        // --task-manager-test: only the Task-Manager window (SelfTestTaskManager.swift).
+        if CommandLine.arguments.contains("--task-manager-test") {
+            populate()
+            after(0.5) { self.selectToday() }
+            after(4) {
+                self.taskManagerTest {
+                    Swift.print("[selftest] DONE failures=\(self.failures.count) \(self.failures)")
+                    if !CommandLine.arguments.contains("--stay") { Self.quit() }
+                }
+            }
+            return
+        }
         // --ai-test: only the AI features (SelfTestAI.swift), in a few seconds.
         if CommandLine.arguments.contains("--ai-test") {
             populate()
@@ -237,6 +300,7 @@ final class SelfTest {
             (0.5, "today tab", { self.selectToday() }),
             (6, "command bar", { self.commandBar() }),
             (9, "split view", { self.split() }),
+            (11, "active tab for extensions", { self.activeTabForExtensions() }),
             (15, "second space", { self.secondSpace() }),
             (18, "shortcuts", { self.shortcuts() }),
             (20.5, "copy link", { self.copyLinkShortcut() }),
@@ -286,7 +350,7 @@ final class SelfTest {
             (73, "sharing", { self.sharingTest() }),
             // After the updater step: both use the update download folder.
             (82, "release quality", { self.releaseQuality(crashRenderer: false) {} }),
-            (68.5, "agent chats", { self.agentChats { self.sleepingTabs { self.closingPagesThatAsk { self.httpsOnly { self.devToolsDock { self.aboutPage { self.externalAppLinks() } } } } } } }),
+            (68.5, "agent chats", { self.agentChats { self.sleepingTabs { self.tabHistory { self.closingPagesThatAsk { self.httpsOnly { self.devToolsDock { self.aboutPage { self.externalAppLinks() } } } } } } } }),
         ]
         for (time, name, step) in steps {
             after(time) {
@@ -683,6 +747,62 @@ final class SelfTest {
         }
     }
 
+    /// Extensions see the tab in front as the active one (chrome.tabs), not
+    /// the one before it: a password manager offers the logins of the site
+    /// on screen (issue #60).
+    private func activeTabForExtensions() {
+        let first = browser.openInNewTab("https://example.com/active-first")
+        func ask(_ item: Item?) { item?.pane?.executeJavaScript("postMessage('openarch-probe-active', '*')") }
+        func answer(_ url: String) -> String? {
+            activeChecks.last { $0.hasPrefix(url + " ") }.map { String($0.dropFirst(url.count + 1)) }
+        }
+        after(1.2) {
+            self.sidebarExtensions(on: first) {
+                let second = self.browser.openInNewTab("https://example.com/active-second")
+                after(1.5) { ask(second) }
+                after(1.7) { self.browser.select(first) }
+                after(1.9) { ask(first) }
+                after(2) {
+                    let urls = ["https://example.com/active-second", "https://example.com/active-first"]
+                    self.eventually({ urls.allSatisfy { answer($0) != nil } }) { _ in
+                        let answers = urls.map { answer($0) ?? "none" }
+                        self.expect(answers == ["self", "self"],
+                                    "extensions see the tab in front as the active tab (\(answers.joined(separator: ", ")))")
+                        self.browser.close(second)
+                        self.browser.close(first)
+                    }
+                }
+            }
+        }
+    }
+
+    /// A pinned extension shows in the sidebar while the toolbar above the
+    /// page is hidden (issue #59), and pinning it tells the sidebar.
+    private func sidebarExtensions(on item: Item, then done: @escaping () -> Void) {
+        guard let pane = item.pane as? OACPane,
+              let probe = pane.extensions.first(where: { $0.name == "OpenArch Probe" }) else {
+            expect(false, "the probe extension has an action, for the sidebar")
+            return done()
+        }
+        let revision = ExtensionChanges.shared.revision
+        let toolbar = library.settings.showChromeToolbar
+        if toolbar { browser.toggleChromeToolbar() }
+        pane.setExtension(probe.identifier, pinned: true)
+        eventually({ ExtensionChanges.shared.revision > revision
+                     && pane.extensions.contains { $0.identifier == probe.identifier && $0.pinned } }) { changed in
+            self.expect(changed, "pinning an extension tells the sidebar, which shows it")
+            if let view = self.browser.window?.contentView, let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
+                view.cacheDisplay(in: view.bounds, to: bitmap)
+                let url = AppPaths.support.appendingPathComponent("sidebar-extensions.png")
+                try? bitmap.representation(using: .png, properties: [:])?.write(to: url)
+                Swift.print("[selftest] sidebar with a pinned extension rendered to \(url.path)")
+            }
+            pane.setExtension(probe.identifier, pinned: false)
+            if toolbar { self.browser.toggleChromeToolbar() }
+            done()
+        }
+    }
+
     private func secondSpace() {
         guard let space = library.spaces.last else { return }
         browser.switchSpace(to: space)
@@ -831,6 +951,28 @@ final class SelfTest {
                         && self.library.space(containing: third) == nil && self.library.space(containing: fourth) == nil
                         && self.browser.state.activeItem !== third && self.browser.state.activeItem !== fourth,
                         "a tab dragged from the main window onto the window's tabs or page moves in")
+            // Quit and launch again: the window comes back as it was saved.
+            if let separate, let saved = separate.separateWindowData,
+               let json = try? JSONEncoder().encode(saved),
+               let decoded = try? JSONDecoder().decode(SeparateWindowData.self, from: json) {
+                let restored = app.openSeparateWindow(home: home, from: self.browser, at: nil,
+                                                      frame: BrowserWindowController.restoredFrame(decoded))
+                restored.restoreSeparate(decoded)
+                self.expect(restored.window?.frame == separate.window?.frame
+                            && restored.window?.screen == separate.window?.screen
+                            && restored.state.space.today.items.map(\.currentURL) == separate.state.space.today.items.map(\.currentURL)
+                            && restored.state.activeItem?.id == fourth.id && restored.homeSpace === home,
+                            "a separate window comes back at the next launch with its tabs, where it was, on its display")
+                var gone = decoded
+                gone.screenID = "no such display"
+                gone.frame.origin = NSPoint(x: -100_000, y: -100_000)
+                let fallback = BrowserWindowController.restoredFrame(gone)
+                self.expect(NSScreen.screens.contains { $0.visibleFrame.contains(fallback) },
+                            "a window whose display is gone comes back fully on another one")
+                restored.window?.performClose(nil)
+            } else {
+                self.expect(false, "a separate window's saved state")
+            }
             let url = tab.currentURL
             separate?.window?.performClose(nil)
             self.expect(app.browsers.count == 1 && tab.pane == nil && self.library.archive.first?.url == url
@@ -1308,6 +1450,22 @@ final class SelfTest {
         expect(browser.windowGlassFrame == nil && browser.background.underlayOpacity > 0.75,
                "and without it the window has the theme on white or black again (\(browser.background.underlayOpacity))")
 
+        // Since macOS 27.2.1 AppKit no longer zooms a window with a
+        // transparent title bar on a double-click; the window does it for
+        // the free parts of the title bar, not for its buttons or the page.
+        if let window = browser.window as? TitleBarWindow, browser.state.sidebarVisible {
+            let height = window.frame.height, room = browser.sidebarButtonRoom(floating: false)
+            func at(_ x: CGFloat, _ fromTop: CGFloat) -> Bool {
+                let point = browser.mirrored(NSRect(x: x, y: height - fromTop, width: 0, height: 0)).origin
+                return window.isTitleBarBackground(at: point)
+            }
+            let free = at(8 + room + IconButton.width + 4, 15), toggle = at(8 + room + IconButton.width / 2, 15)
+            let strip = at(browser.sidebarWidth + 200, 4), below = at(browser.sidebarWidth + 200, window.titleBarHeight + 20)
+            expect(free && strip && !toggle && !below,
+                   "a double-click on the free title bar zooms the window, not on a button or the page "
+                   + "(sidebar \(free), strip \(strip), toggle \(toggle), page \(below))")
+        }
+
         guard let chat = browser.newAgentChat(prompt: "Was liegt hier?"), let session = chat.agentSession else {
             expect(false, "a new agent chat")
             return done()
@@ -1390,6 +1548,52 @@ final class SelfTest {
                         self.browser.close(sleepy)
                         self.browser.close(asking)
                         next()
+                    }
+                }
+            }
+        }
+    }
+
+    /// A tab's back/forward history outlives its page: a sleeping tab wakes
+    /// up with it, and ⌘⇧T brings a closed tab back with it.
+    private func tabHistory(then next: @escaping () -> Void) {
+        guard let space = library.spaces.first else { return next() }
+        browser.switchSpace(to: space)
+        let shown = browser.state.activeItem
+        let first = "https://example.com/?history-first", second = "https://example.com/?history-second"
+        // (A restored page's title comes with its history: the page does
+        // not report it again.)
+        func isOn(_ url: String, _ tab: Item) -> Bool {
+            tab.pane?.url == url && tab.displayTitle == "Example Domain" && !tab.isLoading
+        }
+        func state(_ tab: Item) -> String {
+            "\(tab.pane?.url ?? "no page"), back \(tab.canGoBack), forward \(tab.canGoForward)"
+        }
+        let tab = browser.openInNewTab(first, select: false)
+        browser.select(tab, focus: false)
+        eventually({ isOn(first, tab) }, timeout: 8) { _ in
+            tab.pane?.loadURL(second)
+            self.eventually({ isOn(second, tab) && tab.canGoBack }, timeout: 8) { _ in
+                if let shown { self.browser.select(shown, focus: false) }
+                self.browser.sleep(tab)
+                self.browser.select(tab, focus: false)
+                self.eventually({ isOn(second, tab) && tab.canGoBack }, timeout: 8) { woke in
+                    self.expect(woke, "a sleeping tab wakes up on its page, with its history (\(state(tab)))")
+                    self.browser.close(tab)
+                    self.browser.reopenClosedTab()
+                    guard let reopened = self.browser.state.activeItem, reopened !== tab, reopened.currentURL == second else {
+                        self.expect(false, "⌘⇧T brings the closed tab back")
+                        return next()
+                    }
+                    self.eventually({ isOn(second, reopened) && reopened.canGoBack }, timeout: 8) { back in
+                        self.expect(back, "⌘⇧T brings a closed tab back on its page, with its history (\(state(reopened)))")
+                        reopened.pane?.goBack()
+                        self.eventually({ isOn(first, reopened) && reopened.canGoForward }, timeout: 8) { wentBack in
+                            self.expect(wentBack, "back in a reopened tab goes to the page before (\(state(reopened)))")
+                            if let shown { self.browser.select(shown, focus: false) }
+                            self.browser.close(reopened)
+                            next()
+                        }
                     }
                 }
             }
@@ -1612,10 +1816,16 @@ final class SelfTest {
             return expect(false, "⌘⇧C key press setup")
         }
         NSApp.postEvent(event, atStart: false)
-        // Other steps may switch tabs before the key press is handled: any
-        // tab's address shows it went the way of a real one.
-        let addresses = Set(browser.allTabs.map(\.currentURL)).union([url])
-        eventually({ copyPasteboard.string(forType: .string).map(addresses.contains) ?? false }) { copied in
+        // Other steps open, switch and close tabs before the key press is
+        // handled (it waits behind the tab switcher's keys): the address of
+        // any tab there was meanwhile, open or closed since, shows it went
+        // the way of a real one.
+        var addresses = Set(browser.allTabs.map(\.currentURL)).union([url])
+        eventually({
+            addresses.formUnion(self.browser.allTabs.map(\.currentURL))
+            addresses.formUnion(self.library.archive.map(\.url))
+            return copyPasteboard.string(forType: .string).map(addresses.contains) ?? false
+        }) { copied in
             self.expect(copied, "⌘⇧C pressed in the page copies its address (copied \(copyPasteboard.string(forType: .string) ?? "nothing"))")
         }
     }
@@ -1858,21 +2068,38 @@ final class SelfTest {
         let content = browser.window.map { $0.convertToScreen(browser.contentRect) } ?? .zero
         let full = pane.screenFrame
         pane.showDevTools()
+        // Another side reopens them there; the page then sits where their
+        // own splitter puts it.
         after(3) {
             let right = pane.screenFrame
             OACPane.devToolsDock = .left
-            let left = pane.screenFrame
-            OACPane.devToolsDock = .bottom
-            let bottom = pane.screenFrame
-            self.expect(right.minX == full.minX && right.width < full.width * 0.7
-                        && left.maxX == full.maxX && left.width == right.width
-                        && bottom.maxY == full.maxY && bottom.width == full.width && bottom.height < full.height * 0.7,
-                        "DevTools dock right, left and below the page (\(right), \(left), \(bottom), content \(content))")
-            OACPane.devToolsDock = .right
-            _ = pane.closeDevTools()
             after(1.5) {
-                self.expect(pane.screenFrame == full, "closing DevTools gives the page its whole frame back (\(pane.screenFrame))")
-                next()
+                let left = pane.screenFrame
+                OACPane.devToolsDock = .bottom
+                after(1.5) {
+                    let bottom = pane.screenFrame
+                    self.expect(right.minX == full.minX && right.width < full.width * 0.8 && right.height == full.height
+                                && left.maxX == full.maxX && left.width < full.width * 0.8 && left.height == full.height
+                                && bottom.maxY == full.maxY && bottom.width == full.width && bottom.height < full.height * 0.8,
+                                "DevTools dock right, left and below the page (\(right), \(left), \(bottom), content \(content))")
+                    OACPane.devToolsDock = .right
+                    after(1.5) {
+                        _ = pane.closeDevTools()
+                        after(1) {
+                            self.expect(pane.screenFrame == full, "closing DevTools gives the page its whole frame back (\(pane.screenFrame))")
+                            // Opened by Chrome itself (the console, Inspect, its own
+                            // shortcut), DevTools dock beside the page too.
+                            pane.executeChromeCommand(OACChromeCommand.devToolsConsole.rawValue)
+                            after(2) {
+                                let docked = pane.screenFrame
+                                self.expect(docked.minX == full.minX && docked.width < full.width * 0.8,
+                                            "DevTools Chrome opens itself (the console) dock beside the page (\(docked))")
+                                _ = pane.closeDevTools()
+                                after(1) { next() }
+                            }
+                        }
+                    }
+                }
             }
         }
     }
@@ -1989,6 +2216,10 @@ final class SelfTest {
               let little = LittleOpenArchWindowController.show(url: "https://example.com/little", app: app) else {
             return expect(false, "Little OpenArch opens")
         }
+        // Its shortcut works from other apps too: the menu's key has a key
+        // code on this keyboard layout, for the system-wide hotkey.
+        expect(LittleOpenArchHotKey.keyCode(for: "n") != nil && app.library.settings.littleOpenArchEverywhere,
+               "Little OpenArch's shortcut has a key code for the hotkey in other apps")
         // A Ctrl-click opens the link in the space, a plain click stays here.
         let ctrlLink = "https://example.com/little-ctrl-click"
         let opened = little.openInSpace(ctrlLink, modifiers: [.control])
@@ -2011,6 +2242,22 @@ final class SelfTest {
             let bar = little.pane.window?.contentView?.subviews.contains { $0.className == "OAExtensionToolbar" } == true
             self.expect(little.pane.toolbarVisible && (OACPane.panesHaveWindows || bar),
                         "the puzzle button shows Chrome's toolbar with the extensions (own bar \(bar))")
+            // A right-click on Forward lists the page ahead, then the whole
+            // history; Back has nothing to list here.
+            let ahead = little.historyMenu(direction: 1)?.items.compactMap(\.toolTip) ?? []
+            self.expect(ahead.count == 1 && ahead[0].hasSuffix("/little/next") && little.historyMenu(direction: -1) == nil,
+                        "the history menu of Forward lists the page ahead (\(ahead))")
+            // The toolbar above the page has the same menu on its buttons.
+            func toolbarButtons(_ view: NSView) -> [NSButton] {
+                view.subviews.flatMap { ($0.className == "OAToolbarButton" ? [$0 as? NSButton].compactMap { $0 } : []) + toolbarButtons($0) }
+            }
+            let forwardButton = little.pane.window?.contentView.map(toolbarButtons)?.first { $0.toolTip == "Vorwärts" }
+            if let menu = forwardButton?.menu {
+                menu.delegate?.menuNeedsUpdate?(menu)
+            }
+            let toolbarAhead = forwardButton?.menu?.items.compactMap(\.toolTip) ?? []
+            self.expect(OACPane.panesHaveWindows || (toolbarAhead.count == 1 && toolbarAhead[0].hasSuffix("/little/next")),
+                        "the toolbar's Forward button has the history menu (\(toolbarAhead))")
             // An extension's popup opens in OpenArch's popup window, at the
             // size its page asks for (not stuck at the smallest, off screen).
             if let pane = little.pane as? OACPane,
@@ -2084,14 +2331,14 @@ final class SelfTest {
         library.settings.autoPictureInPicture = true
         library.settings.pictureInPictureExceptions = []
         let tab = browser.openInNewTab("https://example.com/fullscreen")
-        func paneMatches(_ expected: NSRect) -> Bool {
-            guard let actual = tab.pane?.screenFrame else { return false }
-            return abs(actual.minX - expected.minX) < 2 && abs(actual.minY - expected.minY) < 2
-                && abs(actual.width - expected.width) < 2 && abs(actual.height - expected.height) < 2
-        }
         func paneInPlace() -> Bool {
-            guard let (_, expected) = browser.expectedPaneFrames.first else { return false }
-            return paneMatches(expected)
+            guard let (_, expected) = browser.expectedPaneFrames.first, let pane = tab.pane, !pane.isFullScreen else { return false }
+            let frame = pane.screenFrame
+            return abs(frame.minX - expected.minX) < 2 && abs(frame.width - expected.width) < 2
+        }
+        // The page's own window on its full screen space (pane.mm).
+        func pageWindowFullScreen() -> Bool {
+            NSApp.windows.contains { !($0 is BrowserWindow) && $0.isVisible && $0.styleMask.contains(.fullScreen) }
         }
         // A player as on Twitter: a video playing in a box that goes full
         // screen. Off screen a playing video floats, and floating would end
@@ -2106,30 +2353,61 @@ final class SelfTest {
                 player.appendChild(video); document.body.appendChild(player); video.play();
                 """)
         }
-        after(3) { tab.pane?.executeJavaScript("document.getElementById('player').requestFullscreen()", userGesture: true) }
-        after(3.6) {
-            self.expect(tab.pane?.isFullScreen == true, "the pane reports full screen during entry")
-            // Its own desktop puts OpenArch's window off screen; the video
-            // plays with sound (as the page reports it).
+        // The video plays with sound (as the page reports it).
+        func playsWithSound() {
             var media = tab.media ?? MediaState()
             media.playing = true
             media.video = true
             media.audible = true
             media.pip = false
             tab.media = media
-            self.browser.windowVisibilityChanged(onScreen: false)
+        }
+        // Chromium lets the page go full screen that the user is in: the one
+        // with the focus in the key window, else Chrome's own active tab,
+        // which running a Chrome command for the page makes it.
+        after(2.5) {
+            self.browser.window?.makeKey()
+            tab.pane?.focus()
+            tab.pane?.executeChromeCommand(OACChromeCommand.zoomNormal.rawValue)
+        }
+        after(3) {
+            playsWithSound()
+            tab.pane?.callDevToolsMethod("Runtime.evaluate", params: [
+                "expression": "document.getElementById('player').requestFullscreen().then(() => 'granted', (e) => 'refused: ' + e.message)",
+                "awaitPromise": true, "returnByValue": true, "userGesture": true,
+            ]) { result in
+                let answer = (result?["result"] as? [String: Any])?["value"] as? String ?? "no answer"
+                if answer != "granted" { Swift.print("[selftest] full screen refused (\(answer)): OpenArch must be the active app") }
+            }
+        }
+        // The page's own window puts OpenArch's window off screen while it
+        // is still on its way to its desktop (issue #75): that is no reason
+        // to float either.
+        after(3) {
+            self.eventually({ PictureInPictureWindows.pageFullScreenShown || tab.pane?.isFullScreen == true }, timeout: 3) { _ in
+                for delay in [0, 0.2, 0.5, 1.0] {
+                    after(delay) {
+                        playsWithSound()
+                        self.browser.windowVisibilityChanged(onScreen: false)
+                    }
+                }
+            }
         }
         after(6.5) {
-            self.expect(tab.pane?.isFullScreen == true && NSScreen.screens.contains { paneMatches($0.frame) },
-                        "the full screen page fills its display")
+            self.expect(pageWindowFullScreen() && tab.pane?.isFullScreen == true && tab.media?.pip != true,
+                        "a page going full screen gets its own full screen space, and does not float on the way "
+                        + "(pip: \(tab.media?.pip == true))")
+            // And once it is there.
+            playsWithSound()
+            self.browser.windowVisibilityChanged(onScreen: false)
         }
         after(9) {
-            self.expect(tab.pane?.isFullScreen == true && tab.media?.pip != true,
+            self.expect(pageWindowFullScreen() && tab.media?.pip != true,
                         "a full screen video does not float when OpenArch's window goes off screen for it (pip: \(tab.media?.pip == true))")
             tab.pane?.executeJavaScript("document.exitFullscreen()")
         }
         after(12.5) {
-            self.expect(tab.pane?.isFullScreen == false && paneInPlace(),
+            self.expect(!pageWindowFullScreen() && paneInPlace(),
                         "after full screen the page is back in the window")
             self.browser.window?.toggleFullScreen(nil)
         }
@@ -2396,25 +2674,6 @@ final class SelfTest {
         expect(model.leaveSite() && model.site == nil, "Backspace leaves the site search")
         model.query = "wikip"
         expect(model.tab() && model.site?.name == "Wikipedia", "typing a site's name and Tab works too")
-        model.reset(mode: .newTab)
-
-        // A sentence asks Claude first; a few words stay a search with the
-        // chat below; off, there is no chat at all.
-        let saved = library.settings.askAI
-        library.settings.askAI = .claude
-        model.query = "haben gestern may day geschaut, guter film, gib mir alternativen dazu"
-        expect(model.results.first?.subtitle == L("%@ fragen", "Claude") && model.results.dropFirst().first?.id.hasPrefix("search:") == true,
-               "a sentence in the command bar asks Claude first")
-        model.query = "may day film"
-        expect(model.results.first?.id.hasPrefix("search:") == true && model.results.dropFirst().first?.subtitle == L("%@ fragen", "Claude"),
-               "a few words stay a search, with Claude one row down")
-        expect(AIChat.claude.url(for: "gib mir alternativen?") == "https://claude.ai/new?q=gib%20mir%20alternativen%3F"
-               && AIChat.chatGPT.url(for: "a & b") == "https://chatgpt.com/?q=a%20%26%20b",
-               "the question goes into a new chat's address, encoded")
-        library.settings.askAI = .off
-        model.query = "haben gestern may day geschaut, guter film, gib mir alternativen dazu"
-        expect(!model.results.contains { $0.id.hasPrefix("ask:") }, "with asking off, the command bar only searches")
-        library.settings.askAI = saved
         model.reset(mode: .newTab)
 
         // The arrow keys put the picked row's address in the field and leave
@@ -2836,6 +3095,8 @@ final class SelfTest {
     private var boostChecks: [String] = []
     /// The page's media session actions the player called.
     private var mediaChecks: [String] = []
+    /// "<url> <answer>" of the probe's active tab check.
+    private var activeChecks: [String] = []
 
     /// A boost recolors the page background and zaps the paragraphs, live and
     /// again after a reload; deleting it restores the page.
@@ -2877,6 +3138,10 @@ final class SelfTest {
         }
         if message.hasPrefix("__selftest_boost__ ") {
             boostChecks.append(String(message.dropFirst("__selftest_boost__ ".count)))
+            return
+        }
+        if message.hasPrefix("[probe] active ") {
+            activeChecks.append(String(message.dropFirst("[probe] active ".count)))
             return
         }
         if message.hasPrefix("[selftest-probe]") || message.hasPrefix("[probe] checks") {

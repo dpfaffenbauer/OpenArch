@@ -17,7 +17,6 @@
 "%@ beenden?" = "%@ beenden?";
 "%@ durchsuchen" = "%@ durchsuchen";
 "%@ durchsuchen …" = "%@ durchsuchen …";
-"%@ fragen" = "%@ fragen";
 "%@ gehörte zu „%@“ und gilt jetzt hier." = "%@ gehörte zu „%@“ und gilt jetzt hier.";
 "%@ in %@. Dein Browserfenster wartet." = "%@ in %@. Dein Browserfenster wartet.";
 "%@ ist bereit" = "%@ ist bereit";
@@ -28,10 +27,12 @@
 "%@ nicht erlaubt" = "%@ nicht erlaubt";
 "%@ offen" = "%@ offen";
 "%@ spielt geschützte Videos und Musik nur mit Apples FairPlay, darum läuft sie mit Safaris Engine. Chrome-Erweiterungen und Chromes DevTools gibt es hier nicht (⌥⌘I öffnet den Web Inspector), und Logins aus Chromium gelten hier nicht: Du meldest dich einmal neu an." = "%@ spielt geschützte Videos und Musik nur mit Apples FairPlay, darum läuft sie mit Safaris Engine. Chrome-Erweiterungen und Chromes DevTools gibt es hier nicht (⌥⌘I öffnet den Web Inspector), und Logins aus Chromium gelten hier nicht: Du meldest dich einmal neu an.";
+"%@ spielt in Chromium gerade nicht" = "%@ spielt in Chromium gerade nicht";
 "%@ spielt mit Safaris Engine" = "%@ spielt mit Safaris Engine";
 "%@ · %lld Lesezeichen · %@" = "%@ · %lld Lesezeichen · %@";
 "%@-Lesezeichen" = "%@-Lesezeichen";
 "%@-Suche" = "%@-Suche";
+"%@/s" = "%@/s";
 "%@: %lld Cookies (Logins) und %lld Passwörter übernommen.%@" = "%@: %lld Cookies (Logins) und %lld Passwörter übernommen.%@";
 "%@: %lld Passwörter übernommen%@." = "%@: %lld Passwörter übernommen%@.";
 "%@: sie kommen ins Archiv (Bibliothek › Archiv, ⇧⌘T), von wo du sie wieder öffnen kannst. Die Ordner gehen verloren." = "%@: sie kommen ins Archiv (Bibliothek › Archiv, ⇧⌘T), von wo du sie wieder öffnen kannst. Die Ordner gehen verloren.";
@@ -69,6 +70,7 @@
 "%lld schon von einem früheren Import da, nicht doppelt angelegt" = "%lld schon von einem früheren Import da, nicht doppelt angelegt";
 "%lld ungelesen" = "%lld ungelesen";
 "%lld von %lld" = "%lld von %lld";
+"%lld weitere" = "%lld weitere";
 "%lld weitere zeigen" = "%lld weitere zeigen";
 "%lld-mal" = "%lld-mal";
 "(Binärdatei)" = "(Binärdatei)";
@@ -225,6 +227,7 @@
 "Browser" = "Browser";
 "Browser-Einstellungen" = "Browser-Einstellungen";
 "Bänder" = "Bänder";
+"CPU" = "CPU";
 "CSS" = "CSS";
 "Charter" = "Charter";
 "Chat löschen" = "Chat löschen";
@@ -251,7 +254,6 @@
 "Claude bekommt Adresse, Titel und Text der Seite. Markierter Text wird zum Fokus, mit @ nimmst du weitere Tabs dazu. Läuft mit deinem Claude-Login, ohne API-Schlüssel." = "Claude bekommt Adresse, Titel und Text der Seite. Markierter Text wird zum Fokus, mit @ nimmst du weitere Tabs dazu. Läuft mit deinem Claude-Login, ohne API-Schlüssel.";
 "Claude denkt nach …" = "Claude denkt nach …";
 "Claude sortiert %lld Tabs …" = "Claude sortiert %lld Tabs …";
-"Claude öffnet claude.ai, ChatGPT öffnet chatgpt.com." = "Claude öffnet claude.ai, ChatGPT öffnet chatgpt.com.";
 "Comic Sans MS" = "Comic Sans MS";
 "Connectors" = "Connectors";
 "Cookies und gespeicherte Daten dieser Website löschen?" = "Cookies und gespeicherte Daten dieser Website löschen?";
@@ -316,6 +318,7 @@
 "Die Library.json dieser Sicherung lässt sich nicht lesen." = "Die Library.json dieser Sicherung lässt sich nicht lesen.";
 "Die Namen macht Apples Modell auf diesem Mac. Es bekommt nur den Titel ohne Zähler und E-Mail-Adressen und den Host der Seite, nie ihren Inhalt, den Verlauf oder den Rest der Adresse. Umbenannte Tabs, Favoriten, Ordner, Splits und private Fenster bleiben, wie sie sind. Ausschalten löscht die Namen." = "Die Namen macht Apples Modell auf diesem Mac. Es bekommt nur den Titel ohne Zähler und E-Mail-Adressen und den Host der Seite, nie ihren Inhalt, den Verlauf oder den Rest der Adresse. Umbenannte Tabs, Favoriten, Ordner, Splits und private Fenster bleiben, wie sie sind. Ausschalten löscht die Namen.";
 "Die Schritte vom ersten Start noch einmal: Import aus Arc, Konten, Farben, Standardbrowser." = "Die Schritte vom ersten Start noch einmal: Import aus Arc, Konten, Farben, Standardbrowser.";
+"Die Seite wurde beendet" = "Die Seite wurde beendet";
 "Die Spaces, die du mitnehmen willst. Arc selbst bleibt, wie es ist." = "Die Spaces, die du mitnehmen willst. Arc selbst bleibt, wie es ist.";
 "Die Sprache von OpenArch. „System“ folgt macOS und nimmt Englisch, wenn macOS eine Sprache wählt, die OpenArch nicht hat. Die Änderung gilt nach einem Neustart." = "Die Sprache von OpenArch. „System“ folgt macOS und nimmt Englisch, wenn macOS eine Sprache wählt, die OpenArch nicht hat. Die Änderung gilt nach einem Neustart.";
 "Die Stable-Version %@ lässt sich nicht automatisch installieren." = "Die Stable-Version %@ lässt sich nicht automatisch installieren.";
@@ -360,7 +363,6 @@
 "Ein Ordner mit je einem Web-Store-Link pro Extension, falls du sie lieber neu installierst." = "Ein Ordner mit je einem Web-Store-Link pro Extension, falls du sie lieber neu installierst.";
 "Ein Profil hält Logins, Cookies, Verlauf, Passwörter und Extensions getrennt, etwa für ein zweites Google-Konto. Welches Profil ein Space nutzt, stellst du im Space ein (Doppelklick auf seinen Namen)." = "Ein Profil hält Logins, Cookies, Verlauf, Passwörter und Extensions getrennt, etwa für ein zweites Google-Konto. Welches Profil ein Space nutzt, stellst du im Space ein (Doppelklick auf seinen Namen).";
 "Ein Profil mit diesem Namen gibt es schon." = "Ein Profil mit diesem Namen gibt es schon.";
-"Ein Satz oder eine Frage in der Befehlsleiste (⌘T) öffnet mit Enter einen neuen Chat, mit deinem Login dort und damit deinem Abo, ganz ohne API-Schlüssel. Kurze Suchen bleiben bei der Suchmaschine, der Chat steht eine Zeile darunter." = "Ein Satz oder eine Frage in der Befehlsleiste (⌘T) öffnet mit Enter einen neuen Chat, mit deinem Login dort und damit deinem Abo, ganz ohne API-Schlüssel. Kurze Suchen bleiben bei der Suchmaschine, der Chat steht eine Zeile darunter.";
 "Ein Teil von OpenArch ist abgestürzt" = "Ein Teil von OpenArch ist abgestürzt";
 "Ein laufendes Video mit Ton spielt in einem kleinen Fenster weiter, wenn du den Tab verlässt." = "Ein laufendes Video mit Ton spielt in einem kleinen Fenster weiter, wenn du den Tab verlässt.";
 "Eine Farbe pro Space, und hell oder dunkel für Seiten und Fenster. Das Fenster dahinter zeigt es sofort." = "Eine Farbe pro Space, und hell oder dunkel für Seiten und Fenster. Das Fenster dahinter zeigt es sofort.";
@@ -414,8 +416,6 @@
 "Frag zu dieser Seite … (@ für Tabs)" = "Frag zu dieser Seite … (@ für Tabs)";
 "Frag zur Auswahl …" = "Frag zur Auswahl …";
 "Fragen" = "Fragen";
-"Fragen an" = "Fragen an";
-"Fragen in der Befehlsleiste" = "Fragen in der Befehlsleiste";
 "Futura" = "Futura";
 "Füge einen OpenArch-Link ein (https://openarch.app/s/#…)." = "Füge einen OpenArch-Link ein (https://openarch.app/s/#…).";
 "Für Claude Code, Playwright oder Puppeteer: Seiten öffnen, klicken, Formulare ausfüllen, Screenshots, Konsole und Netzwerk." = "Für Claude Code, Playwright oder Puppeteer: Seiten öffnen, klicken, Formulare ausfüllen, Screenshots, Konsole und Netzwerk.";
@@ -425,6 +425,8 @@
 "Gelöscht; der Link zeigt noch den letzten Stand." = "Gelöscht; der Link zeigt noch den letzten Stand.";
 "Georgia" = "Georgia";
 "Geprüft %@" = "Geprüft %@";
+"Gesamt: %@ CPU · %@" = "Gesamt: %@ CPU · %@";
+"Gesamten Verlauf anzeigen" = "Gesamten Verlauf anzeigen";
 "Geschlossenen Tab wieder öffnen" = "Geschlossenen Tab wieder öffnen";
 "Geschlossenen Tab wiederherstellen" = "Geschlossenen Tab wiederherstellen";
 "Geschlossenes Fenster wieder öffnen" = "Geschlossenes Fenster wieder öffnen";
@@ -478,6 +480,7 @@
 "In Split View öffnen" = "In Split View öffnen";
 "In den Papierkorb" = "In den Papierkorb";
 "In der Befehlsleiste das Kürzel oder den Namen tippen und Tab drücken, dann den Suchbegriff. %s steht für den Suchbegriff." = "In der Befehlsleiste das Kürzel oder den Namen tippen und Tab drücken, dann den Suchbegriff. %s steht für den Suchbegriff.";
+"In diesem Build nicht enthalten." = "In diesem Build nicht enthalten.";
 "In diesem Ordner ist keine Sicherung von OpenArch (Library.json fehlt)." = "In diesem Ordner ist keine Sicherung von OpenArch (Library.json fehlt).";
 "In neuem Tab öffnen" = "In neuem Tab öffnen";
 "In welchem Ordner soll der Agent arbeiten?" = "In welchem Ordner soll der Agent arbeiten?";
@@ -565,6 +568,7 @@
 "Links von %@ immer in „%@“ öffnen" = "Links von %@ immer in „%@“ öffnen";
 "Links wie in Arc, oder rechts. Gilt für alle Fenster; die Ampel bleibt oben links." = "Links wie in Arc, oder rechts. Gilt für alle Fenster; die Ampel bleibt oben links.";
 "Little OpenArch" = "Little OpenArch";
+"Little OpenArch aus jeder App" = "Little OpenArch aus jeder App";
 "Logins" = "Logins";
 "Logins aus Arc" = "Logins aus Arc";
 "Logins und Passwörter" = "Logins und Passwörter";
@@ -593,6 +597,7 @@
 "Mit Claude Code verbinden" = "Mit Claude Code verbinden";
 "Mit Google anmelden" = "Mit Google anmelden";
 "Mit Passwort schützen" = "Mit Passwort schützen";
+"Mit Safaris Engine öffnen" = "Mit Safaris Engine öffnen";
 "Mit der KI-Steuerung (Einstellungen › KI) kann er auch deine Tabs bedienen." = "Mit der KI-Steuerung (Einstellungen › KI) kann er auch deine Tabs bedienen.";
 "Mit der KI-Steuerung kann er auch deine Tabs bedienen." = "Mit der KI-Steuerung kann er auch deine Tabs bedienen.";
 "Mit der Seite chatten" = "Mit der Seite chatten";
@@ -615,6 +620,8 @@
 "Neben dem aktuellen Tab öffnen …" = "Neben dem aktuellen Tab öffnen …";
 "Nebeneinander anzeigen" = "Nebeneinander anzeigen";
 "Nein" = "Nein";
+"Netflix und Disney+ in Chromium" = "Netflix und Disney+ in Chromium";
+"Netzwerk" = "Netzwerk";
 "Neu anfangen" = "Neu anfangen";
 "Neu laden" = "Neu laden";
 "Neu laden (⌘R)" = "Neu laden (⌘R)";
@@ -745,6 +752,7 @@
 "Profile werden **nicht** zwischen Computern synchronisiert." = "Profile werden **nicht** zwischen Computern synchronisiert.";
 "Profile, Sidebar und Verlauf" = "Profile, Sidebar und Verlauf";
 "Projekt" = "Projekt";
+"Prozess beenden" = "Prozess beenden";
 "QR-Code des Links" = "QR-Code des Links";
 "Quellcode auf GitHub" = "Quellcode auf GitHub";
 "Quelltext anzeigen" = "Quelltext anzeigen";
@@ -816,12 +824,14 @@
 "Spaces verwalten …" = "Spaces verwalten …";
 "Spaces, Favoriten, Ordner und Tabs, dazu Logins und Cookies, Passwörter, Verlauf, Website-Daten und Extensions. OpenArch startet dafür neu." = "Spaces, Favoriten, Ordner und Tabs, dazu Logins und Cookies, Passwörter, Verlauf, Website-Daten und Extensions. OpenArch startet dafür neu.";
 "Spaces: " = "Spaces: ";
+"Speicher" = "Speicher";
 "Spielt" = "Spielt";
 "Split View" = "Split View";
 "Split View aufheben" = "Split View aufheben";
 "Split View mit aktuellem Tab" = "Split View mit aktuellem Tab";
 "Spotify" = "Spotify";
 "Spotify öffnen" = "Spotify öffnen";
+"Spotify, Netflix und Disney+ bleiben Chromium-Seiten, mit deinen Erweiterungen und Logins; Bild und Ton spielt Apples FairPlay. Neu, und standardmäßig aus: Spielt etwas nicht, bietet OpenArch Safaris Engine an. Gilt für Seiten, die du ab jetzt öffnest, für Netflix nach einem Neustart von OpenArch." = "Spotify, Netflix und Disney+ bleiben Chromium-Seiten, mit deinen Erweiterungen und Logins; Bild und Ton spielt Apples FairPlay. Neu, und standardmäßig aus: Spielt etwas nicht, bietet OpenArch Safaris Engine an. Gilt für Seiten, die du ab jetzt öffnest, für Netflix nach einem Neustart von OpenArch.";
 "Spotify, Netflix, Disney+, Prime Video und andere Streamingdienste spielen ihre Videos und Musik nur mit Apples FairPlay. Ihre Seiten öffnen deshalb mit Safaris Engine (WebKit), im selben Tab; Chrome-Erweiterungen laufen dort nicht. Pro Website änderst du das im Site Control Center." = "Spotify, Netflix, Disney+, Prime Video und andere Streamingdienste spielen ihre Videos und Musik nur mit Apples FairPlay. Ihre Seiten öffnen deshalb mit Safaris Engine (WebKit), im selben Tab; Chrome-Erweiterungen laufen dort nicht. Pro Website änderst du das im Site Control Center.";
 "Sprache" = "Sprache";
 "Sprache geändert" = "Sprache geändert";
@@ -835,6 +845,8 @@
 "Starte OpenArch bitte noch einmal. Wenn es wieder passiert, hilft ein Neustart des Macs." = "Starte OpenArch bitte noch einmal. Wenn es wieder passiert, hilft ein Neustart des Macs.";
 "Status" = "Status";
 "Storage.clearDataForOrigin" = "Storage.clearDataForOrigin";
+"Streamingdienste in Chromium" = "Streamingdienste in Chromium";
+"Streamingdienste in Chromium abspielen" = "Streamingdienste in Chromium abspielen";
 "Stummschalten" = "Stummschalten";
 "Suche Browser …" = "Suche Browser …";
 "Suche nach Arc …" = "Suche nach Arc …";
@@ -866,6 +878,7 @@
 "Tabs mit KI aufräumen" = "Tabs mit KI aufräumen";
 "Tabs unter dem Strich archivieren" = "Tabs unter dem Strich archivieren";
 "Tabs, die du so lange nicht angesehen hast, geben ihren Speicher frei und laden neu, wenn du zurückkommst. Tabs mit Ton, ungespeicherten Eingaben oder in einem Anruf bleiben wach." = "Tabs, die du so lange nicht angesehen hast, geben ihren Speicher frei und laden neu, wenn du zurückkommst. Tabs mit Ton, ungespeicherten Eingaben oder in einem Anruf bleiben wach.";
+"Task-Manager" = "Task-Manager";
 "Tastatur" = "Tastatur";
 "Tasten drücken …" = "Tasten drücken …";
 "Teilen" = "Teilen";
@@ -1010,6 +1023,8 @@
 "https://github.com/dpfaffenbauer/OpenArch" = "https://github.com/dpfaffenbauer/OpenArch";
 "https://openarch.app/s/#…" = "https://openarch.app/s/#…";
 "https://…?q=%s" = "https://…?q=%s";
+"in %@" = "in %@";
+"in %@ und %lld weiteren" = "in %@ und %lld weiteren";
 "jetzt" = "jetzt";
 "keinem Kürzel" = "keinem Kürzel";
 "macOS fragt gleich nach dem Schlüssel von OpenArch" = "macOS fragt gleich nach dem Schlüssel von OpenArch";
@@ -1058,3 +1073,4 @@
 "„Neuer Agent-Chat“ im Plus-Menü der Sidebar, in der Befehlsleiste (⌘T) und unter Ablage." = "„Neuer Agent-Chat“ im Plus-Menü der Sidebar, in der Befehlsleiste (⌘T) und unter Ablage.";
 "⌘T" = "⌘T";
 "⌘T öffnet einen Tab, ⌘S blendet die Sidebar aus, ⌃1–9 wechselt den Space. Einstellungen › Allgemein zeigt diese Einführung noch einmal." = "⌘T öffnet einen Tab, ⌘S blendet die Sidebar aus, ⌃1–9 wechselt den Space. Einstellungen › Allgemein zeigt diese Einführung noch einmal.";
+"⌥⌘N öffnet ein Little-OpenArch-Fenster auch, wenn gerade eine andere App vorne ist. Das Kürzel änderst du unter Tastatur." = "⌥⌘N öffnet ein Little-OpenArch-Fenster auch, wenn gerade eine andere App vorne ist. Das Kürzel änderst du unter Tastatur.";

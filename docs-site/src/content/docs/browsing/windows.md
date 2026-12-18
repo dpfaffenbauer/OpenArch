@@ -40,6 +40,8 @@ Little OpenArch is a small window for one page, like Arc's: for a link from anot
 
 <kbd>⌥⌘N</kbd> (**Ablage › Neues Little-OpenArch-Fenster**, or "Little OpenArch" in the command bar) opens one with an address field. Type an address or a search and press Return. Each further Little OpenArch window opens a little offset from the last.
 
+<kbd>⌥⌘N</kbd> works in every app, not only in OpenArch: while you are in Mail, Finder or anywhere else, it brings up a Little OpenArch window and nothing else of OpenArch. Turn this off in **Settings › Links › Little OpenArch aus jeder App**; if you give the command another shortcut in **Settings › Tastatur**, that shortcut works everywhere instead.
+
 The window takes the color and profile of the space you are in. Its bar has:
 
 | Control | What it does |

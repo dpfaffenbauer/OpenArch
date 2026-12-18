@@ -65,6 +65,9 @@ extension BrowserWindowController {
         } else {
             // A page gone full screen took its own desktop: the window is
             // off screen because of it, and floating would end full screen.
+            // The page's own window shows before the page counts as full
+            // screen, and AppKit takes a moment to move it there (issue #75).
+            guard !PictureInPictureWindows.pageFullScreenShown else { return }
             for tab in visibleTabs where tab.pane?.isFullScreen != true {
                 pictureInPictureOnLeaving(tab)
             }
@@ -182,10 +185,24 @@ final class PictureInPictureWindows {
         }
     }
 
+    /// A page's own full screen window (Chromium's, pane.mm, or WebKit's) is
+    /// on screen, full screen or on its way there: it fills a whole screen
+    /// from the start.
+    static var pageFullScreenShown: Bool {
+        NSApp.windows.contains { window in
+            guard window.isVisible, !(window is BrowserWindow) else { return false }
+            return window.styleMask.contains(.fullScreen)
+                || (window.collectionBehavior.contains(.fullScreenPrimary) && window.frame == window.screen?.frame)
+        }
+    }
+
     /// Chrome's picture-in-picture windows float (other Chrome windows of a
     /// tab, DevTools or a popup, do not), and are none of OpenArch's own.
+    /// Exactly at the floating level (ZOrderLevel::kFloatingWindow): the bar
+    /// "<site> is sharing your screen" floats higher (kFloatingUIElement, the
+    /// status level) and stays where Chrome put it, at the screen's bottom.
     static func isPictureInPicture(_ window: NSWindow) -> Bool {
-        guard window.isVisible, window.level.rawValue >= NSWindow.Level.floating.rawValue,
+        guard window.isVisible, window.level == .floating,
               !(window is NSPanel), OACPane(for: window) == nil else { return false }
         let name = NSStringFromClass(type(of: window))
         return name.contains("NativeWidget") || name.contains("Chrome") || name.contains("BrowserFrame")

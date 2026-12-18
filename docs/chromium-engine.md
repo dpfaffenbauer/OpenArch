@@ -3,8 +3,8 @@
 OpenArch runs on Chrome's own framework (`//chrome:chrome_framework`) with a
 layer of OpenArch's code compiled in. The Swift app talks to it through the
 bridge, `App/Sources/OpenArchCore/include` (`OACEngine`, `OACPane`,
-`OACProfile`, `OACPage`); the layer implements those headers. The Chrome
-version is pinned in `engine/chromium/VERSION`.
+`OACProfile`, `OACPage`, `OACTaskManager`); the layer implements those
+headers. The Chrome version is pinned in `engine/chromium/VERSION`.
 
 The shape follows Cra (github.com/VictorKildahl/cra, MIT,
 `docs/chromium-engine.md` there).
@@ -35,7 +35,9 @@ The shape follows Cra (github.com/VictorKildahl/cra, MIT,
     (`CreateThrottlesForNavigation`), "the tab in front" for JavaScript
     dialogs (`IsWebContentsForemost`), permission prompts
     (`CreatePermissionPrompt`), the context menu (`RenderViewContextMenu`,
-    command ids 71001–71099), Chrome's WebView never taking OpenArch's pages;
+    command ids 71001–71099; `RenderViewContextMenuMacCocoa::Show` shows
+    it without a Views widget, in OpenArch's window), Chrome's WebView never
+    taking OpenArch's pages;
   - the keychain item's name configurable at run time ("OpenArch Safe
     Storage");
   - the framework exports `OpenArchEngineMain` and the bridge's classes;
@@ -55,8 +57,9 @@ The shape follows Cra (github.com/VictorKildahl/cra, MIT,
   print): the pane is the page's `WebContentsModalDialogManager` delegate
   and host (`dialogs.mm`); with a host that is not a Views widget Chrome
   shows them over OpenArch's window.
-- Permission prompts: a sheet on the pane's window, "<site> möchte" with
-  Chrome's words per permission, Zulassen or Blockieren.
+- Permission prompts: a sheet on the pane's window in the words and
+  language of Chrome's permission bubble: "<site> wants to", a line per
+  permission, Allow or Block.
 - DevTools docked beside the page (the frontend `GetInTabWebContents`
   returns, shown in OpenArch's window) or in a window of their own
   (Chrome's dock preference `devtools.preferences.currentDockState`, set
@@ -75,8 +78,20 @@ The shape follows Cra (github.com/VictorKildahl/cra, MIT,
   `OACPane.externalTabHandler` and close in Chrome.
 - Pictures of hidden tabs for the tab switcher: a capturer count, the view
   lent to the window underneath for the moment.
+- A tab's history for the page that takes its place (`sessionState`,
+  `restoreSessionState:`): its navigation entries as Chrome's session files
+  hold them (`SerializedNavigationEntry`), given back with
+  `NavigationController::Restore`. A closed tab that comes back and a
+  sleeping one that wakes up have Back and Forward again.
 - Camera and microphone (Chrome's `MediaStreamCaptureIndicator`), renderer
   crashes, Peek on ⇧-click, the hand-off of navigations to WebKit pages.
+- The task manager (`task_manager.mm`, `OACTaskManager`): Chrome's own
+  (`task_manager::TaskManagerInterface`), observed while OpenArch's
+  Task-Manager window is open, so Chrome measures only then. Each refresh
+  goes to the app as a list of tasks (kind, Chrome's title, process, CPU,
+  memory footprint, network, the task a frame belongs to);
+  `OACPane.taskIdentifier` is a page's task, which is how a row gets its
+  tab. Private pages, which no tab strip holds, are tagged as tabs for it.
 - Chrome's language: the app bundle gets Chromium's (empty) `.lproj`
   folders, so Chrome picks the user's language, not English.
 
@@ -115,6 +130,9 @@ The shape follows Cra (github.com/VictorKildahl/cra, MIT,
   next one carry on), a chain of up to 20 jobs of five hours with the tree
   passed on as an artifact, ~15–17 hours in all. It publishes
   `Chromium.app`, zipped, as the pre-release `engine-<version>-<key>`.
+  Each job builds the layer first (`ninja openarch:core`), then `chrome`:
+  a mistake in the layer, or a Chrome it no longer fits, fails the first
+  job instead of the third, where ninja would get to it by itself.
 - The key (`scripts/fetch-chromium-engine.sh --key`) is a hash of what the
   engine is built from here: `engine/chromium` (the layer, hooks,
   `apply.sh`), the bridge's headers and the build scripts. A push to main or
@@ -129,8 +147,14 @@ The shape follows Cra (github.com/VictorKildahl/cra, MIT,
   (chromiumdash) starts its engine build; once its release is out, OpenArch
   is built on it and the new `VERSION` goes to main as a pull request that
   merges itself (branch `update-chrome-engine`, OpenArch's GitHub App). A
-  failed build fails the daily run until `engine/chromium` is fixed for the
-  new Chrome.
+  failed engine build is started once more; a second failure fails the
+  daily run until `engine/chromium` is fixed for the new Chrome.
+- `.github/workflows/security-release.yml`, daily and when `VERSION`
+  changes on main (`scripts/security-release.sh`,
+  `scripts/chrome-cves.py`): when main runs on a newer Chrome than the
+  newest version tag and Chrome fixed a CVE rated High or Critical in
+  between (Chrome Releases blog), main is tagged with the next patch version
+  and `build.yml` publishes it as the Stable release, the CVEs in its notes.
 - Signing: `App/build.sh` signs Chrome's helpers with OpenArch's
   entitlements by name (Renderer and GPU: JIT; Plugin and the plain
   helper: also other signers' code; Alerts: none).

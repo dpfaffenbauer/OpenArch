@@ -122,6 +122,7 @@
 1d19d17752	Search commands	Rechercher une commande	Buscar comando	Cerca comando
 1d27f02473	No link in this code	Aucun lien dans ce code	Este código no contiene ningún enlace	Nessun link in questo codice
 1d5e086f05	The shared data is damaged or has been altered.	Les données partagées sont endommagées ou ont été modifiées.	Los datos compartidos están dañados o se han modificado.	I dati condivisi sono danneggiati o sono stati modificati.
+1d874b3f17	Open with Safari's engine	Ouvrir avec le moteur de Safari	Abrir con el motor de Safari	Apri con il motore di Safari
 1da6909f55	OpenArch	OpenArch	OpenArch	OpenArch
 1db6fafb05	Playing	Lecture en cours	Reproduciendo	In riproduzione
 1e0d391c6b	Show Toolbar	Afficher la barre	Mostrar barra	Mostra barra
@@ -212,6 +213,7 @@
 2f039474b8	The update is not signed with OpenArch's Developer ID.	La mise à jour n’est pas signée avec le Developer ID d’OpenArch.	La actualización no está firmada con el Developer ID de OpenArch.	L’aggiornamento non è firmato con il Developer ID di OpenArch.
 2f3f246253	Find on Page	Rechercher sur la page	Buscar en la página	Cerca nella pagina
 2f41780aad	Your version is newer than the latest on %@ (build %lld). It stays until %@ catches up.	Votre version est plus récente que la dernière sur %@ (build %lld). Elle est conservée jusqu’à ce que %@ la rattrape.	Tu versión es más reciente que la última de %@ (compilación %lld). Se mantendrá hasta que %@ la alcance.	La tua versione è più recente dell'ultima su %@ (build %lld). Resterà finché %@ non la raggiungerà.
+2fc092f2a0	The page was ended	La page a été arrêtée	Se ha finalizado la página	La pagina è stata terminata
 302c8ecbdd	Unreadable: %@	Illisible : %@	No se puede leer: %@	Illeggibile: %@
 306c014e53	%lld bookmarks and %lld folders imported	%lld signets et %lld dossiers importés	%lld marcadores y %lld carpetas importados	%lld segnalibri e %lld cartelle importati
 30c0e53c70	New Google Slides Presentation	Nouvelle présentation Google Slides	Nueva presentación de Google	Nuova presentazione Google Slides
@@ -258,11 +260,13 @@
 3779202e34	Zoom In	Zoom avant	Ampliar	Ingrandisci
 37d761e1cb	Open OpenArch	Ouvrir OpenArch	Abrir OpenArch	Apri OpenArch
 37e52feb23	Open as tab	Ouvrir dans un onglet	Abrir como pestaña	Apri come scheda
+37eda2a09c	%@ isn't playing in Chromium right now	%@ ne se lit pas dans Chromium pour le moment	%@ no se reproduce en Chromium ahora mismo	%@ al momento non riproduce in Chromium
 3886575bb9	If the address is already open in a tab, OpenArch switches to it instead of opening it again.	Si l’adresse est déjà ouverte dans un onglet, OpenArch y bascule au lieu de l’ouvrir à nouveau.	Si la dirección ya está abierta en una pestaña, OpenArch cambia a ella en lugar de abrirla de nuevo.	Se l’indirizzo è già aperto in una scheda, OpenArch passa a quella invece di aprirlo di nuovo.
 388dc92584	Security	Sécurité	Seguridad	Sicurezza
 38ab8bc145	#%02X%02X%02X	#%02X%02X%02X	#%02X%02X%02X	#%02X%02X%02X
 38c8b8be18	This session is still running in a terminal. Anything you write here continues it separately.	Cette session est encore ouverte dans un Terminal. Ce que vous écrivez ici la poursuit séparément.	Esta sesión sigue abierta en un terminal. Lo que escribas aquí la continuará por separado.	Questa sessione è ancora in esecuzione in un terminale. Ciò che scrivi qui la prosegue separatamente.
 38d81cd7cc	Links from other apps	Liens provenant d’autres apps	Enlaces de otras aplicaciones	Link da altre app
+38da1ad4f9	in %@ and %lld more	dans %@ et %lld autres	en %@ y %lld más	in %@ e altri %lld
 392eff35fa	This is a share from this Mac.	Il s’agit d’un partage de ce Mac.	Esto lo comparte este Mac.	Questa è una condivisione di questo Mac.
 394eacb058	Tidy Up Tabs with AI	Ranger les onglets avec l’IA	Ordenar pestañas con IA	Riordina le schede con l’IA
 3a1c346a60	Don’t include selection	Ne pas inclure la sélection	No incluir la selección	Non includere la selezione
@@ -298,6 +302,7 @@
 3f84ef531f	Icon	Symbole	Símbolo	Icona
 3f97665007	Keep up to date	Maintenir à jour	Mantener actualizado	Mantieni aggiornato
 3fac47b17d	Hide elements	Masquer les éléments	Ocultar elementos	Nascondi elementi
+3fb57e8bc3	Netflix and Disney+ in Chromium	Netflix et Disney+ dans Chromium	Netflix y Disney+ en Chromium	Netflix e Disney+ in Chromium
 3fbf8018db	Duplicate Tab	Dupliquer l’onglet	Duplicar pestaña	Duplica scheda
 3fd1e7ec87	The ZIP file could not be written.	Le fichier ZIP n’a pas pu être écrit.	No se ha podido escribir el archivo ZIP.	Non è stato possibile scrivere il file ZIP.
 3ff806771f	Bookmarks file (HTML)	Fichier de signets (HTML)	Archivo de marcadores (HTML)	File dei segnalibri (HTML)
@@ -306,14 +311,17 @@
 4080624342	Back	Précédent	Atrás	Indietro
 40e983281b	Microphone	Micro	Micrófono	Microfono
 4115474175	Open next to tab	Ouvrir à côté de l’onglet	Abrir junto a la pestaña	Apri accanto alla scheda
+413d798ef5	%@/s	%@/s	%@/s	%@/s
 416e8f6fe7	Default (%@)	Par défaut (%@)	Predeterminado (%@)	Predefinito (%@)
 4186a39a56	Unpin: move to the tabs below the line	Désépingler : vers les onglets sous la ligne	Dejar de fijar: pasa a las pestañas debajo de la línea	Non fissare: sposta tra le schede sotto la linea
 41c792ce62	On the left like in Arc, or on the right. Applies to all windows; the window controls stay at the top left.	À gauche comme dans Arc, ou à droite. S’applique à toutes les fenêtres ; les boutons de fenêtre restent en haut à gauche.	A la izquierda como en Arc, o a la derecha. Se aplica a todas las ventanas; los botones de la ventana siguen arriba a la izquierda.	A sinistra come in Arc, oppure a destra. Si applica a tutte le finestre; i pulsanti della finestra restano in alto a sinistra.
 41d80d31ed	Open Library	Ouvrir la bibliothèque	Abrir Biblioteca	Apri Libreria
+420796157a	Spotify, Netflix and Disney+ stay Chromium pages, with your extensions and logins; Apple's FairPlay plays picture and sound. New, and off by default: if something doesn't play, OpenArch offers Safari's engine. Applies to pages you open from now on, to Netflix after OpenArch starts again.	Spotify, Netflix et Disney+ restent des pages Chromium, avec vos extensions et vos connexions ; l’image et le son sont lus par FairPlay d’Apple. Nouveau, et désactivé par défaut : si quelque chose ne se lit pas, OpenArch propose le moteur de Safari. S’applique aux pages que vous ouvrez à partir de maintenant, à Netflix après un redémarrage d’OpenArch.	Spotify, Netflix y Disney+ siguen siendo páginas de Chromium, con tus extensiones e inicios de sesión; la imagen y el sonido los reproduce FairPlay de Apple. Nuevo, y desactivado por defecto: si algo no se reproduce, OpenArch ofrece el motor de Safari. Se aplica a las páginas que abras a partir de ahora, a Netflix tras reiniciar OpenArch.	Spotify, Netflix e Disney+ restano pagine Chromium, con le tue estensioni e i tuoi accessi; immagine e audio li riproduce FairPlay di Apple. Nuovo, e disattivato di default: se qualcosa non viene riprodotto, OpenArch propone il motore di Safari. Si applica alle pagine che aprirai da ora in poi, a Netflix dopo il riavvio di OpenArch.
 422c4f38b8	Hide info	Masquer les informations	Ocultar información	Nascondi informazioni
 425863cbb1	“%@” added	« %@ » ajouté	«%@» añadido	“%@” aggiunto
 42774e68e6	Choose…	Choisir…	Elegir…	Scegli…
 42796dd563	Menlo	Menlo	Menlo	Menlo
+4294213549	Streaming services in Chromium	Services de streaming dans Chromium	Servicios de streaming en Chromium	Servizi di streaming in Chromium
 432678bedf	Developer Tools	Outils de développement	Herramientas de desarrollo	Strumenti di sviluppo
 4376cda1c9	Go to sharing tab	Aller à l’onglet qui partage	Ir a la pestaña que comparte	Vai alla scheda che condivide
 437ac679ac	(binary file)	(Fichier binaire)	(archivo binario)	(file binario)
@@ -337,6 +345,7 @@
 47bf2a7f7a	Logins from Arc	Connexions d’Arc	Inicios de sesión de Arc	Login da Arc
 47e0a7ec04	Protected content	Contenu protégé	Contenido protegido	Contenuti protetti
 4828575e9d	Next track	Titre suivant	Siguiente título	Titolo successivo
+484a4a9f9c	%lld more	%lld autres	%lld más	altri %lld
 48a3ccfd79	Show Again	Afficher de nouveau	Mostrar de nuevo	Mostra di nuovo
 48d2a9ac0c	%lld duplicate entries will be skipped.	%lld les entrées en double sont omises.	Se omitirán %lld entradas duplicadas.	%lld voci duplicate vengono omesse.
 493f3d2af9	 Without “Keep up to date”, no server is needed at all.	 Sans « Maintenir à jour », aucun serveur n’est nécessaire.	 Sin “Mantener actualizado”, no necesita ningún servidor.	 Senza “Mantieni aggiornato” funziona senza alcun server.
@@ -452,6 +461,7 @@
 63e45bd9a5	Delete Space…	Supprimer le Space…	Eliminar Space…	Elimina Space…
 64acf7e2a7	Agents	Agents	Agentes	Agenti
 651d8f6e17	The tab inside it will also be removed.	L’onglet qu’il contient sera aussi supprimé.	La pestaña que contiene también se eliminará.	Anche la scheda al suo interno verrà rimossa.
+654468b850	Task Manager	Gestionnaire de tâches	Administrador de tareas	Task Manager
 6548044047	the website	ce site	el sitio web	il sito
 656bcfe284	Extensions	Extensions	Extensiones	Estensioni
 6693de24d6	These bookmarks are password-protected.	Ces signets sont protégés par mot de passe.	Estos marcadores están protegidos con contraseña.	Questi segnalibri sono protetti da password.
@@ -506,6 +516,7 @@
 709a23220f	Name	Nom	Nombre	Nome
 70bb813787	No	Non	No	No
 70f2ebc47b	Show History	Afficher l’historique	Mostrar historial	Mostra cronologia
+7139d76ed2	Network	Réseau	Red	Rete
 71859e7945	Choose a backup folder (“OpenArch Backup…” or “OpenArch Export…”).	Choisissez un dossier de sauvegarde (« OpenArch Backup… » ou « OpenArch Export… »).	Elige una carpeta de copia de seguridad (“OpenArch Backup…” u “OpenArch Export…”).	Scegli una cartella di backup (“OpenArch Backup…” o “OpenArch Export…”).
 7186d49858	New Little OpenArch Window	Nouvelle fenêtre Little OpenArch	Nueva ventana de Little OpenArch	Nuova finestra Little OpenArch
 71c87ac774	Last Tab	Dernier onglet	Última pestaña	Ultima scheda
@@ -568,6 +579,7 @@
 815ac5f06d	The file could not be read.	Le fichier n’a pas pu être lu.	No se ha podido leer el archivo.	Impossibile leggere il file.
 81755774cd	The agent will be stopped and the chat removed.	L’agent sera arrêté et la discussion supprimée.	El agente se detendrá y el chat se eliminará.	L’agente verrà fermato e la chat rimossa.
 81bfff2538	For new live shares. Leave empty for share.openarch.app; your own server must run relay/ from OpenArch's source code and use https.	Pour les nouveaux partages en direct. Laissez vide pour share.openarch.app ; un serveur personnel doit exécuter relay/ du code source d’OpenArch et utiliser https.	Para nuevos contenidos compartidos en directo. Déjalo vacío para usar share.openarch.app; un servidor propio debe ejecutar relay/ del código fuente de OpenArch y usar https.	Per le nuove condivisioni live. Lascia vuoto per share.openarch.app; un server personale deve eseguire relay/ dal codice sorgente di OpenArch e usare https.
+81f333daf4	in %@	dans %@	en %@	in %@
 823988c04a	JavaScript Console	Console JavaScript	Consola de JavaScript	Console JavaScript
 82d7ec9e71	This is not an OpenArch link.	Ce n’est pas un lien OpenArch.	No es un enlace de OpenArch.	Questo non è un link OpenArch.
 83008f45ae	Camera	Caméra	Cámara	Fotocamera
@@ -631,6 +643,7 @@
 93f9fc36b7	Apple Intelligence is off. Turn it on in System Settings under “Apple Intelligence & Siri.”	Apple Intelligence est désactivé. Activez-le dans Réglages Système, sous « Apple Intelligence et Siri ».	Apple Intelligence está desactivado. Actívalo en Ajustes del Sistema, en “Apple Intelligence y Siri”.	Apple Intelligence è disattivata. Attivala in Impostazioni di Sistema, in “Apple Intelligence e Siri”.
 93fed5649c	New Folder with 1 Tab	Nouveau dossier avec 1 onglet	Nueva carpeta con 1 pestaña	Nuova cartella con 1 scheda
 9409eedce5	After 7 Days	Après 7 jours	Después de 7 días	Dopo 7 giorni
+9418ed8de0	Not included in this build.	Non inclus dans cette version.	No incluido en esta versión.	Non incluso in questa build.
 943cb6a70f	Stop sharing…	Arrêter le partage…	Dejar de compartir…	Interrompi condivisione…
 943e268194	Drag to reorder, click the name to rename, click the icon for color and profile.	Faites glisser pour trier, cliquez sur le nom pour renommer, sur le symbole pour la couleur et le profil.	Arrastra para ordenar, haz clic en el nombre para renombrar y en el símbolo para cambiar el color y el perfil.	Trascina per ordinare, fai clic sul nome per rinominare, sull’icona per colore e profilo.
 945fb68b00	An agent chat sits in the sidebar like a tab. In it, Claude Code works in a folder on this Mac, using the login of claude in Terminal and thus your subscription, no API key needed. If AI control is on, the agent can also operate your tabs.	Une discussion avec un agent apparaît dans la barre latérale comme un onglet. Claude Code y travaille dans un dossier de ce Mac, avec la connexion de claude dans Terminal et donc votre abonnement, sans aucune clé d’API. Si le contrôle par l’IA est activé, l’agent peut aussi utiliser vos onglets.	Un chat con agente aparece en la barra lateral como una pestaña. Claude Code trabaja en él dentro de una carpeta de este Mac, con el inicio de sesión de claude en el terminal y, por tanto, con tu suscripción, sin ninguna clave de API. Si el control por IA está activado, el agente también puede usar tus pestañas.	Una chat dell’agente sta nella barra laterale come una scheda. Al suo interno Claude Code lavora in una cartella su questo Mac, con il login di claude nel Terminale e quindi il tuo abbonamento, senza alcuna chiave API. Se il controllo IA è attivo, l’agente può usare anche le tue schede.
@@ -658,6 +671,7 @@
 98df77e610	Which folder should the agent work in?	Dans quel dossier l’agent doit-il travailler ?	¿En qué carpeta debería trabajar el agente?	In quale cartella deve lavorare l’agente?
 98f492b5e0	Restore	Restaurer	Restaurar	Ripristina
 992d8257ec	Shortcut	Raccourci	Atajo	Abbreviazione
+9973a5d820	Play streaming services in Chromium	Lire les services de streaming dans Chromium	Reproducir servicios de streaming en Chromium	Riproduci i servizi di streaming in Chromium
 99eef7d21d	Open shared link…	Ouvrir un lien partagé…	Abrir enlace compartido…	Apri link condiviso…
 99ef5da0a6	Requires Apple Intelligence, so macOS 26 or later.	Nécessite Apple Intelligence, donc macOS 26 ou version ultérieure.	Requiere Apple Intelligence, es decir, macOS 26 o posterior.	Richiede Apple Intelligence, ovvero macOS 26 o successivo.
 99fc153d41	Import from Arc	Importer depuis Arc	Importar desde Arc	Importa da Arc
@@ -685,6 +699,7 @@
 9eeb28a0cc	Space bar	Espace	Barra espaciadora	Barra spaziatrice
 9f011632c8	Always Allow	Toujours autoriser	Permitir siempre	Consenti sempre
 9f50b3eb22	Favorites	Favoris	Favoritos	Preferiti
+9f8e6d6309	Memory	Mémoire	Memoria	Memoria
 9fe0383b0f	GitHub unreachable, try again	GitHub inaccessible, réessayer	No se puede acceder a GitHub; vuelve a intentarlo	GitHub non raggiungibile, riprova
 a019153bb8	Create Now	Créer maintenant	Crear ahora	Crea ora
 a0a8cb4ba5	Stop sharing “%@”?	Arrêter de partager « %@ » ?	¿Dejar de compartir “%@”?	Interrompere la condivisione di “%@”?
@@ -774,6 +789,7 @@ b397917842	Last: %@	Dernière : %@	Última: %@	Ultimo: %@
 b4068697ae	Peek	Peek	Peek	Peek
 b46c7b3245	For Claude Code, Playwright, or Puppeteer: open pages, click, fill out forms, screenshots, console, and network.	Pour Claude Code, Playwright ou Puppeteer : ouvrir des pages, cliquer, remplir des formulaires, captures d’écran, console et réseau.	Para Claude Code, Playwright o Puppeteer: abrir páginas, hacer clic, rellenar formularios, capturas de pantalla, consola y red.	Per Claude Code, Playwright o Puppeteer: aprire pagine, fare clic, compilare moduli, screenshot, console e rete.
 b4b0955355	Unfollow	Ne plus suivre	Dejar de seguir	Smetti di seguire
+b4b37fa5f0	End Process	Arrêter le processus	Finalizar proceso	Termina processo
 b508768094	Update ready	Mise à jour prête	Actualización lista	Aggiornamento pronto
 b51dc66943	Show	Afficher	Mostrar	Mostra
 b53c432e1a	OpenArch Settings	Réglages d’OpenArch	Ajustes de OpenArch	Impostazioni di OpenArch
@@ -840,6 +856,7 @@ c2208abde9	github.com	github.com	github.com	github.com
 c246149e41	Import All	Tout importer	Importar todo	Importa tutto
 c26ec40ac4	A shortcut needs ⌘ or ⌃.	Un raccourci nécessite ⌘ ou ⌃.	Un atajo necesita ⌘ o ⌃.	Una scorciatoia richiede ⌘ o ⌃.
 c2a4bbefb5	Import %lld passwords?	Importer %lld mots de passe ?	¿Importar %lld contraseñas?	Importare %lld password?
+c30a8706fe	Total: %@ CPU · %@	Total : %@ CPU · %@	Total: %@ CPU · %@	Totale: %@ CPU · %@
 c328b288fa	New Calendar Event	Nouvel événement de calendrier	Nuevo evento de calendario	Nuovo evento di calendario
 c3b0c89b95	Shared with you	Partagé avec vous	Compartido contigo	Condiviso con te
 c3f46fe977	Move to Folder	Déplacer vers un dossier	Mover a carpeta	Sposta nella cartella
@@ -851,6 +868,7 @@ c489d18ec3	When following, the owner's changes appear automatically every five m
 c51c78509f	Space · %lld bookmarks · kept up to date	Space · %lld signets · maintenu à jour	Space · %lld marcadores · se mantiene actualizado	Space · %lld segnalibri · mantenuto aggiornato
 c53ec2ba8a	Sharing server	Serveur de partage	Servidor para compartir	Server di condivisione
 c567c51fb1	Summarize the page	Résumer la page	Resume la página	Riepiloga la pagina
+c572e2d3d2	Show Full History	Afficher tout l’historique	Mostrar todo el historial	Mostra tutta la cronologia
 c57addbbc0	Agents (⌃0)	Agents (⌃0)	Agentes (⌃0)	Agenti (⌃0)
 c5a0d96f20	%lld agent chats will be deleted.	%lld discussions avec un agent seront supprimées.	Se eliminarán %lld chats de agente.	Verranno eliminate %lld chat dell’agente.
 c5c8a51935	Quit %@	Quitter %@	Salir de %@	Esci da %@
@@ -1107,9 +1125,12 @@ fe06eb6459	Tab	Tab	Pestaña	Scheda
 fe236ddc12	1 pinned tab	1 onglet épinglé	1 pestaña fijada	1 scheda fissata
 fe5f0a65da	by Dominik Pfaffenbauer	par Dominik Pfaffenbauer	por Dominik Pfaffenbauer	di Dominik Pfaffenbauer
 fe9db8e44a	No extensions found in Arc.	Aucune extension trouvée dans Arc.	No se encontraron extensiones en Arc.	Nessuna estensione trovata in Arc.
+ff221d4752	CPU	CPU	CPU	CPU
 ff230f1d0f	Open Image in New Tab	Ouvrir l’image dans un nouvel onglet	Abrir imagen en una nueva pestaña	Apri l'immagine in una nuova scheda
 ff4fc0276e	Profiles	Profils	Perfiles	Profili
 ff637165ee	Current	Actuel	Actual	Attuale
 ff655bff28	Pin Tab	Épingler l’onglet	Fijar pestaña	Fissa scheda
 ffa5a8a7e2	Delete	Supprimer	Eliminar	Elimina
 ffcbb22398	Remove from Favorites	Retirer des favoris	Quitar de favoritos	Rimuovi dai preferiti
+a090ce947e	Little OpenArch from Any App	Little OpenArch depuis n’importe quelle app	Little OpenArch desde cualquier app	Little OpenArch da qualsiasi app
+4152da2db2	⌥⌘N opens a Little OpenArch window even while another app is in front. Change the shortcut under Keyboard.	⌥⌘N ouvre une fenêtre Little OpenArch même lorsqu’une autre app est au premier plan. Modifiez le raccourci sous Clavier.	⌥⌘N abre una ventana de Little OpenArch aunque otra app esté en primer plano. Cambia el atajo en Teclado.	⌥⌘N apre una finestra Little OpenArch anche quando un’altra app è in primo piano. Cambia la scorciatoia in Tastiera.

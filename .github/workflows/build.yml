@@ -64,7 +64,8 @@ jobs:
           key: engine-${{ steps.engine.outputs.tag }}-${{ steps.engine.outputs.sha }}
 
       # Until chromium-engine.yml has built the engine for this version and
-      # layer (2–3 days after a change to engine/chromium), this fails.
+      # layer (hours to 2–3 days after a change to engine/chromium), this
+      # fails; chromium-engine.yml re-runs the build once it has published.
       - name: Fetch the engine
         run: scripts/fetch-chromium-engine.sh
 
@@ -142,6 +143,18 @@ jobs:
           kill $pid 2>/dev/null || true
           grep "\[selftest\]" selftest-ai.log || true
           grep -q "DONE failures=0" selftest-ai.log
+
+      # The Task-Manager window with Chrome's real tasks: a tab's row, a
+      # frame's process and its tab, ending a process.
+      - name: Self-test (Task-Manager)
+        continue-on-error: true
+        run: |
+          App/build/OpenArch.app/Contents/MacOS/OpenArch --selftest --task-manager-test > selftest-task-manager.log 2>&1 &
+          pid=$!
+          for i in $(seq 1 60); do kill -0 $pid 2>/dev/null || break; sleep 1; done
+          kill $pid 2>/dev/null || true
+          grep "\[selftest\]" selftest-task-manager.log || true
+          grep -q "DONE failures=0" selftest-task-manager.log
 
       # Notarized with the App Store Connect API key from the secrets, and the
       # ticket stapled to the app, so Gatekeeper lets it open on first launch.

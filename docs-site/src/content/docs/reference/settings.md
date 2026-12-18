@@ -55,6 +55,7 @@ The settings of OpenArch for iPhone and iPad are on
 | Setting | What it does | Default |
 | --- | --- | --- |
 | **DRM-Seiten mit Safaris Engine abspielen** | Spotify, Netflix and the other listed streaming services open with Safari's engine, which plays their DRM. Applies to pages you open from then on. See [Streaming services](/browsing/protected-media/). | On |
+| **Streamingdienste in Chromium abspielen** | Spotify, Netflix and Disney+ stay Chromium pages, with your extensions and logins, and OpenArch plays their picture and sound with Apple's FairPlay. Applies to pages you open from then on, to Netflix after OpenArch starts again. See [Streaming services in Chromium](/browsing/protected-media/#streaming-services-in-chromium). | Off |
 | **Geschützte Inhalte (Widevine)** | Lets pages use Chromium's Widevine module, for streams that ask for no certification. Takes effect after OpenArch starts again. | Off |
 
 ### Sidebar
@@ -132,6 +133,7 @@ address such as `github.com` (with its subdomains), `*.atlassian.net` or
 | Setting | What it does | Default |
 | --- | --- | --- |
 | **In Little OpenArch öffnen** | Off: links from Mail, Slack and other apps open as a new tab in the window. On: they open in a small window, from which one click brings them into a space. See [Windows](/browsing/windows/). | Off |
+| **Little OpenArch aus jeder App** | <kbd>⌥⌘N</kbd> (or your own shortcut for it) opens Little OpenArch while another app is in front, too. | On |
 | **Standardbrowser** | As under **Allgemein**. | |
 
 ## Teilen
@@ -145,12 +147,6 @@ See [Share folders and spaces](/sharing/share/).
 | **Server für neue Live-Freigaben** | The relay new live shares go to. Leave it empty for `share.openarch.app`. See [How sharing works](/sharing/how-it-works/#your-own-relay). | Empty |
 
 ## KI
-
-### Fragen in der Befehlsleiste
-
-| Setting | What it does | Default |
-| --- | --- | --- |
-| **Fragen an** | Where a sentence or a question typed in the command bar goes, as a new chat on the site, signed in as you: **Claude** (claude.ai), **ChatGPT** (chatgpt.com) or **Aus** (off). See [Claude and ChatGPT on the web](/ai/web-chats/). | Claude |
 
 ### Agents in der Sidebar
 

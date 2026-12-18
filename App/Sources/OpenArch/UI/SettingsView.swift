@@ -311,6 +311,14 @@ private struct GeneralPage: View {
                 Toggle("", isOn: $library.settings.protectedMediaWebKit).labelsHidden().toggleStyle(.switch)
                     .onChange(of: library.settings.protectedMediaWebKit) { library.settings.applyToChromium() }
             }
+            Row(symbol: "play.rectangle", color: .green, title: "Streamingdienste in Chromium abspielen",
+                detail: FairPlay.isAvailable
+                    ? "Spotify, Netflix und Disney+ bleiben Chromium-Seiten, mit deinen Erweiterungen und Logins; Bild und Ton spielt Apples FairPlay. Neu, und standardmäßig aus: Spielt etwas nicht, bietet OpenArch Safaris Engine an. Gilt für Seiten, die du ab jetzt öffnest, für Netflix nach einem Neustart von OpenArch."
+                    : "In diesem Build nicht enthalten.") {
+                Toggle("", isOn: $library.settings.fairPlayInChromium).labelsHidden().toggleStyle(.switch)
+                    .disabled(!FairPlay.isAvailable)
+                    .onChange(of: library.settings.fairPlayInChromium) { library.settings.applyToChromium() }
+            }
             Row(symbol: "lock.rectangle", color: .gray, title: "Geschützte Inhalte (Widevine)",
                 detail: "Chromiums Widevine für Seiten, die es ohne Zertifizierung annehmen; Netflix und Spotify gehören nicht dazu. Gilt nach einem Neustart von OpenArch.",
                 showsDivider: false) {
@@ -537,6 +545,10 @@ private struct LinksPage: View {
                 detail: "Aus: Links aus Mail, Slack & Co. öffnen als neuer Tab im Fenster. An: in einem kleinen Fenster, aus dem du sie mit einem Klick in einen Space holst.") {
                 Toggle("", isOn: $library.settings.linksInLittleOpenArch).labelsHidden().toggleStyle(.switch)
             }
+            Row(symbol: "command", color: .pink, title: "Little OpenArch aus jeder App",
+                detail: "⌥⌘N öffnet ein Little-OpenArch-Fenster auch, wenn gerade eine andere App vorne ist. Das Kürzel änderst du unter Tastatur.") {
+                Toggle("", isOn: $library.settings.littleOpenArchEverywhere).labelsHidden().toggleStyle(.switch)
+            }
             Row(symbol: "arrow.right.square", color: .teal, title: "Zu offenem Tab wechseln",
                 detail: "Ist die Adresse schon in einem Tab offen, wechselt OpenArch dorthin, statt sie noch einmal zu öffnen.") {
                 Toggle("", isOn: $library.settings.linksToOpenTab).labelsHidden().toggleStyle(.switch)
@@ -622,26 +634,6 @@ private struct TabTitlesSection: View {
         }
         .onAppear { titles.refreshAvailability() }
         .onChange(of: library.settings.tidyTitles) { titles.settingChanged(enabled: library.settings.tidyTitles) }
-        .onChange(of: library.settings) { library.setNeedsSave() }
-    }
-}
-
-/// Questions from the command bar go to a new chat on Claude or ChatGPT,
-/// signed in as you there.
-private struct AskAISection: View {
-    @Bindable var library: Library
-
-    var body: some View {
-        Section(title: "Fragen in der Befehlsleiste",
-                footer: "Ein Satz oder eine Frage in der Befehlsleiste (⌘T) öffnet mit Enter einen neuen Chat, mit deinem Login dort und damit deinem Abo, ganz ohne API-Schlüssel. Kurze Suchen bleiben bei der Suchmaschine, der Chat steht eine Zeile darunter.") {
-            Row(symbol: "bubble.left.and.text.bubble.right", color: .purple, title: "Fragen an",
-                detail: "Claude öffnet claude.ai, ChatGPT öffnet chatgpt.com.", showsDivider: false) {
-                Picker("", selection: $library.settings.askAI) {
-                    ForEach(AIChat.allCases) { Text($0.name).tag($0) }
-                }
-                .labelsHidden().fixedSize()
-            }
-        }
         .onChange(of: library.settings) { library.setNeedsSave() }
     }
 }
@@ -752,7 +744,6 @@ private struct AIPage: View {
     var body: some View {
         let running = OACEngine.remoteDebuggingPort
         TabTitlesSection(library: app.library)
-        AskAISection(library: app.library)
         AgentChatsSection(library: app.library)
         MorningBriefSection(app: app, library: app.library)
         Section(title: "KI-Steuerung",

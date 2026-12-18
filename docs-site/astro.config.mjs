@@ -48,6 +48,7 @@ export default defineConfig({
             'browsing/windows',
             'browsing/library',
             'browsing/site-controls',
+            'browsing/task-manager',
             'browsing/protected-media',
             'browsing/links',
             'browsing/chrome',
@@ -63,7 +64,6 @@ export default defineConfig({
             'ai/tidy-tabs',
             'ai/agent-chats',
             'ai/ai-control',
-            'ai/web-chats',
           ],
         },
         {

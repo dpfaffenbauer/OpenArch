@@ -3,6 +3,7 @@ import OpenArchCore
 import OpenArchLocalization
 import OpenArchShared
 import SwiftUI
+import WebKit
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -97,7 +98,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 MainActor.assumeIsolated { self?.showAbout(nil) }
             }
             LiveFolders.shared.start(library)
-            if !selfTest { Sharing.shared.start(library) }
+            if !selfTest {
+                Sharing.shared.start(library)
+                LittleOpenArchHotKey.install(app: self)
+            }
             MorningBrief.shared.start(library)
             ClaudeSessions.shared.start(library)
             Meetings.shared.onReminder = { [weak self] meeting in
@@ -118,6 +122,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             OACPane.downloadHandler = { [weak self] download in
                 MainActor.assumeIsolated { Downloads.shared.update(download, in: self?.mainBrowser) }
             }
+            ExtensionChanges.shared.start()
             // The first launch starts with the onboarding; the browser window
             // comes in behind it. --skip-onboarding leaves it out.
             let onboarding = !selfTest && library.settings.onboardingPending
@@ -128,6 +133,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 test?.start()
             } else {
                 browser.restoreSession()
+                restoreSeparateWindows(from: browser)
+                // The main window stays in front of the windows that came back.
+                if !onboarding { browser.window?.makeKeyAndOrderFront(nil) }
                 for url in pendingURLs { openExternal(url) }
                 pendingURLs = []
                 if onboarding {
@@ -218,7 +226,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if isQuitting { return .terminateCancel }
         isQuitting = true
         AgentSession.stopAll()
-        for browser in browsers { browser.archiveTabs() }
+        // Separate windows are saved with the library (see
+        // restoreSeparateWindows) and come back at the next launch.
         library?.freeze()
         if !selfTest {
             AppIcons.saveForDock()
@@ -234,14 +243,38 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// asks it to quit. A page's own DevTools connection tells it, then Chrome
     /// quits as usual (pages close without "Leave site?", as OpenArch closes
     /// tabs anyway).
+    ///
+    /// Should Chrome not take it, OpenArch must not stay behind half quit:
+    /// the library no longer saves, and every later ⌘Q or "Neu starten" is
+    /// turned away as a quit already under way. So a page that cannot pass
+    /// it on hands over to a blank page, and when OpenArch is still running
+    /// after |quitDeadline| seconds it ends itself. The library was saved
+    /// as the quit began, and the updater only waits for the process to end.
     private func releaseChromeForQuit() {
         log("quitting")
+        after(Self.quitDeadline) {
+            log("Chrome did not quit within \(Self.quitDeadline) s; OpenArch ends itself")
+            // What would have been saved at willTerminate, which never comes.
+            ShortTitles.shared.save()
+            _exit(0)
+        }
         let loaded = browsers.lazy.flatMap(\.allTabs).compactMap { $0.pane as? OACPane }.first { $0.isLoaded }
-        if let loaded {
-            loaded.callDevToolsMethod("Browser.close", params: [:], completion: nil)
+        guard let loaded else {
+            // No page is open (every tab asleep): a blank one, only for this.
+            closeChromeFromBlankPage()
             return
         }
-        // No page is open (every tab asleep): a blank one, only for this.
+        loaded.callDevToolsMethod("Browser.close", params: [:]) { [weak self] result in
+            if result == nil { self?.closeChromeFromBlankPage() }
+        }
+    }
+
+    /// How long a quit may take before OpenArch ends itself.
+    static let quitDeadline: Double = 15
+
+    private func closeChromeFromBlankPage() {
+        guard quitHelperPage == nil else { return }
+        log("asking Chrome to quit from a blank page")
         let page = OACPane(profile: OACProfile.default, url: "about:blank")
         page.load()
         page.callDevToolsMethod("Browser.close", params: [:], completion: nil)
@@ -275,11 +308,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// A window of its own for tabs dragged out of the sidebar, at |point|
     /// (under the mouse, fully on its screen). Smaller than the main window.
-    func openSeparateWindow(home: Space, from source: BrowserWindowController, at point: NSPoint?) -> BrowserWindowController {
+    func openSeparateWindow(home: Space, from source: BrowserWindowController, at point: NSPoint?,
+                            frame savedFrame: NSRect? = nil) -> BrowserWindowController {
         let browser = BrowserWindowController(library: library, history: history, separateFrom: home,
                                               cascadingFrom: source.window)
         browsers.append(browser)
-        if let window = browser.window {
+        if let window = browser.window, let savedFrame {
+            window.setFrame(savedFrame, display: false)
+        } else if let window = browser.window {
             var frame = window.frame
             frame.size = NSSize(width: min(frame.width, 1180), height: min(frame.height, 780))
             if let point {
@@ -297,6 +333,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             browser.showWindow(nil)
         }
         return browser
+    }
+
+    /// The separate windows open at the last quit come back, each on the
+    /// display it was on; from then on every save keeps the open ones.
+    private func restoreSeparateWindows(from source: BrowserWindowController) {
+        for saved in library.separateWindows where !saved.tabs.isEmpty {
+            guard let home = library.space(id: saved.homeSpaceID) ?? library.spaces.first else { continue }
+            let browser = openSeparateWindow(home: home, from: source, at: nil,
+                                             frame: BrowserWindowController.restoredFrame(saved))
+            browser.restoreSeparate(saved)
+        }
+        library.separateWindowsSnapshot = { [weak self] in
+            self?.browsers.compactMap(\.separateWindowData) ?? []
+        }
     }
 
     @objc func newWindow(_ sender: Any?) { openWindow(isPrivate: false) }
@@ -393,6 +443,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         LittleOpenArchWindowController.show(url: nil, app: self)
     }
 
+    /// Little OpenArch's shortcut, pressed while another app is in front:
+    /// only the small window comes forward, not the main window.
+    func openLittleOpenArchFromAnywhere() {
+        guard onboarding == nil else { return NSApp.activate() }
+        if mainBrowser == nil { openWindow(isPrivate: false, showingCommandBar: false) }
+        LittleOpenArchWindowController.show(url: nil, app: self)?.window?.makeKeyAndOrderFront(nil)
+        NSApp.activate()
+    }
+
     /// Restarts OpenArch (e.g. after turning on AI control).
     func relaunch() {
         library.save()
@@ -458,6 +517,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc func showAbout(_ sender: Any?) {
         AboutWindowController.shared.show(selfTest: selfTest)
+    }
+
+    @objc func showTaskManager(_ sender: Any?) {
+        TaskManagerWindowController.shared.show(app: self)
     }
 
     @objc func showSettings(_ sender: Any?) {
@@ -955,6 +1018,8 @@ enum MainMenu {
             item("Minimieren", #selector(NSWindow.performMiniaturize(_:)), "m", toDelegate: false),
             item("Zoomen", #selector(NSWindow.performZoom(_:)), toDelegate: false),
             .separator(),
+            item("Task-Manager", #selector(AppDelegate.showTaskManager(_:))),
+            .separator(),
             item("Alle nach vorne bringen", #selector(NSApplication.arrangeInFront(_:)), toDelegate: false),
         ])
         main.addItem(windowMenu)
@@ -1077,6 +1142,39 @@ final class SpacesMenuUpdater: NSObject, NSMenuDelegate {
     }
 }
 
+/// ⌘← and ⌘→ go back and forward, as in Safari, unless something else
+/// uses the keys: in a text field they move to the start or end of the
+/// line. Not menu items: Chrome's view hands keys of the menu straight to
+/// it, never to the page. A Chromium page decides before the page whether
+/// a text field has the focus (pane.mm, HandleKey); a WebKit page hands
+/// back the keys it did not use (WebKitPageView).
+@MainActor
+enum ArrowNavigation {
+    /// -1 for ⌘←, 1 for ⌘→, else 0.
+    static func direction(of event: NSEvent) -> Int {
+        guard event.type == .keyDown,
+              event.modifierFlags.intersection([.command, .control, .option, .shift]) == .command,
+              let key = event.charactersIgnoringModifiers?.utf16.first else { return 0 }
+        switch Int(key) {
+        case NSLeftArrowFunctionKey: return -1
+        case NSRightArrowFunctionKey: return 1
+        default: return 0
+        }
+    }
+
+    static func handle(_ event: NSEvent, target: AppDelegate) -> Bool {
+        let direction = direction(of: event)
+        guard direction != 0 else { return false }
+        let responder = (event.window ?? NSApp.keyWindow)?.firstResponder
+        if let text = responder as? NSTextView, text.isEditable { return false }
+        // The page decides.
+        if responder is WKWebView { return false }
+        if let responder, NSStringFromClass(type(of: responder)) == "RenderWidgetHostViewCocoa" { return false }
+        direction < 0 ? target.goBack(nil) : target.goForward(nil)
+        return true
+    }
+}
+
 /// OpenArch's own shortcuts win over the page, like in Arc: a page cannot
 /// take ⌘T, ⌘L or ⌃Tab, and Chrome's own meaning of a key (⌘⌥→ switches
 /// tabs in Chrome, spaces in Arc) never applies.
@@ -1095,6 +1193,7 @@ enum ShortcutMonitor {
     static func handle(_ event: NSEvent, target: AppDelegate) -> Bool {
         // Settings › Tastatur is recording a new shortcut.
         if ShortcutRecorder.shared.capture(event) { return true }
+        if ArrowNavigation.handle(event, target: target) { return true }
         let flags = event.modifierFlags.intersection([.command, .control, .option, .shift])
         guard !flags.intersection([.command, .control]).isEmpty, NSApp.modalWindow == nil,
               let menu = NSApp.mainMenu, let item = item(in: menu, matching: event, target: target),

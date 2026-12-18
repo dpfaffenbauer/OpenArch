@@ -220,6 +220,9 @@ OAC_EXPORT
 - (void)loadURL:(NSString*)url;
 - (void)goBack;
 - (void)goForward;
+- (nullable NSString*)historyURLAtOffset:(NSInteger)offset;
+- (nullable NSString*)historyTitleAtOffset:(NSInteger)offset;
+- (void)goToHistoryOffset:(NSInteger)offset;
 - (void)reload;
 - (void)stopLoading;
 - (void)executeJavaScript:(NSString*)script;
@@ -234,9 +237,16 @@ OAC_EXPORT
                 completion:(nullable void (^)(NSDictionary<NSString*, id>* _Nullable result))completion;
 /// The page's zoom in percent (100 = normal). Chrome keeps it per site.
 @property(readonly) NSInteger zoomPercent;
+/// The tab's navigation entries (addresses, titles, scroll positions and
+/// form values, as Chrome's own session restore saves them).
+@property(readonly, nullable) NSData* sessionState;
+- (void)restoreSessionState:(NSData*)state;
 - (void)executeChromeCommand:(NSInteger)commandID;
 - (void)showDevTools;
 - (void)setAudioMuted:(BOOL)muted;
+/// The page's task in OACTaskManager's list (OACTask.identifier), or -1
+/// while the list is not running or the page does not exist yet.
+@property(readonly) int64_t taskIdentifier;
 /// The extensions with a toolbar action, for this page.
 @property(readonly) NSArray<OACExtensionInfo*>* extensions;
 /// Runs an extension's action on this page, as a click on its button;
@@ -291,6 +301,12 @@ typedef NS_ENUM(NSInteger, OACDevToolsDock) {
 /// Gets every download's progress, from any tab or window, including tabs
 /// that closed after starting one.
 @property(class, nonatomic, copy, nullable) void (^downloadHandler)(OACDownload* download);
+
+/// An extension's toolbar action changed: one was installed, removed, pinned
+/// or unpinned, or its icon, badge or state on a page changed. Called often
+/// (each badge update, once per page that lists extensions); -extensions
+/// has the new state.
+@property(class, nonatomic, copy, nullable) void (^extensionsChangedHandler)(void);
 
 /// A tab's renderer process ended unexpectedly: |status| is "crashed",
 /// "oom", "abnormal", "launch-failed" or "integrity", |code| its exit code.

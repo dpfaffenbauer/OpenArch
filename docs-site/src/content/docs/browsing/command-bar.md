@@ -73,6 +73,7 @@ Type the beginning of any word in a command, or any part of it from three letter
 | "Downloads" | <kbd>⌥⌘L</kbd> | Chrome's downloads page |
 | "Passwörter", "Browser-Einstellungen" | | Chrome's password manager and settings |
 | "OpenArch-Einstellungen" | <kbd>⌘,</kbd> | |
+| "Task-Manager" | | the [task manager](/browsing/task-manager/) |
 | "Aus Arc importieren" | | see [Import from Arc](/start/import-from-arc/) |
 | "Aus anderem Browser importieren" | | see [Move over from another browser](/start/import/) |
 | "Neuer Agent-Chat", "Agents" | <kbd>⌃0</kbd> for Agents | only with agent chats turned on |
@@ -134,12 +135,6 @@ Edit the list under **Settings › Allgemein › Seitensuche**: a name, a keywor
 - The first word can be "new", "neu", "neue", "neues", "neuer" or "neuen". "new" on its own offers nothing, so a site whose name starts with "new" is left alone.
 - The second word may be cut short: "new sh" offers the sheet. Up to four matches show, exact words first.
 - **Jira** lives on your company's own site. Once your history has a visit to a `….atlassian.net` address, "new ticket" opens a new ticket there, ahead of Linear.
-
-## Questions go to Claude or ChatGPT
-
-A sentence or a question opens a new chat on claude.ai or chatgpt.com with it, in a tab, signed in as you there. Text that ends with "?" or has five words or more counts as a sentence: the chat row (**Claude fragen**) comes first and the search second. For a few words it is the other way round.
-
-Choose where questions go under **Settings › KI › Fragen in der Befehlsleiste › Fragen an**: Claude (the default), ChatGPT, or **Aus** to leave the row out. See [Claude and ChatGPT on the web](/ai/web-chats/).
 
 ## Agent chats from a sentence
 
