@@ -20,6 +20,7 @@
 #include "chrome/browser/task_manager/providers/task.h"
 #include "chrome/browser/task_manager/task_manager_interface.h"
 #include "chrome/browser/task_manager/task_manager_observer.h"
+#include "chrome/browser/task_manager/task_manager_prefs.h"
 #include "content/public/browser/web_contents.h"
 
 @interface OACTask ()
@@ -63,7 +64,7 @@ OACTaskKind KindOf(task_manager::Task::Type type) {
 // Whether the task's process may be ended: Chrome's policy allows it, the
 // process has started, and it is not OpenArch's own.
 bool MayEnd(task_manager::TaskManagerInterface* manager, task_manager::TaskId task_id) {
-  return task_manager::TaskManagerInterface::IsEndProcessEnabled() &&
+  return task_manager::IsEndProcessEnabled() &&
          manager->GetProcessId(task_id) != base::GetCurrentProcId() &&
          manager->IsTaskKillable(task_id);
 }

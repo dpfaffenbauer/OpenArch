@@ -104,6 +104,15 @@ The shape follows Cra (github.com/VictorKildahl/cra, MIT,
   before `chrome::CloseAllBrowsersAndQuit()`, or Chrome never quits.
 - `Browser::Create` is private in 158: windows come from
   `CreateBrowserWindow` and are handled as `BrowserWindowInterface`.
+- Crash reports: the official build strips the framework, so macOS names
+  every frame in it after the exported `ChromeMain`, tens of MB away (#79,
+  #80). OpenArch's report gives such a frame as its offset and the
+  framework's UUID; `scripts/symbolicate-crash.sh <issue>` looks the
+  offsets up in the symbols of the engine release with that UUID.
+- Since 158 a renderer that ends unexpectedly gets Chrome's
+  `SadTabController`, which reads through a missing `BrowserView` (only
+  `NotFatalUntil::M162`): every crashed tab crashed the app, until
+  `apply.sh` 3k. `--selftest --release-test` crashes a renderer.
 - `WasHidden()` inside `WebContentsDestroyed` crashes;
   `DevToolsWindow::AsDevToolsWindow` CHECKs the window type.
 - Chrome focuses the active tab of its hidden window by itself, so focus
@@ -129,7 +138,10 @@ The shape follows Cra (github.com/VictorKildahl/cra, MIT,
   (ThinLTO, PGO, H.264/AAC; ninja instead of siso, so a job can stop and the
   next one carry on), a chain of up to 20 jobs of five hours with the tree
   passed on as an artifact, ~15–17 hours in all. It publishes
-  `Chromium.app`, zipped, as the pre-release `engine-<version>-<key>`.
+  `Chromium.app`, zipped, as the pre-release `engine-<version>-<key>`, and
+  beside it the framework before it was stripped
+  (`…-macos-arm64-symbols.zip`, `Chromium Framework.unstripped` from the out
+  folder): the names a crash report needs.
   Each job builds the layer first (`ninja openarch:core`), then `chrome`:
   a mistake in the layer, or a Chrome it no longer fits, fails the first
   job instead of the third, where ninja would get to it by itself.
