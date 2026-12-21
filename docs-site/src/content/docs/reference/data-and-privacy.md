@@ -80,7 +80,7 @@ When OpenArch crashes, or a tab's page process, the graphics process or one of C
 
 At the next launch it asks whether to send a report, and shows the report in full. **Bericht senden …** opens a new issue on github.com with the report filled in; you send it from there, signed in to GitHub, or close the tab. **Nicht senden** forgets it. Either way the noted crashes are deleted.
 
-A report holds OpenArch's, Chromium's and macOS's versions, the update channel, which kind of process ended and how, and the names of the functions the crashing thread was in. It never holds addresses, page titles, file paths or anything from a page.
+A report holds OpenArch's, Chromium's and macOS's versions, the update channel, which kind of process ended and how, and the names of the functions the crashing thread was in. Where macOS knows no name, as in Chromium's framework, a frame is the place in the program file instead (`Chromium Framework +0x44ddc60`), with that file's build ID (UUID), which the function's name can be looked up by. It never holds memory addresses, page titles, file paths or anything from a page.
 
 Turn it off in **Settings › Info › Absturzberichte › Nach einem Absturz fragen**, or with **Nicht mehr nach Abstürzen fragen** in the question. Then OpenArch notes nothing.
 

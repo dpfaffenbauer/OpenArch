@@ -19,6 +19,13 @@ import OpenArchCore
 /// send from there; nothing goes anywhere by itself. A report has the
 /// versions, the kind of process, how it ended and the function names of
 /// the crashing thread: never addresses, titles, paths or page content.
+///
+/// The engine's framework ships stripped: macOS then names every frame in
+/// it after the one exported function before it ("ChromeMain", tens of MB
+/// away), which says nothing (#79, #80). Such a frame is reported as its
+/// offset in the binary instead, with the binary's UUID, and
+/// scripts/symbolicate-crash.sh finds the function with the symbols the
+/// engine's release keeps.
 @MainActor
 final class CrashReports {
     struct Event: Codable, Equatable {
@@ -28,8 +35,12 @@ final class CrashReports {
         /// How it ended: "SIGSEGV", "crashed (exit code 11)",
         /// "EXC_BAD_ACCESS (SIGSEGV)" …
         var kind: String
-        /// The crashing thread's top frames: "<binary> <function>".
+        /// The crashing thread's top frames: "<binary> <function>", or
+        /// "<binary> +0x<offset>" where macOS knew no function.
         var frames: [String] = []
+        /// The UUIDs of OpenArch's own binaries that frames give offsets in:
+        /// "<binary> <UUID>", to find their symbols by.
+        var binaries: [String]? = nil
         /// "ips", "signal" or "renderer".
         var source: String
     }
@@ -141,6 +152,11 @@ final class CrashReports {
         }
     }
 
+    /// How far into a function macOS's name for a frame may be. A frame
+    /// further from the symbol macOS names is in a function a stripped
+    /// binary has no name for; no function of Chrome's is this big.
+    static let maxSymbolDistance = 0x10000
+
     /// macOS's crash reports of this OpenArch, written since |since|: the
     /// app's and its Chrome helpers' ("Chromium Helper (GPU)-…ips"; that they
     /// belong to this copy, parseIPS checks by path).
@@ -171,17 +187,30 @@ final class CrashReports {
         var kind = exception?["type"] as? String ?? "crash"
         if let signal = exception?["signal"] as? String { kind += " (\(signal))" }
         var frames: [String] = []
+        var binaries: [String] = []
         let images = body["usedImages"] as? [[String: Any]] ?? []
         if let threads = body["threads"] as? [[String: Any]], let faulting = body["faultingThread"] as? Int,
            threads.indices.contains(faulting) {
             for frame in (threads[faulting]["frames"] as? [[String: Any]] ?? []).prefix(12) {
                 let index = frame["imageIndex"] as? Int ?? -1
-                let image = images.indices.contains(index) ? images[index]["name"] as? String ?? "?" : "?"
+                let image = images.indices.contains(index) ? images[index] : [:]
+                let imageName = image["name"] as? String ?? "?"
                 let offset = frame["imageOffset"] as? Int ?? 0
-                frames.append("\(image) \(frame["symbol"] as? String ?? String(format: "+0x%x", offset))")
+                if let symbol = frame["symbol"] as? String, (frame["symbolLocation"] as? Int ?? 0) < maxSymbolDistance {
+                    frames.append("\(imageName) \(symbol)")
+                    continue
+                }
+                frames.append("\(imageName) " + String(format: "+0x%x", offset))
+                if (image["path"] as? String)?.hasPrefix(bundlePath + "/") == true,
+                   let uuid = (image["uuid"] as? String)?.uppercased(),
+                   uuid.allSatisfy({ $0.isHexDigit || $0 == "-" }) {
+                    let line = "\(imageName) \(uuid)"
+                    if !binaries.contains(line) { binaries.append(line) }
+                }
             }
         }
-        return Event(date: Date(), process: processKind(name), kind: kind, frames: frames, source: "ips")
+        return Event(date: Date(), process: processKind(name), kind: kind, frames: frames,
+                     binaries: binaries.isEmpty ? nil : binaries, source: "ips")
     }
 
     /// Chrome's helpers: "Chromium Helper (GPU)" → "GPU", "Chromium Helper
@@ -215,6 +244,9 @@ final class CrashReports {
                 lines.append("```")
                 lines += event.frames
                 lines.append("```")
+            }
+            for binary in event.binaries ?? [] {
+                lines.append("UUID \(binary)")
             }
             lines.append("")
         }
