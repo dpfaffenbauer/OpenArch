@@ -172,6 +172,8 @@ class SilentFindBar : public FindBar {
   }
   std::u16string_view GetFindText() const override { return text_; }
   gfx::Range GetSelectedRange() const override { return range_; }
+  bool IsMatchCase() const override { return match_case_; }
+  void SetMatchCase(bool match_case) override { match_case_ = match_case; }
   void UpdateUIForFindResult(const find_in_page::FindNotificationDetails&,
                              const std::u16string&) override {}
   void AudibleAlert() override {}
@@ -189,6 +191,7 @@ class SilentFindBar : public FindBar {
   raw_ptr<FindBarController> controller_ = nullptr;
   std::u16string text_;
   gfx::Range range_;
+  bool match_case_ = false;
 };
 
 // The location bar of a window without a toolbar: OpenArch's own address
@@ -373,7 +376,7 @@ class PageWindow : public BrowserWindow {
   void FocusToolbar() override {}
   void ToolbarSizeChanged(bool) override {}
   void TabDraggingStatusChanged(bool) override {}
-  void LinkOpeningFromGesture(WindowOpenDisposition) override {}
+  void LinkOpeningFromGesture(ui::mojom::WindowOpenDisposition) override {}
   void FocusAppMenu() override {}
   bool IsTabStripEditable() const override { return true; }
   void DisableTabStripEditingForTesting() override {}
