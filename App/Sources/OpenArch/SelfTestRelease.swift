@@ -201,8 +201,13 @@ extension SelfTest {
             "asi": ["CoreFoundation": ["https://secret.example/private?token=1"]],
             "faultingThread": 0,
             "threads": [["frames": [["imageIndex": 0, "imageOffset": 4096, "symbol": "content::RenderFrameImpl::Crash()"],
-                                    ["imageIndex": 1, "imageOffset": 8192]]]],
-            "usedImages": [["name": "Chromium Embedded Framework", "path": "/Users/someone/secret"], ["name": "libsystem_c.dylib"]],
+                                    ["imageIndex": 1, "imageOffset": 8192],
+                                    // A stripped framework: macOS names the exported function 70 MB before.
+                                    ["imageIndex": 2, "imageOffset": 0x44ddc60, "symbol": "ChromeMain", "symbolLocation": 72190360],
+                                    ["imageIndex": 2, "imageOffset": 0x2ec9d0, "symbol": "ChromeMain", "symbolLocation": 3045128]]]],
+            "usedImages": [["name": "Chromium Embedded Framework", "path": "/Users/someone/secret"], ["name": "libsystem_c.dylib"],
+                           ["name": "Chromium Framework", "uuid": "4c4c4404-5555-3144-a121-df16adef0e3a",
+                            "path": "/Applications/OpenArch.app/Contents/Frameworks/Chromium Framework.framework/Versions/A/Chromium Framework"]],
         ]
         let json = String(decoding: (try? JSONSerialization.data(withJSONObject: body)) ?? Data(), as: UTF8.self)
         return header + "\n" + json
@@ -252,6 +257,10 @@ extension SelfTest {
         expect(text.contains("Chromium Embedded Framework content::RenderFrameImpl::Crash()") && text.contains("SIGSEGV")
                && text.contains("libsystem_c.dylib +0x2000"),
                "a crash report has the process, how it ended and the crashing thread's functions")
+        expect(text.contains("Chromium Framework +0x44ddc60") && text.contains("Chromium Framework +0x2ec9d0")
+               && !text.contains("ChromeMain") && text.contains("UUID Chromium Framework 4C4C4404-5555-3144-A121-DF16ADEF0E3A")
+               && text.components(separatedBy: "UUID ").count == 1 + 3,
+               "a frame in a stripped framework is its offset, with the framework's UUID once per report entry, not a far-off exported name")
         expect(!text.contains("secret") && !text.contains("http") && !text.contains("/Users/") && !text.contains(bundle),
                "a crash report has no addresses, paths or page content")
         expect(url.hasPrefix(CrashReports.issueURL + "?title=Crash") && url.count < 7600,

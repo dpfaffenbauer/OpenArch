@@ -156,6 +156,19 @@ jobs:
           grep "\[selftest\]" selftest-task-manager.log || true
           grep -q "DONE failures=0" selftest-task-manager.log
 
+      # What keeps releases safe (update channels, feature switches, crash
+      # reports, backups), with a tab's renderer really crashing: the app
+      # has to outlive it.
+      - name: Self-test (release)
+        continue-on-error: true
+        run: |
+          App/build/OpenArch.app/Contents/MacOS/OpenArch --selftest --release-test > selftest-release.log 2>&1 &
+          pid=$!
+          for i in $(seq 1 90); do kill -0 $pid 2>/dev/null || break; sleep 1; done
+          kill $pid 2>/dev/null || true
+          grep "\[selftest\]" selftest-release.log || true
+          grep -q "DONE failures=0" selftest-release.log
+
       # Notarized with the App Store Connect API key from the secrets, and the
       # ticket stapled to the app, so Gatekeeper lets it open on first launch.
       - name: Package

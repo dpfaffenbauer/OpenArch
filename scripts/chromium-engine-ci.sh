@@ -10,7 +10,8 @@
 #   fetch                   check out Chrome, apply the layer, configure (job 1)
 #   restore                 unpack the tree the previous job packed (jobs 2+)
 #   build                   run ninja until the job's time is nearly up
-#   distrib                 zip Chromium.app, which App/build.sh takes apart
+#   distrib                 zip Chromium.app, which App/build.sh takes apart,
+#                           and the framework's symbols
 #   save                    pack the tree for the next job
 #   publish                 upload the archive to the release
 #   drop-artifacts <prefix> delete this run's artifacts named <prefix>...
@@ -37,6 +38,7 @@ STATE_DIR="${RUNNER_TEMP:-/tmp}/engine-state"
 DIST_DIR="${RUNNER_TEMP:-/tmp}/engine-distrib"
 RELEASE_TAG="$("$ROOT/scripts/fetch-chromium-engine.sh" --tag)"
 DIST_NAME="$("$ROOT/scripts/fetch-chromium-engine.sh" --archive)"
+SYMBOLS_NAME="$("$ROOT/scripts/fetch-chromium-engine.sh" --symbols)"
 
 # Test data the chrome target never reads; dropped after configuring to
 # shrink the tree every job packs and unpacks (see prune).
@@ -259,19 +261,49 @@ build() {
 }
 
 # Zips Chromium.app (the framework with its helpers, the .lproj folders
-# App/build.sh copies) into DIST_DIR, with its SHA-256.
+# App/build.sh copies) into DIST_DIR, with its SHA-256, and the framework's
+# symbols beside it.
 distrib() {
-  local app="$OUT/Chromium.app"
-  [[ -d "$app/Contents/Frameworks/Chromium Framework.framework" ]] || fail "No $app with its framework."
+  local app="$OUT/Chromium.app" framework
+  framework="$app/Contents/Frameworks/Chromium Framework.framework/Chromium Framework"
+  [[ -f "$framework" ]] || fail "No $app with its framework."
   # The layer's entry point must be exported, or OpenArch.app cannot start.
-  nm -gU "$app/Contents/Frameworks/Chromium Framework.framework/Chromium Framework" |
-    grep -q ' _OpenArchEngineMain$' || fail "The framework does not export OpenArchEngineMain."
+  nm -gU "$framework" | grep -q ' _OpenArchEngineMain$' || fail "The framework does not export OpenArchEngineMain."
   rm -rf "$DIST_DIR"
   mkdir -p "$DIST_DIR"
   ditto -c -k --keepParent "$app" "$DIST_DIR/$DIST_NAME"
   (cd "$DIST_DIR" && shasum -a 256 "$DIST_NAME" > "$DIST_NAME.sha256")
   cat "$DIST_DIR/$DIST_NAME.sha256"
+  symbols "$framework"
   ls -lh "$DIST_DIR"
+}
+
+# The official build strips the framework: a crash report then names every
+# frame in it after ChromeMain (#79, #80). The linker driver keeps the
+# unstripped binary as "Chromium Framework.unstripped" in the out folder
+# (save_unstripped_output, on in official builds without dSYMs): its symbol
+# table names every function, which scripts/symbolicate-crash.sh looks
+# offsets up in. Zipped as SYMBOLS_NAME, only if it is the same binary as the
+# framework (the same UUID); without it the engine is published all the same.
+symbols() {
+  local framework="$1" unstripped="$OUT/Chromium Framework.unstripped" want have dir
+  if [[ ! -f "$unstripped" ]]; then
+    echo "::warning::No $unstripped: the engine is published without its symbols."
+    return
+  fi
+  want="$(dwarfdump --uuid "$framework" | awk '{ print $2 }')"
+  have="$(dwarfdump --uuid "$unstripped" | awk '{ print $2 }')"
+  if [[ -z "$want" || "$want" != "$have" ]]; then
+    echo "::warning::$unstripped ($have) is not the framework's binary ($want): no symbols published."
+    return
+  fi
+  dir="$(mktemp -d)"
+  cp "$unstripped" "$dir/Chromium Framework"
+  echo "$want" > "$dir/UUID"
+  (cd "$dir" && zip -q -9 "$DIST_DIR/$SYMBOLS_NAME" "Chromium Framework" UUID)
+  rm -rf "$dir"
+  (cd "$DIST_DIR" && shasum -a 256 "$SYMBOLS_NAME" > "$SYMBOLS_NAME.sha256")
+  echo "Symbols of the framework $want: $SYMBOLS_NAME"
 }
 
 # Packs the checkout into 1 GB parts in STATE_DIR. Each file is deleted as
@@ -300,19 +332,24 @@ restore() {
 }
 
 # Creates the release (or replaces its files) with the archive and its
-# SHA-256, under the tag and name fetch-chromium-engine.sh looks for.
+# SHA-256, under the tag and name fetch-chromium-engine.sh looks for, and the
+# symbols when distrib made them.
 publish() {
-  local file="$DIST_DIR/$DIST_NAME" notes
+  local file="$DIST_DIR/$DIST_NAME" notes symbols=()
   (cd "$DIST_DIR" && shasum -a 256 -c "$DIST_NAME.sha256")
+  if [[ -f "$DIST_DIR/$SYMBOLS_NAME" ]]; then
+    (cd "$DIST_DIR" && shasum -a 256 -c "$SYMBOLS_NAME.sha256")
+    symbols=("$DIST_DIR/$SYMBOLS_NAME" "$DIST_DIR/$SYMBOLS_NAME.sha256")
+  fi
   notes="OpenArch's engine: Chrome $CHROMIUM_VERSION's framework with OpenArch's layer (docs/chromium-engine.md), macOS arm64, official build with H.264/AAC. Taken by scripts/fetch-chromium-engine.sh.
 
 Built from $GITHUB_SHA by $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
   if gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
-    gh release upload "$RELEASE_TAG" "$file" "$file.sha256" --clobber
+    gh release upload "$RELEASE_TAG" "$file" "$file.sha256" ${symbols[@]+"${symbols[@]}"} --clobber
   else
     # Not "latest" (releases/latest/download/OpenArch.zip) and a
     # pre-release: no one should take it for an OpenArch release.
-    gh release create "$RELEASE_TAG" "$file" "$file.sha256" --target "$GITHUB_SHA" \
+    gh release create "$RELEASE_TAG" "$file" "$file.sha256" ${symbols[@]+"${symbols[@]}"} --target "$GITHUB_SHA" \
       --latest=false --prerelease --title "Engine: Chrome $CHROMIUM_VERSION ($RELEASE_TAG)" --notes "$notes"
   fi
   gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' |

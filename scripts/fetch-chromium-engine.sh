@@ -13,6 +13,8 @@
 #   scripts/fetch-chromium-engine.sh         download, unless already there
 #   scripts/fetch-chromium-engine.sh --tag   print the release's tag
 #   scripts/fetch-chromium-engine.sh --key   print the key
+#   scripts/fetch-chromium-engine.sh --archive / --symbols
+#                                            print the release's file names
 #
 # CHROMIUM_VERSION overrides engine/chromium/VERSION (used by
 # scripts/update-chromium.sh for a version not pinned yet).
@@ -45,12 +47,18 @@ archive_name() {
   echo "openarch-engine-$VERSION-macos-arm64.zip"
 }
 
+# The unstripped framework, for scripts/symbolicate-crash.sh.
+symbols_name() {
+  echo "openarch-engine-$VERSION-macos-arm64-symbols.zip"
+}
+
 case "${1:-}" in
   --key) key; exit 0 ;;
   --tag) tag; exit 0 ;;
   --archive) archive_name; exit 0 ;;
+  --symbols) symbols_name; exit 0 ;;
   "") ;;
-  *) echo "usage: $0 [--key|--tag|--archive]" >&2; exit 2 ;;
+  *) echo "usage: $0 [--key|--tag|--archive|--symbols]" >&2; exit 2 ;;
 esac
 
 TAG="$(tag)"

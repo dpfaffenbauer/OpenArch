@@ -9,6 +9,7 @@
 #     ChromeBrowserMainParts::Create adds OpenArch's start-up part;
 #     ChromeBrowserMainPartsMac leaves OpenArch's app delegate and menus
 #     alone; Chrome's WebView leaves OpenArch's pages in OpenArch's windows;
+#     a crashed tab's sad-tab view doesn't look for a BrowserView;
 #     the framework exports OpenArchEngineMain and the bridge's classes;
 #     chrome_dll depends on //openarch:core
 #
@@ -492,6 +493,25 @@ edit(dtviews, '''  content::WebContents* inspected_web_contents = GetInspectedWe
 dt_hooks = '#include "chrome/browser/openarch_engine_hooks.h"  // nogncheck\n'
 edit(dtviews, '#include "chrome/browser/devtools/devtools_window.h"\n',
      '#include "chrome/browser/devtools/devtools_window.h"\n' + dt_hooks, dt_hooks)
+
+# 3k. A tab whose renderer ended (crashed, out of memory, killed) gets no
+# sad-tab view: Chrome looks for its window's BrowserView to put one in,
+# which OpenArch's window doesn't have. Chrome 158 only notes the missing
+# BrowserView (NotFatalUntil::M162) and then reads through the null pointer,
+# so the renderer's crash took the whole app with it. Now the tab's page
+# stays empty until it is reloaded, and the crash is noted for a crash
+# report (OACPane.renderProcessGoneHandler).
+sad_tab = "chrome/browser/ui/sad_tab_controller.cc"
+edit(sad_tab, '''  BrowserView* browser_view = BrowserView::GetBrowserViewForBrowser(browser);
+  CHECK(browser_view, base::NotFatalUntil::M162);
+''', '''  BrowserView* browser_view = BrowserView::GetBrowserViewForBrowser(browser);
+  if (!browser_view && openarch::g_embedder_owns_app) {  // OpenArch
+    return nullptr;
+  }
+  CHECK(browser_view, base::NotFatalUntil::M162);
+''', "if (!browser_view && openarch::g_embedder_owns_app) {  // OpenArch")
+edit(sad_tab, '#include "chrome/browser/ui/sad_tab_controller.h"\n',
+     '#include "chrome/browser/ui/sad_tab_controller.h"\n' + dt_hooks, dt_hooks)
 
 # 3b. Chrome's keychain item can be named at run time, so the engine uses
 # OpenArch's ("OpenArch Safe Storage").
