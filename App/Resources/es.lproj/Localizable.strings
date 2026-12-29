@@ -150,6 +150,7 @@
 "Apple Intelligence ist aus. Schalte es in den Systemeinstellungen unter „Apple Intelligence & Siri“ ein." = "Apple Intelligence está desactivado. Actívalo en Ajustes del Sistema, en “Apple Intelligence y Siri”.";
 "Arbeitet" = "Trabajando";
 "Arbeitet in %@ mit deinem Claude-Login, ohne API-Schlüssel. %@" = "Trabaja en %@ con tu inicio de sesión de Claude, sin clave de API. %@";
+"Arc hat auf diesem Mac keine Daten dafür." = "Arc no tiene datos de este perfil en este Mac.";
 "Arc schützt Logins und Passwörter mit einem Schlüssel im Schlüsselbund („Arc Safe Storage“). Damit OpenArch sie übernehmen kann, fragt macOS gleich einmal, ob OpenArch ihn lesen darf. Gib dein Mac-Passwort ein und wähle „Erlauben“." = "Arc protege los inicios de sesión y las contraseñas con una clave en el llavero (“Arc Safe Storage”). Para que OpenArch pueda importarlos, macOS te preguntará ahora una vez si OpenArch puede leerla. Introduce la contraseña de tu Mac y elige “Permitir”.";
 "Arc wird dafür beendet, falls es läuft. Seine Tabs und Daten bleiben unverändert." = "Para ello, se cerrará Arc si está abierto. Sus pestañas y datos no cambian.";
 "Arc – %@" = "Arc – %@";
@@ -274,6 +275,7 @@
 "Das Modell von Apple Intelligence wird noch geladen. Versuch es später noch einmal." = "El modelo de Apple Intelligence todavía se está cargando. Vuelve a intentarlo más tarde.";
 "Das Passwort stimmt nicht." = "La contraseña no es correcta.";
 "Das Profil „%@“ mit seinen Logins und Cookies bleibt." = "El perfil “%@” se conserva con sus inicios de sesión y cookies.";
+"Das Profil „%@“ wurde nicht kopiert: %@" = "El perfil «%@» no se ha copiado: %@";
 "Das Update enthält keine passende OpenArch-App." = "La actualización no contiene una app de OpenArch válida.";
 "Das Update ist nicht mit OpenArchs Developer ID signiert." = "La actualización no está firmada con el Developer ID de OpenArch.";
 "Das Update kommt nicht aus OpenArchs Releases auf GitHub." = "La actualización no procede de las versiones publicadas de OpenArch en GitHub.";

@@ -507,6 +507,7 @@
 6be1f09147	A profile with this name already exists.	Un profil portant ce nom existe déjà.	Ya existe un perfil con este nombre.	Esiste già un profilo con questo nome.
 6bec812b37	%lld links copied	%lld liens copiés	%lld enlaces copiados	%lld link copiati
 6c98fa5696	Glass effect	Effet verre	Efecto vidrio	Effetto vetro
+6d00e8abea	Arc has no data for it on this Mac.	Arc n’a pas de données pour ce profil sur ce Mac.	Arc no tiene datos de este perfil en este Mac.	Arc non ha dati per questo profilo su questo Mac.
 6d72f0905c	, %lld were already saved	, %lld étaient déjà enregistrés	, %lld ya estaban guardadas	, %lld erano già salvate
 6d8c9b124d	Space	Space	Space	Space
 6d97594d1d	Writes	Écrit	Escribe archivo	Scrive
@@ -586,6 +587,7 @@
 81211845d6	This page says	Cette page indique	Esta página dice	Questa pagina segnala
 815ac5f06d	The file could not be read.	Le fichier n’a pas pu être lu.	No se ha podido leer el archivo.	Impossibile leggere il file.
 81755774cd	The agent will be stopped and the chat removed.	L’agent sera arrêté et la discussion supprimée.	El agente se detendrá y el chat se eliminará.	L’agente verrà fermato e la chat rimossa.
+81b6e19ee3	The profile “%@” was not copied: %@	Le profil « %@ » n’a pas été copié : %@	El perfil «%@» no se ha copiado: %@	Il profilo “%@” non è stato copiato: %@
 81bfff2538	For new live shares. Leave empty for share.openarch.app; your own server must run relay/ from OpenArch's source code and use https.	Pour les nouveaux partages en direct. Laissez vide pour share.openarch.app ; un serveur personnel doit exécuter relay/ du code source d’OpenArch et utiliser https.	Para nuevos contenidos compartidos en directo. Déjalo vacío para usar share.openarch.app; un servidor propio debe ejecutar relay/ del código fuente de OpenArch y usar https.	Per le nuove condivisioni live. Lascia vuoto per share.openarch.app; un server personale deve eseguire relay/ dal codice sorgente di OpenArch e usare https.
 81f333daf4	in %@	dans %@	en %@	in %@
 823988c04a	JavaScript Console	Console JavaScript	Consola de JavaScript	Console JavaScript
