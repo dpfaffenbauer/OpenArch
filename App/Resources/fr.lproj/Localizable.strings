@@ -30,6 +30,7 @@
 "%@ spielt in Chromium gerade nicht" = "%@ ne se lit pas dans Chromium pour le moment";
 "%@ spielt mit Safaris Engine" = "%@ utilise le moteur de Safari";
 "%@ · %lld Lesezeichen · %@" = "%@ · %lld signets · %@";
+"%@ – auf dieser Seite nicht aktiv" = "%@ – inactive sur cette page";
 "%@-Lesezeichen" = "Signets %@";
 "%@-Suche" = "Recherche %@";
 "%@/s" = "%@/s";
@@ -95,7 +96,10 @@
 "Abspielen" = "Lire";
 "Absturzberichte" = "Rapports de plantage";
 "Adresse bearbeiten (⌘L)" = "Modifier l’adresse (⌘L)";
+"Adresse kopieren" = "Copier l’adresse";
+"Adresse kopiert" = "Adresse copiée";
 "Adresse oben in der Sidebar" = "Adresse en haut de la barre latérale";
+"Adresse ändern (⌥-Klick kopiert sie)" = "Modifier l’adresse (⌥-clic pour la copier)";
 "Adresse öffnen …" = "Ouvrir l’adresse…";
 "Adressen mit http:// werden zuerst verschlüsselt geladen. Geht das nicht, fragt OpenArch, bevor die Seite unverschlüsselt öffnet." = "Les adresses en http:// sont d’abord chargées de façon chiffrée. Si ce n’est pas possible, OpenArch vous demande avant d’ouvrir la page sans chiffrement.";
 "Adressen, durch Kommas getrennt, z. B. „chat.firma.de, linear.app“." = "Adresses séparées par des virgules, par ex. « chat.firma.de, linear.app ».";
@@ -133,6 +137,7 @@
 "Andere" = "Autres";
 "Andere ausblenden" = "Masquer les autres";
 "Angehalten." = "Arrêté.";
+"Angeheftet" = "Épinglées";
 "Angeheftete Tabs und Favoriten von Slack, Gmail, Outlook, WhatsApp, Telegram, Discord, Teams, Google Chat und ähnlichen Diensten schlafen nie ein, damit Nachrichten und Anrufe ankommen." = "Les onglets épinglés et les favoris de Slack, Gmail, Outlook, WhatsApp, Telegram, Discord, Teams, Google Chat et services similaires ne passent jamais en veille, pour que les messages et les appels arrivent.";
 "Angeheftete und heutige Tabs mit langem Titel bekommen einen kurzen Namen wie „Gmail Inbox“. Den ganzen Titel zeigt die Vorschau des Tabs." = "Les onglets épinglés et ceux du jour au titre long reçoivent un nom court comme « Gmail Inbox ». L’aperçu de l’onglet affiche le titre complet.";
 "Anhalten" = "Arrêter";
@@ -253,6 +258,7 @@
 "Claude arbeitet …" = "Claude travaille…";
 "Claude bekommt Adresse, Titel und Text der Seite. Markierter Text wird zum Fokus, mit @ nimmst du weitere Tabs dazu. Läuft mit deinem Claude-Login, ohne API-Schlüssel." = "Claude reçoit l’adresse, le titre et le texte de la page. Le texte sélectionné devient le sujet principal, et @ permet d’ajouter d’autres onglets. Fonctionne avec votre compte Claude, sans clé d’API.";
 "Claude denkt nach …" = "Claude réfléchit…";
+"Claude fragen" = "Demander à Claude";
 "Claude sortiert %lld Tabs …" = "Claude trie %lld onglets…";
 "Comic Sans MS" = "Comic Sans MS";
 "Connectors" = "Connecteurs";
@@ -379,6 +385,7 @@
 "Element untersuchen" = "Inspecter l’élément";
 "Elemente ausblenden" = "Masquer les éléments";
 "Entfernen" = "Retirer";
+"Entfernen …" = "Supprimer…";
 "Entladen" = "Décharger";
 "Entwicklertools" = "Outils de développement";
 "Er sieht nur verschlüsselte, signierte Daten und wer wann welche Freigabe abruft. Ein eigener Server ist relay/ aus OpenArchs Quellcode." = "Il ne voit que des données chiffrées et signées, et qui consulte quel partage et quand. Pour héberger votre propre serveur, utilisez relay/ dans le code source d’OpenArch.";
@@ -394,8 +401,10 @@
 "Erscheinungsbild" = "Apparence";
 "Erstelle meinen Morning Brief für heute, {{DATUM}}, als eigenständige HTML-Seite." = "Créez mon Morning Brief pour aujourd’hui, {{DATUM}}, sous forme de page HTML autonome.";
 "Erstellen" = "Créer";
+"Erweiterung verwalten" = "Gérer l’extension";
 "Erweiterungen" = "Extensions";
 "Erweiterungen im Chrome Web Store" = "Extensions sur le Chrome Web Store";
+"Erweiterungen verwalten" = "Gérer les extensions";
 "Es gibt noch keine Stable-Version." = "Il n’existe pas encore de version Stable.";
 "Export aus Chrome, Edge, Brave, Firefox, Safari (Passwörter-App), 1Password oder Bitwarden." = "Export depuis Chrome, Edge, Brave, Firefox, Safari (app Mots de passe), 1Password ou Bitwarden.";
 "Export und Import" = "Exportation et importation";
@@ -516,6 +525,7 @@
 "Keine App für %@: gefunden" = "Aucune app trouvée pour %@:";
 "Keine Bilder in Downloads oder auf dem Schreibtisch" = "Aucune image dans Téléchargements ni sur le bureau";
 "Keine Downloads" = "Aucun téléchargement";
+"Keine Erweiterungen installiert" = "Aucune extension installée";
 "Keine Extensions in Arc gefunden." = "Aucune extension trouvée dans Arc.";
 "Keine Schreibrechte für %@." = "Aucune autorisation d’écriture pour %@.";
 "Keine Treffer" = "Aucun résultat";
@@ -719,6 +729,7 @@
 "OpenArch übernimmt die neue Sprache beim nächsten Start. Tabs und Fenster bleiben dabei erhalten." = "OpenArch utilisera la nouvelle langue au prochain démarrage. Les onglets et les fenêtres sont conservés.";
 "OpenArch-Einstellungen" = "Réglages d’OpenArch";
 "OpenArchAboutWarp" = "OpenArchAboutWarp";
+"Optionen" = "Options";
 "Ordner" = "Dossier";
 "Ordner anlegen" = "Créer un dossier";
 "Ordner für neue Chats" = "Dossier pour les nouvelles discussions";
@@ -844,6 +855,7 @@
 "Standort" = "Localisation";
 "Starte OpenArch bitte noch einmal. Wenn es wieder passiert, hilft ein Neustart des Macs." = "Veuillez relancer OpenArch. Si le problème se reproduit, redémarrez le Mac.";
 "Status" = "Statut";
+"Stopp" = "Arrêter";
 "Storage.clearDataForOrigin" = "Storage.clearDataForOrigin";
 "Streamingdienste in Chromium" = "Services de streaming dans Chromium";
 "Streamingdienste in Chromium abspielen" = "Lire les services de streaming dans Chromium";
@@ -929,6 +941,7 @@
 "Vorheriger Space" = "Space précédent";
 "Vorheriger Tab" = "Onglet précédent";
 "Vorheriger Titel" = "Titre précédent";
+"Vorheriger Treffer" = "Résultat précédent";
 "Vorschau beim Überfahren" = "Aperçu au survol";
 "Vorschlag von Claude für die Tabs unter dem Strich in „%@“. Claude bekommt nur Titel und Adressen, angeheftete Tabs und Favoriten bleiben, wie sie sind." = "Proposition de Claude pour les onglets sous la ligne dans « %@ ». Claude ne reçoit que les titres et les adresses ; les onglets épinglés et les favoris restent tels quels.";
 "Vorwärts" = "Suivant";
@@ -943,9 +956,12 @@
 "Was soll mit?" = "Qu’emporter ?";
 "Website-Daten gelöscht" = "Données du site supprimées";
 "Website-Daten löschen …" = "Supprimer les données du site…";
+"Website-Einstellungen" = "Réglages du site";
+"Website-Einstellungen und Erweiterungen" = "Réglages du site et extensions";
 "Website-Einstellungen …" = "Réglages du site…";
 "Website-Einstellungen: Berechtigungen, Zoom, Daten" = "Réglages du site : autorisations, zoom, données";
 "Weiter" = "Continuer";
+"Weitere Erweiterungen" = "Autres extensions";
 "Weitere Lesezeichen" = "Autres signets";
 "Weitere Seiten wach halten" = "Garder d’autres pages actives";
 "Weitersuchen" = "Rechercher suivant";

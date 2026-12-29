@@ -6,7 +6,8 @@ working as localization keys. `App/Localization/translations.tsv` holds the
 translations for the Mac and the iPhone app alike (a German text has one
 translation).
 
-Mac: this script extracts the keys from the sources and writes
+Mac: this script extracts the keys from the sources (the app's Swift, and
+Localized(@"…") in the engine's layer, engine/chromium/openarch) and writes
 App/Resources/<code>.lproj/Localizable.strings and InfoPlist.strings.
 iPhone and iPad: Xcode keeps the keys in iOS/OpenArch/Localizable.xcstrings
 (it adds new ones when it builds); this script fills in the languages there
@@ -230,6 +231,9 @@ def interesting(path: pathlib.Path, value: str, interpolated: bool, ui: bool) ->
 # The shared package's messages (ShareCrypto) are looked up in the app's
 # main bundle, so the Mac's tables carry them too.
 SOURCES = (ROOT / "App" / "Sources" / "OpenArch", ROOT / "Shared" / "Sources")
+# The engine's layer shows texts of its own (toolbar, find bar) and looks them
+# up in the app's tables: openarch::Localized(@"…").
+ENGINE = ROOT / "engine" / "chromium" / "openarch"
 RESOURCES = ROOT / "App" / "Resources"
 IOS = ROOT / "iOS" / "OpenArch"
 TRANSLATED = ["en", "fr", "es", "it"]
@@ -251,6 +255,23 @@ def interpolated_ui(text: str, start: int, value: str, interpolated: bool) -> bo
     return bool(re.search(r"[A-Za-zÄÖÜäöüß]{2,}", words))
 
 
+def engine_strings(text: str):
+    """Yield (value, line, localized) for the @"…" literals of the engine's
+    Objective-C++ that are looked up (Localized(@"…")) or should be: German
+    text, and words in a place that is shown."""
+    for start, _, value, line, _ in swift_strings(text):
+        if start == 0 or text[start - 1] != "@":
+            continue
+        before = context_before(text, start - 1, 80).rstrip()
+        if re.search(r"\bLocalized\($", before):
+            yield value, line, True
+        elif any(c.isalpha() for c in value) and (GERMAN.search(value) or re.search(
+                r"(?:\btoolTip|\bplaceholderString|\bmessageText|\binformativeText)\s*=$|"
+                r"(?:\baccessibilityDescription|[iI]temWithTitle|\binitWithTitle|\baddButtonWithTitle|"
+                r"\bsectionHeaderWithTitle|\blabelWithString|\btip):$", before)):
+            yield value, line, False
+
+
 def extract(problems: list[str] | None = None):
     keys: dict[str, str] = {}
     for path in swift_files():
@@ -264,6 +285,13 @@ def extract(problems: list[str] | None = None):
                 keys.setdefault(value, where)
             elif problems is not None and interpolated_ui(text, start, value, interpolated):
                 problems.append(f"{where}: interpolated text, use L(\"… %@ …\", …): {value!r}")
+    for path in sorted(ENGINE.glob("*.mm")):
+        for value, line, localized in engine_strings(path.read_text()):
+            where = f"{path.relative_to(ROOT)}:{line}"
+            if localized:
+                keys.setdefault(value, where)
+            elif problems is not None:
+                problems.append(f"{where}: shown text, use openarch::Localized(@\"…\"): {value!r}")
     return keys
 
 

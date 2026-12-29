@@ -602,9 +602,9 @@ class ToolbarObserver : public ToolbarActionsModel::Observer,
     _site.lineBreakMode = NSLineBreakByTruncatingTail;
     _site.target = self;
     _site.action = @selector(editAddress:);
-    _site.toolTip = @"Adresse ändern (⌥-Klick kopiert sie)";
+    _site.toolTip = openarch::Localized(@"Adresse ändern (⌥-Klick kopiert sie)");
     NSMenu* siteMenu = [[NSMenu alloc] init];
-    NSMenuItem* copyItem = [siteMenu addItemWithTitle:@"Adresse kopieren"
+    NSMenuItem* copyItem = [siteMenu addItemWithTitle:openarch::Localized(@"Adresse kopieren")
                                                action:@selector(copyAddress:)
                                         keyEquivalent:@""];
     copyItem.target = self;
@@ -614,16 +614,16 @@ class ToolbarObserver : public ToolbarActionsModel::Observer,
     _puzzle = [[OAToolbarButton alloc] initWithFrame:NSMakeRect(0, 0, kButton, kButton)];
     // As Arc: the site's controls (extensions, permissions) behind one button.
     _puzzle.image = [NSImage imageWithSystemSymbolName:@"slider.horizontal.3"
-                              accessibilityDescription:@"Website-Einstellungen"];
-    _puzzle.toolTip = @"Website-Einstellungen und Erweiterungen";
+                              accessibilityDescription:openarch::Localized(@"Website-Einstellungen")];
+    _puzzle.toolTip = openarch::Localized(@"Website-Einstellungen und Erweiterungen");
     _puzzle.target = self;
     _puzzle.action = @selector(siteButton:);
     [self addSubview:_puzzle];
 
     // As Arc: back, forward, reload at the left.
-    _back = [self navigationButton:@"arrow.left" tip:@"Zurück" action:@selector(goBack:)];
-    _forward = [self navigationButton:@"arrow.right" tip:@"Vorwärts" action:@selector(goForward:)];
-    _reload = [self navigationButton:@"arrow.clockwise" tip:@"Neu laden" action:@selector(reload:)];
+    _back = [self navigationButton:@"arrow.left" tip:openarch::Localized(@"Zurück") action:@selector(goBack:)];
+    _forward = [self navigationButton:@"arrow.right" tip:openarch::Localized(@"Vorwärts") action:@selector(goForward:)];
+    _reload = [self navigationButton:@"arrow.clockwise" tip:openarch::Localized(@"Neu laden") action:@selector(reload:)];
     // A right-click on Back or Forward lists the pages that way.
     for (OAToolbarButton* button in @[ _back, _forward ]) {
       button.menu = [[NSMenu alloc] initWithTitle:button.toolTip];
@@ -721,9 +721,10 @@ class ToolbarObserver : public ToolbarActionsModel::Observer,
   _back.enabled = _contents->GetController().CanGoBack();
   _forward.enabled = _contents->GetController().CanGoForward();
   BOOL loading = _contents->IsLoading();
+  NSString* reloadTip = loading ? openarch::Localized(@"Stopp") : openarch::Localized(@"Neu laden");
   _reload.image = [NSImage imageWithSystemSymbolName:loading ? @"xmark" : @"arrow.clockwise"
-                            accessibilityDescription:loading ? @"Stopp" : @"Neu laden"];
-  _reload.toolTip = loading ? @"Stopp" : @"Neu laden";
+                            accessibilityDescription:reloadTip];
+  _reload.toolTip = reloadTip;
   GURL url = _contents->GetVisibleURL();
   NSString* host = base::SysUTF8ToNSString(url.host());
   if (!host.length) {
@@ -780,7 +781,7 @@ class ToolbarObserver : public ToolbarActionsModel::Observer,
   _copied = YES;
   _site.image = [NSImage imageWithSystemSymbolName:@"checkmark.circle.fill" accessibilityDescription:nil];
   _site.attributedTitle = [[NSAttributedString alloc]
-      initWithString:@" Adresse kopiert"
+      initWithString:[@" " stringByAppendingString:openarch::Localized(@"Adresse kopiert")]
           attributes:@{
             NSFontAttributeName : [NSFont systemFontOfSize:12 weight:NSFontWeightMedium],
             NSForegroundColorAttributeName : NSColor.controlAccentColor
@@ -848,7 +849,11 @@ class ToolbarObserver : public ToolbarActionsModel::Observer,
       button.dimmed = !action->GetIsVisible(tab);
       std::string title = action->GetTitle(tab);
       NSString* tip = base::SysUTF8ToNSString(title.empty() ? extension->name() : title);
-      button.toolTip = button.dimmed ? [tip stringByAppendingString:@" – auf dieser Seite nicht aktiv"] : tip;
+      if (button.dimmed) {
+        tip = [openarch::Localized(@"%@ – auf dieser Seite nicht aktiv") stringByReplacingOccurrencesOfString:@"%@"
+                                                                                                   withString:tip];
+      }
+      button.toolTip = tip;
       button.identifier = base::SysUTF8ToNSString(identifier);
       button.target = self;
       button.action = @selector(runAction:);
@@ -993,7 +998,7 @@ class ToolbarObserver : public ToolbarActionsModel::Observer,
   }
   if (menu.numberOfItems && _openURL) {
     [menu addItem:[NSMenuItem separatorItem]];
-    NSMenuItem* all = [[NSMenuItem alloc] initWithTitle:@"Gesamten Verlauf anzeigen"
+    NSMenuItem* all = [[NSMenuItem alloc] initWithTitle:openarch::Localized(@"Gesamten Verlauf anzeigen")
                                                  action:@selector(showFullHistory:)
                                           keyEquivalent:@""];
     all.target = self;
@@ -1104,23 +1109,23 @@ class ToolbarObserver : public ToolbarActionsModel::Observer,
     [menu addItem:item];
   };
   if (withOpen) {
-    add(@"Öffnen", @"arrow.up.forward.app", @selector(runAction:));
+    add(openarch::Localized(@"Öffnen"), @"arrow.up.forward.app", @selector(runAction:));
   }
-  add(pinned ? @"Von der Leiste lösen" : @"An die Leiste heften", pinned ? @"pin.slash" : @"pin",
-      @selector(togglePin:));
+  add(pinned ? openarch::Localized(@"Von der Leiste lösen") : openarch::Localized(@"An die Leiste heften"),
+      pinned ? @"pin.slash" : @"pin", @selector(togglePin:));
   if (extensions::OptionsPageInfo::HasOptionsPage(extension)) {
-    add(@"Optionen", @"gearshape", @selector(openOptions:));
+    add(openarch::Localized(@"Optionen"), @"gearshape", @selector(openOptions:));
   }
   [menu addItem:[NSMenuItem separatorItem]];
-  add(@"Erweiterung verwalten", @"slider.horizontal.3", @selector(manageExtension:));
+  add(openarch::Localized(@"Erweiterung verwalten"), @"slider.horizontal.3", @selector(manageExtension:));
   if (extensions::ExtensionSystem::Get(_profile)->management_policy()->UserMayModifySettings(extension, nullptr)) {
-    add(@"Entfernen …", @"trash", @selector(removeExtension:));
+    add(openarch::Localized(@"Entfernen …"), @"trash", @selector(removeExtension:));
   }
   return menu;
 }
 
 - (void)showMenu:(NSButton*)sender {
-  NSMenu* menu = [[NSMenu alloc] initWithTitle:@"Erweiterungen"];
+  NSMenu* menu = [[NSMenu alloc] initWithTitle:openarch::Localized(@"Erweiterungen")];
   ToolbarActionsModel* model = ToolbarActionsModel::Get(_profile);
   std::vector<const extensions::Extension*> pinned, others;
   if (model) {
@@ -1152,21 +1157,23 @@ class ToolbarObserver : public ToolbarActionsModel::Observer,
       [menu addItem:item];
     }
   };
-  section(@"Angeheftet", pinned, YES);
-  section(@"Weitere Erweiterungen", others, NO);
+  section(openarch::Localized(@"Angeheftet"), pinned, YES);
+  section(openarch::Localized(@"Weitere Erweiterungen"), others, NO);
   if (!menu.numberOfItems) {
-    NSMenuItem* none = [[NSMenuItem alloc] initWithTitle:@"Keine Erweiterungen installiert" action:nil keyEquivalent:@""];
+    NSMenuItem* none = [[NSMenuItem alloc] initWithTitle:openarch::Localized(@"Keine Erweiterungen installiert")
+                                                  action:nil
+                                           keyEquivalent:@""];
     none.enabled = NO;
     [menu addItem:none];
   }
   [menu addItem:[NSMenuItem separatorItem]];
-  NSMenuItem* store = [[NSMenuItem alloc] initWithTitle:@"Chrome Web Store"
+  NSMenuItem* store = [[NSMenuItem alloc] initWithTitle:openarch::Localized(@"Chrome Web Store")
                                                  action:@selector(openStore:)
                                           keyEquivalent:@""];
   store.target = self;
   store.image = [NSImage imageWithSystemSymbolName:@"bag" accessibilityDescription:nil];
   [menu addItem:store];
-  NSMenuItem* manage = [[NSMenuItem alloc] initWithTitle:@"Erweiterungen verwalten"
+  NSMenuItem* manage = [[NSMenuItem alloc] initWithTitle:openarch::Localized(@"Erweiterungen verwalten")
                                                   action:@selector(manage:)
                                            keyEquivalent:@""];
   manage.target = self;

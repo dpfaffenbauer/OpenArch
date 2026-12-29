@@ -30,6 +30,7 @@
 "%@ spielt in Chromium gerade nicht" = "%@ isn't playing in Chromium right now";
 "%@ spielt mit Safaris Engine" = "%@ is playing through Safari's engine";
 "%@ · %lld Lesezeichen · %@" = "%@ · %lld bookmarks · %@";
+"%@ – auf dieser Seite nicht aktiv" = "%@ – not active on this page";
 "%@-Lesezeichen" = "%@ bookmarks";
 "%@-Suche" = "%@ Search";
 "%@/s" = "%@/s";
@@ -95,7 +96,10 @@
 "Abspielen" = "Play";
 "Absturzberichte" = "Crash reports";
 "Adresse bearbeiten (⌘L)" = "Edit address (⌘L)";
+"Adresse kopieren" = "Copy Address";
+"Adresse kopiert" = "Address copied";
 "Adresse oben in der Sidebar" = "Address at the top of the sidebar";
+"Adresse ändern (⌥-Klick kopiert sie)" = "Edit address (⌥-click copies it)";
 "Adresse öffnen …" = "Open Address…";
 "Adressen mit http:// werden zuerst verschlüsselt geladen. Geht das nicht, fragt OpenArch, bevor die Seite unverschlüsselt öffnet." = "Addresses with http:// are loaded encrypted first. If that fails, OpenArch asks before opening the page unencrypted.";
 "Adressen, durch Kommas getrennt, z. B. „chat.firma.de, linear.app“." = "Addresses, separated by commas, e.g. “chat.company.com, linear.app”.";
@@ -133,6 +137,7 @@
 "Andere" = "Other";
 "Andere ausblenden" = "Hide Others";
 "Angehalten." = "Stopped.";
+"Angeheftet" = "Pinned";
 "Angeheftete Tabs und Favoriten von Slack, Gmail, Outlook, WhatsApp, Telegram, Discord, Teams, Google Chat und ähnlichen Diensten schlafen nie ein, damit Nachrichten und Anrufe ankommen." = "Pinned tabs and favorites from Slack, Gmail, Outlook, WhatsApp, Telegram, Discord, Teams, Google Chat, and similar services never go to sleep, so messages and calls come through.";
 "Angeheftete und heutige Tabs mit langem Titel bekommen einen kurzen Namen wie „Gmail Inbox“. Den ganzen Titel zeigt die Vorschau des Tabs." = "Pinned tabs and today's tabs with long titles get a short name like “Gmail Inbox”. The tab preview shows the full title.";
 "Anhalten" = "Stop";
@@ -253,6 +258,7 @@
 "Claude arbeitet …" = "Claude is working…";
 "Claude bekommt Adresse, Titel und Text der Seite. Markierter Text wird zum Fokus, mit @ nimmst du weitere Tabs dazu. Läuft mit deinem Claude-Login, ohne API-Schlüssel." = "Claude gets the page's address, title, and text. Selected text becomes the focus, and with @ you can add more tabs. Runs with your Claude login, no API key needed.";
 "Claude denkt nach …" = "Claude is thinking…";
+"Claude fragen" = "Ask Claude";
 "Claude sortiert %lld Tabs …" = "Claude is sorting %lld tabs…";
 "Comic Sans MS" = "Comic Sans MS";
 "Connectors" = "Connectors";
@@ -379,6 +385,7 @@
 "Element untersuchen" = "Inspect Element";
 "Elemente ausblenden" = "Hide elements";
 "Entfernen" = "Remove";
+"Entfernen …" = "Remove…";
 "Entladen" = "Unload";
 "Entwicklertools" = "Developer Tools";
 "Er sieht nur verschlüsselte, signierte Daten und wer wann welche Freigabe abruft. Ein eigener Server ist relay/ aus OpenArchs Quellcode." = "It only sees encrypted, signed data, and who retrieves which share and when. To run your own server, use relay/ from OpenArch's source code.";
@@ -394,8 +401,10 @@
 "Erscheinungsbild" = "Appearance";
 "Erstelle meinen Morning Brief für heute, {{DATUM}}, als eigenständige HTML-Seite." = "Create my Morning Brief for today, {{DATUM}}, as a standalone HTML page.";
 "Erstellen" = "Create";
+"Erweiterung verwalten" = "Manage Extension";
 "Erweiterungen" = "Extensions";
 "Erweiterungen im Chrome Web Store" = "Extensions in the Chrome Web Store";
+"Erweiterungen verwalten" = "Manage Extensions";
 "Es gibt noch keine Stable-Version." = "There is no stable version yet.";
 "Export aus Chrome, Edge, Brave, Firefox, Safari (Passwörter-App), 1Password oder Bitwarden." = "Export from Chrome, Edge, Brave, Firefox, Safari (Passwords app), 1Password, or Bitwarden.";
 "Export und Import" = "Export and import";
@@ -516,6 +525,7 @@
 "Keine App für %@: gefunden" = "No app found for %@:";
 "Keine Bilder in Downloads oder auf dem Schreibtisch" = "No images in Downloads or on the Desktop";
 "Keine Downloads" = "No downloads";
+"Keine Erweiterungen installiert" = "No extensions installed";
 "Keine Extensions in Arc gefunden." = "No extensions found in Arc.";
 "Keine Schreibrechte für %@." = "No write permission for %@.";
 "Keine Treffer" = "No matches";
@@ -719,6 +729,7 @@
 "OpenArch übernimmt die neue Sprache beim nächsten Start. Tabs und Fenster bleiben dabei erhalten." = "OpenArch switches to the new language the next time it starts. Your tabs and windows are kept.";
 "OpenArch-Einstellungen" = "OpenArch Settings";
 "OpenArchAboutWarp" = "OpenArchAboutWarp";
+"Optionen" = "Options";
 "Ordner" = "Folder";
 "Ordner anlegen" = "Create Folder";
 "Ordner für neue Chats" = "Folder for new chats";
@@ -844,6 +855,7 @@
 "Standort" = "Location";
 "Starte OpenArch bitte noch einmal. Wenn es wieder passiert, hilft ein Neustart des Macs." = "Please restart OpenArch. If it happens again, restarting your Mac will help.";
 "Status" = "Status";
+"Stopp" = "Stop";
 "Storage.clearDataForOrigin" = "Storage.clearDataForOrigin";
 "Streamingdienste in Chromium" = "Streaming services in Chromium";
 "Streamingdienste in Chromium abspielen" = "Play streaming services in Chromium";
@@ -929,6 +941,7 @@
 "Vorheriger Space" = "Previous Space";
 "Vorheriger Tab" = "Previous Tab";
 "Vorheriger Titel" = "Previous track";
+"Vorheriger Treffer" = "Previous match";
 "Vorschau beim Überfahren" = "Preview on hover";
 "Vorschlag von Claude für die Tabs unter dem Strich in „%@“. Claude bekommt nur Titel und Adressen, angeheftete Tabs und Favoriten bleiben, wie sie sind." = "Claude’s suggestion for the tabs below the line in “%@”. Claude only gets titles and addresses; pinned tabs and favorites stay as they are.";
 "Vorwärts" = "Forward";
@@ -943,9 +956,12 @@
 "Was soll mit?" = "What should come along?";
 "Website-Daten gelöscht" = "Website data deleted";
 "Website-Daten löschen …" = "Delete website data…";
+"Website-Einstellungen" = "Website Settings";
+"Website-Einstellungen und Erweiterungen" = "Website settings and extensions";
 "Website-Einstellungen …" = "Website Settings…";
 "Website-Einstellungen: Berechtigungen, Zoom, Daten" = "Website settings: permissions, zoom, data";
 "Weiter" = "Continue";
+"Weitere Erweiterungen" = "More Extensions";
 "Weitere Lesezeichen" = "Other bookmarks";
 "Weitere Seiten wach halten" = "Keep other pages awake";
 "Weitersuchen" = "Find Next";

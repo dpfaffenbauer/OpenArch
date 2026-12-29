@@ -124,7 +124,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     self.library.setNeedsSave()
                 }
             }
-            OACPane.askAboutSelectionTitle = "Claude fragen"
+            OACPane.askAboutSelectionTitle = L("Claude fragen")
             OACPane.downloadHandler = { [weak self] download in
                 MainActor.assumeIsolated { Downloads.shared.update(download, in: self?.mainBrowser) }
             }
