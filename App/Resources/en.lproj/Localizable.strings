@@ -145,6 +145,7 @@
 "Apple Intelligence ist aus. Schalte es in den Systemeinstellungen unter „Apple Intelligence & Siri“ ein." = "Apple Intelligence is off. Turn it on in System Settings under “Apple Intelligence & Siri.”";
 "Arbeitet" = "Working";
 "Arbeitet in %@ mit deinem Claude-Login, ohne API-Schlüssel. %@" = "Works in %@ with your Claude login, no API key needed. %@";
+"Arc hat auf diesem Mac keine Daten dafür." = "Arc has no data for it on this Mac.";
 "Arc schützt Logins und Passwörter mit einem Schlüssel im Schlüsselbund („Arc Safe Storage“). Damit OpenArch sie übernehmen kann, fragt macOS gleich einmal, ob OpenArch ihn lesen darf. Gib dein Mac-Passwort ein und wähle „Erlauben“." = "Arc protects logins and passwords with a key in your keychain (“Arc Safe Storage”). So that OpenArch can import them, macOS will ask once whether OpenArch may read it. Enter your Mac password and choose “Allow”.";
 "Arc wird dafür beendet, falls es läuft. Seine Tabs und Daten bleiben unverändert." = "For this, Arc will be quit if it's running. Its tabs and data stay unchanged.";
 "Arc – %@" = "Arc – %@";
@@ -268,6 +269,7 @@
 "Das Modell von Apple Intelligence wird noch geladen. Versuch es später noch einmal." = "The Apple Intelligence model is still loading. Try again later.";
 "Das Passwort stimmt nicht." = "The password is incorrect.";
 "Das Profil „%@“ mit seinen Logins und Cookies bleibt." = "The profile “%@” and its logins and cookies are kept.";
+"Das Profil „%@“ wurde nicht kopiert: %@" = "The profile “%@” was not copied: %@";
 "Das Update enthält keine passende OpenArch-App." = "The update doesn't contain a matching OpenArch app.";
 "Das Update ist nicht mit OpenArchs Developer ID signiert." = "The update is not signed with OpenArch's Developer ID.";
 "Das Update kommt nicht aus OpenArchs Releases auf GitHub." = "The update does not come from OpenArch's releases on GitHub.";

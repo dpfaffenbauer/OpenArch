@@ -37,7 +37,8 @@ NativeMessaging.importHosts(into: AppPaths.chromiumData)
 
 // Self-test: does a copy of Arc's profile (extensions, settings) load?
 if AppPaths.isSelfTest, arguments.contains("--arc-profile-test") {
-    try? ArcProfileImport.cloneProfile(into: AppPaths.chromiumData.appendingPathComponent("Default"))
+    try? ArcProfileImport.cloneProfile(into: AppPaths.chromiumData.appendingPathComponent("Default"),
+                                       from: ArcProfileImport.arcUserData.appendingPathComponent("Default"))
 }
 
 // The key for passwords and cookies: "OpenArch Safe Storage" in the login

@@ -18,6 +18,9 @@ enum ArcImporter {
         var pinned = 0
         var folders = 0
         var today = 0
+        /// Where each Arc profile goes: Arc's profile directory ("Default",
+        /// "Profile 1") to OpenArch's.
+        var profileDirectories: [String: String] = [:]
     }
 
     enum ImportError: LocalizedError {
@@ -34,9 +37,11 @@ enum ArcImporter {
     /// profile imported before keeps its directory, and its logins; any
     /// other gets one no profile has used. Arc's own profile goes into
     /// |defaultDirectory| ("Default", or a fresh one the onboarding fills
-    /// with Arc's logins while Chromium runs).
+    /// with Arc's logins while Chromium runs). The Arc profiles in
+    /// |freshProfiles| (Arc's directories) get a new directory even if they
+    /// came over before, for the same reason.
     static func load(from url: URL = sidebarURL, currentProfiles: [String: String] = [:],
-                     defaultDirectory: String = "Default") throws -> (LibraryData, Summary) {
+                     defaultDirectory: String = "Default", freshProfiles: Set<String> = []) throws -> (LibraryData, Summary) {
         guard let raw = try? Data(contentsOf: url),
               let root = try? JSONSerialization.jsonObject(with: raw) as? [String: Any]
         else { throw ImportError.unreadable }
@@ -65,13 +70,14 @@ enum ArcImporter {
             let taken = Set(profiles.map(\.id)).union([defaultDirectory])
             let id = if key == "default" {
                 defaultDirectory
-            } else if let kept = currentProfiles[name], kept != "Default", !taken.contains(kept) {
+            } else if !freshProfiles.contains(key), let kept = currentProfiles[name], kept != "Default", !taken.contains(kept) {
                 kept
             } else {
                 AppPaths.unusedProfileDirectory(besides: taken.union(currentProfiles.values))
             }
             profiles.append(ProfileData(id: id, name: name, favorites: []))
             profileIDsByArcKey[key] = id
+            summary.profileDirectories[key == "default" ? "Default" : key] = id
             return id
         }
 

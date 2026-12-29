@@ -583,7 +583,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             browser.libraryWasReplaced()
             if choice == .alertFirstButtonReturn {
                 library.save()
-                ArcProfileImport.scheduleAndRelaunch(into: arcProfile)
+                ArcProfileImport.scheduleAndRelaunch(ArcProfileImport.copies(for: data, summary: summary))
             }
         } catch {
             NSAlert(error: error).runModal()

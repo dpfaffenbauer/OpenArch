@@ -27,11 +27,11 @@ enum OnboardingStep: Int, CaseIterable, Comparable {
 }
 
 /// Where the onboarding's import from Arc reads. The self-test brings a
-/// fixture: its own sidebar file, profile and key.
+/// fixture: its own sidebar file, profiles and key.
 struct OnboardingArcSource {
     var sidebar = ArcImporter.sidebarURL
-    /// Arc's profile with its logins, nil without one.
-    var profile: URL? = ArcProfileImport.isAvailable ? ArcProfileImport.arcProfile : nil
+    /// Arc's profiles with their logins.
+    var userData = ArcProfileImport.arcUserData
     /// A key instead of Arc's from the keychain (self-test).
     var key: Data?
 
@@ -152,8 +152,8 @@ final class OnboardingController: NSObject {
     /// What the import loaded from Arc (the profile directory of Arc's own
     /// profile is decided when the import starts).
     private var loaded: LibraryData?
-    /// The sidebar waiting for Arc's logins to arrive in its profile.
-    private var pending: (data: LibraryData, directory: String)?
+    /// The sidebar waiting for Arc's logins to arrive in its profiles.
+    private var pending: (data: LibraryData, copies: [ArcProfileImport.Copy])?
     private var revealTimer: Timer?
     private var signIn: GoogleSignInWindow?
     private var finished = false
@@ -249,10 +249,9 @@ final class OnboardingController: NSObject {
     /// Reads Arc's sidebar for the preview; the spaces come in one by one.
     private func discover() {
         guard loaded == nil, model.arcError == nil else { return }
-        model.loginsAvailable = arc.profile != nil
         do {
-            let (data, summary) = try ArcImporter.load(from: arc.sidebar, currentProfiles: currentProfiles,
-                                                       defaultDirectory: arcDefaultDirectory(logins: false))
+            let (data, summary) = try loadArc()
+            model.loginsAvailable = !withData(summary).isEmpty
             loaded = data
             model.preview = data
             model.summary = summary
@@ -292,12 +291,20 @@ final class OnboardingController: NSObject {
         Dictionary(library.profiles.map { ($0.name, $0.id) }, uniquingKeysWith: { first, _ in first })
     }
 
-    /// Arc's own profile: with its logins in a directory Chromium has not
-    /// opened yet, so they can arrive while OpenArch runs; otherwise where it
-    /// went before.
-    private func arcDefaultDirectory(logins: Bool) -> String {
-        guard logins else { return library.settings.arcDefaultProfile ?? "Default" }
-        return AppPaths.unusedProfileDirectory(besides: Set(library.profiles.map(\.id)))
+    /// Arc's sidebar. The profiles in |fresh| (Arc's directories), whose
+    /// logins come along, go into directories Chromium has not opened yet, so
+    /// they can arrive while OpenArch runs; the others where they went before.
+    private func loadArc(fresh: Set<String> = []) throws -> (LibraryData, ArcImporter.Summary) {
+        let defaultDirectory = fresh.contains("Default")
+            ? AppPaths.unusedProfileDirectory(besides: Set(library.profiles.map(\.id)))
+            : library.settings.arcDefaultProfile ?? "Default"
+        return try ArcImporter.load(from: arc.sidebar, currentProfiles: currentProfiles,
+                                    defaultDirectory: defaultDirectory, freshProfiles: fresh)
+    }
+
+    /// The Arc profiles of the sidebar that have logins and data to copy.
+    private func withData(_ summary: ArcImporter.Summary) -> Set<String> {
+        Set(summary.profileDirectories.keys.filter { ArcProfileImport.hasData($0, in: arc.userData) })
     }
 
     /// "Alles übernehmen": every space, favorites and, after the keychain
@@ -335,21 +342,21 @@ final class OnboardingController: NSObject {
 
     private func startImport() {
         let logins = model.loginsAvailable && model.includeLogins && model.choice != nil
-        let directory = arcDefaultDirectory(logins: logins)
-        guard var data = try? ArcImporter.load(from: arc.sidebar, currentProfiles: currentProfiles,
-                                               defaultDirectory: directory).0 else { return }
+        guard var (data, summary) = try? loadArc(fresh: logins ? withData(model.summary) : []) else { return }
         data.spaces = chosen(data.spaces)
         if !model.includeFavorites {
             data.profiles = data.profiles.map { ProfileData(id: $0.id, name: $0.name, favorites: []) }
         }
         let used = Set(data.spaces.map(\.profileID))
         data.profiles = data.profiles.filter { used.contains($0.id) }
-        if logins, used.contains(directory) {
+        let copies = ArcProfileImport.copies(for: data, summary: summary)
+        if logins, copies.contains(where: { ArcProfileImport.hasData($0.source, in: arc.userData) }) {
             // The sidebar waits for the logins: nothing may open Arc's
-            // profile before they are there.
-            pending = (data, directory)
+            // profiles before they are there.
+            pending = (data, copies)
             go(.logins)
         } else {
+            if logins { model.loginsFailed = ArcProfileImport.ImportError.noData.localizedDescription }
             applySidebar(data)
             go(.accounts)
         }
@@ -375,24 +382,25 @@ final class OnboardingController: NSObject {
     }
 
     /// The keychain step's "Weiter": macOS asks for "Arc Safe Storage" right
-    /// away, then the profile is copied and its values encrypted again,
+    /// away, then the profiles are copied and their values encrypted again,
     /// in the background, while the next steps go on.
     func startLogins() {
-        guard let directory = pending?.directory, let source = arc.profile else { return go(.accounts) }
+        guard let copies = pending?.copies else { return go(.accounts) }
         if arc.key == nil, !app.quitArcIfNeeded() { return }
-        let target = AppPaths.chromiumData.appendingPathComponent(directory)
+        let chromiumData = AppPaths.chromiumData
+        let userData = arc.userData
         let key = arc.key
         let model = model
         model.progress = .init(label: L("Logins aus Arc"), value: 0.02)
         Task.detached {
             let result = Result {
-                try ArcProfileImport.run(into: target, from: source, key: key, progress: { value, label in
+                try ArcProfileImport.run(copies, into: chromiumData, from: userData, key: key, progress: { value, label in
                     Task { @MainActor in
                         if model.progress != nil { model.progress = .init(label: label, value: value) }
                     }
                 }, history: { _ in 0 })
             }
-            await MainActor.run { self.loginsArrived(result, target: target) }
+            await MainActor.run { self.loginsArrived(result) }
         }
         go(.accounts)
     }
@@ -405,30 +413,42 @@ final class OnboardingController: NSObject {
         startImport()
     }
 
-    private func loginsArrived(_ result: Result<ArcProfileImport.Summary, Error>, target: URL) {
-        guard let (data, directory) = pending else { return }
+    private func loginsArrived(_ result: Result<ArcProfileImport.Summary, Error>) {
+        guard let (data, copies) = pending else { return }
         pending = nil
+        var copied: Set<String> = []
         switch result {
         case .success(var summary):
-            summary.historyEntries = app.history.importChromiumHistory(from: target.appendingPathComponent("History"))
-            model.loginsResult = summary.text
-            applySidebar(data)
-            library.settings.arcDefaultProfile = directory
-            library.setNeedsSave()
+            copied = summary.copied
+            summary.historyEntries = copied.reduce(0) {
+                $0 + app.history.importChromiumHistory(
+                    from: AppPaths.chromiumData.appendingPathComponent($1).appendingPathComponent("History"))
+            }
+            if copied.isEmpty { model.loginsFailed = summary.notCopied.first?.reason } else { model.loginsResult = summary.text }
         case .failure(let error):
             model.loginsFailed = error.localizedDescription
-            model.includeLogins = false
-            // The sidebar still comes, on Arc's profile as before.
-            if var plain = try? ArcImporter.load(from: arc.sidebar, currentProfiles: currentProfiles,
-                                                 defaultDirectory: arcDefaultDirectory(logins: false)).0 {
-                plain.spaces = chosen(plain.spaces)
-                let used = Set(plain.spaces.map(\.profileID))
-                plain.profiles = plain.profiles.filter { used.contains($0.id) }
-                applySidebar(plain)
-            }
+        }
+        if copied.isEmpty { model.includeLogins = false }
+        applySidebar(withoutCopies(data, copies.filter { !copied.contains($0.target) }))
+        if let own = copies.first(where: { $0.source == "Default" })?.target, copied.contains(own) {
+            library.settings.arcDefaultProfile = own
+            library.setNeedsSave()
         }
         model.progress = nil
         if model.step == .accounts { readAccounts() }
+    }
+
+    /// |data| with the profiles that did not come over where they were
+    /// before, with the logins they have there.
+    private func withoutCopies(_ data: LibraryData, _ missing: [ArcProfileImport.Copy]) -> LibraryData {
+        guard !missing.isEmpty, let before = try? loadArc().1.profileDirectories else { return data }
+        let moved = Dictionary(uniqueKeysWithValues: missing.map { ($0.target, before[$0.source] ?? $0.target) })
+        var data = data
+        for index in data.profiles.indices { data.profiles[index].id = moved[data.profiles[index].id] ?? data.profiles[index].id }
+        for index in data.spaces.indices {
+            data.spaces[index].profileID = moved[data.spaces[index].profileID] ?? data.spaces[index].profileID
+        }
+        return data
     }
 
     // MARK: Accounts

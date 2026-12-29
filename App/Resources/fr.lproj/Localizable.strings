@@ -145,6 +145,7 @@
 "Apple Intelligence ist aus. Schalte es in den Systemeinstellungen unter „Apple Intelligence & Siri“ ein." = "Apple Intelligence est désactivé. Activez-le dans Réglages Système, sous « Apple Intelligence et Siri ».";
 "Arbeitet" = "En cours";
 "Arbeitet in %@ mit deinem Claude-Login, ohne API-Schlüssel. %@" = "Travaille dans %@ avec votre compte Claude, sans clé d’API. %@";
+"Arc hat auf diesem Mac keine Daten dafür." = "Arc n’a pas de données pour ce profil sur ce Mac.";
 "Arc schützt Logins und Passwörter mit einem Schlüssel im Schlüsselbund („Arc Safe Storage“). Damit OpenArch sie übernehmen kann, fragt macOS gleich einmal, ob OpenArch ihn lesen darf. Gib dein Mac-Passwort ein und wähle „Erlauben“." = "Arc protège les connexions et les mots de passe avec une clé du trousseau (« Arc Safe Storage »). Pour qu’OpenArch puisse les importer, macOS va vous demander une fois si OpenArch peut la lire. Saisissez le mot de passe de votre Mac et choisissez « Autoriser ».";
 "Arc wird dafür beendet, falls es läuft. Seine Tabs und Daten bleiben unverändert." = "Arc sera fermé pour cela s’il est ouvert. Ses onglets et ses données restent inchangés.";
 "Arc – %@" = "Arc – %@";
@@ -268,6 +269,7 @@
 "Das Modell von Apple Intelligence wird noch geladen. Versuch es später noch einmal." = "Le modèle Apple Intelligence est toujours en cours de chargement. Réessayez plus tard.";
 "Das Passwort stimmt nicht." = "Le mot de passe est incorrect.";
 "Das Profil „%@“ mit seinen Logins und Cookies bleibt." = "Le profil « %@ », avec ses connexions et ses cookies, est conservé.";
+"Das Profil „%@“ wurde nicht kopiert: %@" = "Le profil « %@ » n’a pas été copié : %@";
 "Das Update enthält keine passende OpenArch-App." = "La mise à jour ne contient pas d’app OpenArch appropriée.";
 "Das Update ist nicht mit OpenArchs Developer ID signiert." = "La mise à jour n’est pas signée avec le Developer ID d’OpenArch.";
 "Das Update kommt nicht aus OpenArchs Releases auf GitHub." = "La mise à jour ne provient pas des releases d’OpenArch sur GitHub.";
