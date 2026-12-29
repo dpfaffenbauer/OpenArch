@@ -105,6 +105,9 @@
 @end
 
 @interface OACPane ()
+/// A pane for a tab that Chrome already has in its tab strip.
+- (instancetype)initWithProfile:(OACProfile*)profile contents:(content::WebContents*)contents;
+- (void)detachView;
 - (void)titleChanged;
 - (void)addressChanged;
 - (void)loadingChanged;
@@ -139,14 +142,18 @@ std::map<Profile*, raw_ptr<BrowserWindowInterface>>& HiddenBrowsers() {
 }
 
 void (^g_external_tab_handler_early)(NSString*) = nil;
+void (^g_external_page_handler)(OACPane*, NSString*, BOOL) = nil;
+bool IsWebScheme(const GURL& url);
 
 // A tab Chrome opened in a hidden window by itself (View Source, an
-// extension's chrome.tabs.create, ...): once its address is known it goes to
-// OACPane.externalTabHandler (OpenArch's sidebar), and Chrome's tab closes.
+// extension's chrome.tabs.create, ...): once its address is known, a pane
+// takes it over as it is and goes to OACPane.externalPageHandler (OpenArch's
+// sidebar). It stays the same tab for Chrome: the extension that opened it
+// holds its id, and may message, script or close it by that id.
 class ChromeTabWatcher : public content::WebContentsObserver {
  public:
-  explicit ChromeTabWatcher(content::WebContents* contents)
-      : content::WebContentsObserver(contents) {
+  ChromeTabWatcher(content::WebContents* contents, bool background)
+      : content::WebContentsObserver(contents), background_(background) {
     const GURL& url = contents->GetVisibleURL();
     if (url.is_valid() && !url.IsAboutBlank()) {
       Adopt(url);
@@ -171,22 +178,38 @@ class ChromeTabWatcher : public content::WebContentsObserver {
   }
 
   void Hand(const GURL& url) {
-    void (^handler)(NSString*) = g_external_tab_handler_early;
     content::WebContents* contents = web_contents();
-    if (!handler || !contents) {
+    if (!g_external_page_handler || !contents) {
       return;
     }
     for (BrowserWindowInterface* browser : GetAllBrowserWindowInterfaces()) {
       TabStripModel* tabs = browser->GetTabStripModel();
       int index = tabs->GetIndexOfWebContents(contents);
-      if (index != TabStripModel::kNoTab) {
-        handler(openarch::ToNSString(url.spec()));
+      if (index == TabStripModel::kNoTab) {
+        continue;
+      }
+      NSString* address = openarch::ToNSString(url.spec());
+      OACProfile* profile = [OACProfile profileForChromeProfile:browser->GetProfile()];
+      if (!IsWebScheme(url) || !profile) {
+        // Another app's address (mailto:, ...): there is no page to keep.
+        if (g_external_tab_handler_early) {
+          g_external_tab_handler_early(address);
+        }
         tabs->DetachAndDeleteWebContentsAt(index);  // deletes this
         return;
       }
+      OACPane* pane = [[OACPane alloc] initWithProfile:profile contents:contents];
+      // May close the pane, which deletes the page and this.
+      g_external_page_handler(pane, address, background_);
+      // Chrome made a tab in front visible; one OpenArch does not show isn't.
+      if (!pane.isVisible) {
+        [pane detachView];
+      }
+      return;
     }
   }
 
+  const bool background_;
   bool adopted_ = false;
   base::WeakPtrFactory<ChromeTabWatcher> weak_factory_{this};
 };
@@ -199,13 +222,14 @@ class ChromeTabCatcher : public TabStripModelObserver {
   }
   void OnTabStripModelChanged(TabStripModel*,
                               const TabStripModelChange& change,
-                              const TabStripSelectionChange&) override {
+                              const TabStripSelectionChange& selection) override {
     if (change.type() != TabStripModelChange::kInserted) {
       return;
     }
     for (const auto& item : change.GetInsert()->contents) {
       if (!item.contents->GetUserData(views::OpenArchHostedPageKey())) {
-        new ChromeTabWatcher(item.contents);  // deletes itself
+        bool background = selection.new_contents != item.contents;
+        new ChromeTabWatcher(item.contents, background);  // deletes itself
       }
     }
   }
@@ -450,8 +474,11 @@ class PaneNavigationThrottle : public content::NavigationThrottle {
   }
 };
 
+// For pages without a pane too: a tab Chrome opened gets its pane once its
+// first navigation is under way (ChromeTabWatcher), and that navigation's
+// redirects count. The throttle leaves a page alone as long as it has none.
 void AddNavigationThrottle(content::NavigationThrottleRegistry& registry) {
-  if (PaneForContents(registry.GetNavigationHandle().GetWebContents())) {
+  if (registry.GetNavigationHandle().IsInPrimaryMainFrame()) {
     registry.AddThrottle(std::make_unique<PaneNavigationThrottle>(registry));
   }
 }
@@ -1155,6 +1182,15 @@ content::WebContents* FocusedContentsForBrowser(BrowserWindowInterface* browser)
   return self;
 }
 
+- (instancetype)initWithProfile:(OACProfile*)profile contents:(content::WebContents*)contents {
+  if ((self = [self initWithProfile:profile
+                                url:openarch::ToNSString(contents->GetVisibleURL().spec())])) {
+    [self takeContents:contents];
+    [self prepareContents];
+  }
+  return self;
+}
+
 - (void)dealloc {
   [self leavePageFullScreenWindowNotifying:NO];
   [self detachView];
@@ -1345,6 +1381,31 @@ content::WebContents* FocusedContentsForBrowser(BrowserWindowInterface* browser)
   }];
 }
 
+// |contents| is this pane's page from now on.
+- (void)takeContents:(content::WebContents*)contents {
+  // Chrome's window never attaches this page's view (openarch_hosted_page.h).
+  contents->SetUserData(views::OpenArchHostedPageKey(),
+                        std::make_unique<base::SupportsUserData::Data>());
+  _contents = contents;
+  RegisterContents(_contents, self);
+  _observer = std::make_unique<PaneObserver>(_contents, self);
+}
+
+// The rest of it, once the page is in Chrome's tab strip (or has none).
+- (void)prepareContents {
+  // Its dialogs show over OpenArch's window, not Chrome's hidden one (after
+  // the tab joined the tab strip, which makes Chrome's window their host).
+  openarch::HostDialogsInPane(_contents, self);
+  // A page loaded in the background gets the size it will be shown at (as a
+  // background tab in Chrome gets its window's), so it lays out, and
+  // pictures of it (the tab switcher) have something to show.
+  NSSize size = !NSIsEmptyRect(_frame) ? _frame.size
+                : (NSApp.mainWindow.contentView ? NSApp.mainWindow.contentView.bounds.size
+                                                : NSMakeSize(1200, 800));
+  [self contentsView].frame = NSMakeRect(0, 0, size.width, size.height);
+  _contents->Resize(gfx::Rect(0, 0, size.width, size.height));
+}
+
 - (void)createContentsInProfile:(Profile*)profile {
   if (getenv("OPENARCH_DEBUG_PAGES")) {
     LOG(ERROR) << "[openarch] create " << openarch::ToStdString(_initialURL) << " profile " << (profile != nullptr)
@@ -1358,12 +1419,7 @@ content::WebContents* FocusedContentsForBrowser(BrowserWindowInterface* browser)
   content::WebContents::CreateParams params(profile);
   params.initially_hidden = !_visible;
   std::unique_ptr<content::WebContents> contents = content::WebContents::Create(params);
-  // Chrome's window never attaches this page's view (openarch_hosted_page.h).
-  contents->SetUserData(views::OpenArchHostedPageKey(),
-                        std::make_unique<base::SupportsUserData::Data>());
-  _contents = contents.get();
-  RegisterContents(_contents, self);
-  _observer = std::make_unique<PaneObserver>(_contents, self);
+  [self takeContents:contents.get()];
   if (browser) {
     browser->GetTabStripModel()->AppendWebContents(std::move(contents), /*foreground=*/false);
     _observer->WatchFaviconsIfNeeded();
@@ -1374,17 +1430,7 @@ content::WebContents* FocusedContentsForBrowser(BrowserWindowInterface* browser)
     // A tab for Chrome's task manager too, as the tab strip makes the others.
     task_manager::WebContentsTags::CreateForTabContents(_contents);
   }
-  // Its dialogs show over OpenArch's window, not Chrome's hidden one (after
-  // the tab joined the tab strip, which makes Chrome's window their host).
-  openarch::HostDialogsInPane(_contents, self);
-  // A page loaded in the background gets the size it will be shown at (as a
-  // background tab in Chrome gets its window's), so it lays out, and
-  // pictures of it (the tab switcher) have something to show.
-  NSSize size = !NSIsEmptyRect(_frame) ? _frame.size
-                : (NSApp.mainWindow.contentView ? NSApp.mainWindow.contentView.bounds.size
-                                                : NSMakeSize(1200, 800));
-  [self contentsView].frame = NSMakeRect(0, 0, size.width, size.height);
-  _contents->Resize(gfx::Rect(0, 0, size.width, size.height));
+  [self prepareContents];
   if (![self restoreNavigations] && _initialURL.length) {
     [self loadURL:_initialURL];
   }
@@ -2574,6 +2620,14 @@ constexpr int kMaxEntryBytes = 64 * 1024;
 + (void)setExternalTabHandler:(void (^)(NSString*))handler {
   g_external_tab_handler = [handler copy];
   g_external_tab_handler_early = g_external_tab_handler;
+}
+
++ (void (^)(OACPane*, NSString*, BOOL))externalPageHandler {
+  return g_external_page_handler;
+}
+
++ (void)setExternalPageHandler:(void (^)(OACPane*, NSString*, BOOL))handler {
+  g_external_page_handler = [handler copy];
 }
 
 + (void (^)(void))aboutPageHandler {

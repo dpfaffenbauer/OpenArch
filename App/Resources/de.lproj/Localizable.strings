@@ -30,6 +30,7 @@
 "%@ spielt in Chromium gerade nicht" = "%@ spielt in Chromium gerade nicht";
 "%@ spielt mit Safaris Engine" = "%@ spielt mit Safaris Engine";
 "%@ · %lld Lesezeichen · %@" = "%@ · %lld Lesezeichen · %@";
+"%@ – auf dieser Seite nicht aktiv" = "%@ – auf dieser Seite nicht aktiv";
 "%@-Lesezeichen" = "%@-Lesezeichen";
 "%@-Suche" = "%@-Suche";
 "%@/s" = "%@/s";
@@ -95,7 +96,10 @@
 "Abspielen" = "Abspielen";
 "Absturzberichte" = "Absturzberichte";
 "Adresse bearbeiten (⌘L)" = "Adresse bearbeiten (⌘L)";
+"Adresse kopieren" = "Adresse kopieren";
+"Adresse kopiert" = "Adresse kopiert";
 "Adresse oben in der Sidebar" = "Adresse oben in der Sidebar";
+"Adresse ändern (⌥-Klick kopiert sie)" = "Adresse ändern (⌥-Klick kopiert sie)";
 "Adresse öffnen …" = "Adresse öffnen …";
 "Adressen mit http:// werden zuerst verschlüsselt geladen. Geht das nicht, fragt OpenArch, bevor die Seite unverschlüsselt öffnet." = "Adressen mit http:// werden zuerst verschlüsselt geladen. Geht das nicht, fragt OpenArch, bevor die Seite unverschlüsselt öffnet.";
 "Adressen, durch Kommas getrennt, z. B. „chat.firma.de, linear.app“." = "Adressen, durch Kommas getrennt, z. B. „chat.firma.de, linear.app“.";
@@ -133,6 +137,7 @@
 "Andere" = "Andere";
 "Andere ausblenden" = "Andere ausblenden";
 "Angehalten." = "Angehalten.";
+"Angeheftet" = "Angeheftet";
 "Angeheftete Tabs und Favoriten von Slack, Gmail, Outlook, WhatsApp, Telegram, Discord, Teams, Google Chat und ähnlichen Diensten schlafen nie ein, damit Nachrichten und Anrufe ankommen." = "Angeheftete Tabs und Favoriten von Slack, Gmail, Outlook, WhatsApp, Telegram, Discord, Teams, Google Chat und ähnlichen Diensten schlafen nie ein, damit Nachrichten und Anrufe ankommen.";
 "Angeheftete und heutige Tabs mit langem Titel bekommen einen kurzen Namen wie „Gmail Inbox“. Den ganzen Titel zeigt die Vorschau des Tabs." = "Angeheftete und heutige Tabs mit langem Titel bekommen einen kurzen Namen wie „Gmail Inbox“. Den ganzen Titel zeigt die Vorschau des Tabs.";
 "Anhalten" = "Anhalten";
@@ -145,6 +150,7 @@
 "Apple Intelligence ist aus. Schalte es in den Systemeinstellungen unter „Apple Intelligence & Siri“ ein." = "Apple Intelligence ist aus. Schalte es in den Systemeinstellungen unter „Apple Intelligence & Siri“ ein.";
 "Arbeitet" = "Arbeitet";
 "Arbeitet in %@ mit deinem Claude-Login, ohne API-Schlüssel. %@" = "Arbeitet in %@ mit deinem Claude-Login, ohne API-Schlüssel. %@";
+"Arc hat auf diesem Mac keine Daten dafür." = "Arc hat auf diesem Mac keine Daten dafür.";
 "Arc schützt Logins und Passwörter mit einem Schlüssel im Schlüsselbund („Arc Safe Storage“). Damit OpenArch sie übernehmen kann, fragt macOS gleich einmal, ob OpenArch ihn lesen darf. Gib dein Mac-Passwort ein und wähle „Erlauben“." = "Arc schützt Logins und Passwörter mit einem Schlüssel im Schlüsselbund („Arc Safe Storage“). Damit OpenArch sie übernehmen kann, fragt macOS gleich einmal, ob OpenArch ihn lesen darf. Gib dein Mac-Passwort ein und wähle „Erlauben“.";
 "Arc wird dafür beendet, falls es läuft. Seine Tabs und Daten bleiben unverändert." = "Arc wird dafür beendet, falls es läuft. Seine Tabs und Daten bleiben unverändert.";
 "Arc – %@" = "Arc – %@";
@@ -253,6 +259,7 @@
 "Claude arbeitet …" = "Claude arbeitet …";
 "Claude bekommt Adresse, Titel und Text der Seite. Markierter Text wird zum Fokus, mit @ nimmst du weitere Tabs dazu. Läuft mit deinem Claude-Login, ohne API-Schlüssel." = "Claude bekommt Adresse, Titel und Text der Seite. Markierter Text wird zum Fokus, mit @ nimmst du weitere Tabs dazu. Läuft mit deinem Claude-Login, ohne API-Schlüssel.";
 "Claude denkt nach …" = "Claude denkt nach …";
+"Claude fragen" = "Claude fragen";
 "Claude sortiert %lld Tabs …" = "Claude sortiert %lld Tabs …";
 "Comic Sans MS" = "Comic Sans MS";
 "Connectors" = "Connectors";
@@ -268,6 +275,7 @@
 "Das Modell von Apple Intelligence wird noch geladen. Versuch es später noch einmal." = "Das Modell von Apple Intelligence wird noch geladen. Versuch es später noch einmal.";
 "Das Passwort stimmt nicht." = "Das Passwort stimmt nicht.";
 "Das Profil „%@“ mit seinen Logins und Cookies bleibt." = "Das Profil „%@“ mit seinen Logins und Cookies bleibt.";
+"Das Profil „%@“ wurde nicht kopiert: %@" = "Das Profil „%@“ wurde nicht kopiert: %@";
 "Das Update enthält keine passende OpenArch-App." = "Das Update enthält keine passende OpenArch-App.";
 "Das Update ist nicht mit OpenArchs Developer ID signiert." = "Das Update ist nicht mit OpenArchs Developer ID signiert.";
 "Das Update kommt nicht aus OpenArchs Releases auf GitHub." = "Das Update kommt nicht aus OpenArchs Releases auf GitHub.";
@@ -379,6 +387,7 @@
 "Element untersuchen" = "Element untersuchen";
 "Elemente ausblenden" = "Elemente ausblenden";
 "Entfernen" = "Entfernen";
+"Entfernen …" = "Entfernen …";
 "Entladen" = "Entladen";
 "Entwicklertools" = "Entwicklertools";
 "Er sieht nur verschlüsselte, signierte Daten und wer wann welche Freigabe abruft. Ein eigener Server ist relay/ aus OpenArchs Quellcode." = "Er sieht nur verschlüsselte, signierte Daten und wer wann welche Freigabe abruft. Ein eigener Server ist relay/ aus OpenArchs Quellcode.";
@@ -394,8 +403,10 @@
 "Erscheinungsbild" = "Erscheinungsbild";
 "Erstelle meinen Morning Brief für heute, {{DATUM}}, als eigenständige HTML-Seite." = "Erstelle meinen Morning Brief für heute, {{DATUM}}, als eigenständige HTML-Seite.";
 "Erstellen" = "Erstellen";
+"Erweiterung verwalten" = "Erweiterung verwalten";
 "Erweiterungen" = "Erweiterungen";
 "Erweiterungen im Chrome Web Store" = "Erweiterungen im Chrome Web Store";
+"Erweiterungen verwalten" = "Erweiterungen verwalten";
 "Es gibt noch keine Stable-Version." = "Es gibt noch keine Stable-Version.";
 "Export aus Chrome, Edge, Brave, Firefox, Safari (Passwörter-App), 1Password oder Bitwarden." = "Export aus Chrome, Edge, Brave, Firefox, Safari (Passwörter-App), 1Password oder Bitwarden.";
 "Export und Import" = "Export und Import";
@@ -516,6 +527,7 @@
 "Keine App für %@: gefunden" = "Keine App für %@: gefunden";
 "Keine Bilder in Downloads oder auf dem Schreibtisch" = "Keine Bilder in Downloads oder auf dem Schreibtisch";
 "Keine Downloads" = "Keine Downloads";
+"Keine Erweiterungen installiert" = "Keine Erweiterungen installiert";
 "Keine Extensions in Arc gefunden." = "Keine Extensions in Arc gefunden.";
 "Keine Schreibrechte für %@." = "Keine Schreibrechte für %@.";
 "Keine Treffer" = "Keine Treffer";
@@ -719,6 +731,7 @@
 "OpenArch übernimmt die neue Sprache beim nächsten Start. Tabs und Fenster bleiben dabei erhalten." = "OpenArch übernimmt die neue Sprache beim nächsten Start. Tabs und Fenster bleiben dabei erhalten.";
 "OpenArch-Einstellungen" = "OpenArch-Einstellungen";
 "OpenArchAboutWarp" = "OpenArchAboutWarp";
+"Optionen" = "Optionen";
 "Ordner" = "Ordner";
 "Ordner anlegen" = "Ordner anlegen";
 "Ordner für neue Chats" = "Ordner für neue Chats";
@@ -844,6 +857,7 @@
 "Standort" = "Standort";
 "Starte OpenArch bitte noch einmal. Wenn es wieder passiert, hilft ein Neustart des Macs." = "Starte OpenArch bitte noch einmal. Wenn es wieder passiert, hilft ein Neustart des Macs.";
 "Status" = "Status";
+"Stopp" = "Stopp";
 "Storage.clearDataForOrigin" = "Storage.clearDataForOrigin";
 "Streamingdienste in Chromium" = "Streamingdienste in Chromium";
 "Streamingdienste in Chromium abspielen" = "Streamingdienste in Chromium abspielen";
@@ -929,6 +943,7 @@
 "Vorheriger Space" = "Vorheriger Space";
 "Vorheriger Tab" = "Vorheriger Tab";
 "Vorheriger Titel" = "Vorheriger Titel";
+"Vorheriger Treffer" = "Vorheriger Treffer";
 "Vorschau beim Überfahren" = "Vorschau beim Überfahren";
 "Vorschlag von Claude für die Tabs unter dem Strich in „%@“. Claude bekommt nur Titel und Adressen, angeheftete Tabs und Favoriten bleiben, wie sie sind." = "Vorschlag von Claude für die Tabs unter dem Strich in „%@“. Claude bekommt nur Titel und Adressen, angeheftete Tabs und Favoriten bleiben, wie sie sind.";
 "Vorwärts" = "Vorwärts";
@@ -943,9 +958,12 @@
 "Was soll mit?" = "Was soll mit?";
 "Website-Daten gelöscht" = "Website-Daten gelöscht";
 "Website-Daten löschen …" = "Website-Daten löschen …";
+"Website-Einstellungen" = "Website-Einstellungen";
+"Website-Einstellungen und Erweiterungen" = "Website-Einstellungen und Erweiterungen";
 "Website-Einstellungen …" = "Website-Einstellungen …";
 "Website-Einstellungen: Berechtigungen, Zoom, Daten" = "Website-Einstellungen: Berechtigungen, Zoom, Daten";
 "Weiter" = "Weiter";
+"Weitere Erweiterungen" = "Weitere Erweiterungen";
 "Weitere Lesezeichen" = "Weitere Lesezeichen";
 "Weitere Seiten wach halten" = "Weitere Seiten wach halten";
 "Weitersuchen" = "Weitersuchen";

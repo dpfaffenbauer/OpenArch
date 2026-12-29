@@ -59,4 +59,21 @@ window.addEventListener('message', (event) => {
     console.log('[probe] active ' + location.href + ' ' + (reply?.error ? 'error: ' + reply.error : reply?.result));
   });
 });
+// The self-test has the extension open or close a tab (postMessage
+// {openarchProbe: 'create' or 'remove', url, active}).
+window.addEventListener('message', (event) => {
+  const check = event.data?.openarchProbe;
+  if (event.source !== window || !['create', 'remove'].includes(check)) {
+    return;
+  }
+  const { url, active } = event.data;
+  withTimeout(chrome.runtime.sendMessage({ check, url, active }), 10000).then((reply) => {
+    console.log('[probe] ' + check + ' ' + url + ' ' + (reply?.error ? 'error: ' + reply.error : reply?.result));
+  });
+});
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message === 'openarch-probe-where') {
+    sendResponse(location.href);
+  }
+});
 setTimeout(() => console.log('[probe] checks ' + JSON.stringify(results)), 3000);

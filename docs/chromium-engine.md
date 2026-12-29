@@ -74,8 +74,13 @@ The shape follows Cra (github.com/VictorKildahl/cra, MIT,
   (`ExtensionActionRunner::RunAction`); popups open below the button
   (`CreatePopupHost`, an `ExtensionView` of OpenArch's, 25×25 to 800×600);
   side panels (`openPanelOnActionClick`) right of the page, 360 pt.
-- Tabs Chrome opens by itself (View Source, `chrome.tabs.create`) go to
-  `OACPane.externalTabHandler` and close in Chrome.
+- Tabs Chrome opens by itself (View Source, `chrome.tabs.create`): a pane
+  takes over the `WebContents` as it is and goes to
+  `OACPane.externalPageHandler`, which puts it into a space with the tab's
+  profile. It stays the same tab for Chrome, so the extension's tab id stays
+  good (#82). Only another app's address (`mailto:`) goes to
+  `externalTabHandler` as a URL, and a streaming service's to WebKit; their
+  tab closes in Chrome.
 - Pictures of hidden tabs for the tab switcher: a capturer count, the view
   lent to the window underneath for the moment.
 - A tab's history for the page that takes its place (`sessionState`,
@@ -94,6 +99,10 @@ The shape follows Cra (github.com/VictorKildahl/cra, MIT,
   tab. Private pages, which no tab strip holds, are tagged as tabs for it.
 - Chrome's language: the app bundle gets Chromium's (empty) `.lproj`
   folders, so Chrome picks the user's language, not English.
+- The layer's own texts (toolbar, find bar): `openarch::Localized(@"…")` with
+  the German text looks them up in OpenArch's tables through
+  `OACEngine.localizer`, which the app sets at launch. `scripts/localize.py`
+  collects these keys too, and reports a shown text without the call.
 
 ## Learned
 

@@ -83,8 +83,45 @@ extension SelfTest {
         let openArchKey = SafeStorage.key
         let stored = Self.firstBlob(in: cookies, sql: "SELECT encrypted_value FROM cookies")
         let plain = stored.flatMap { ArcProfileImport.aes(CCOperation(kCCDecrypt), $0.dropFirst(3), key: openArchKey) }
-        expect(plain == Data("SID=arc-fixture".utf8) && model.loginsResult?.hasPrefix("1 Cookies") == true,
+        expect(plain == Data("SID=arc-fixture".utf8) && model.loginsResult?.hasPrefix("2 Cookies") == true,
                "Arc's logins are in that profile, encrypted with OpenArch's key (\(model.loginsResult ?? "-"))")
+
+        // The space on Arc's other profile has that profile's data.
+        let other = library.spaces.first { $0.name == "Arbeit" }?.profileID ?? "-"
+        let folder = AppPaths.chromiumData.appendingPathComponent(other)
+        let otherPlain = Self.firstBlob(in: folder.appendingPathComponent("Cookies"), sql: "SELECT encrypted_value FROM cookies")
+            .flatMap { ArcProfileImport.aes(CCOperation(kCCDecrypt), $0.dropFirst(3), key: openArchKey) }
+        let marker = try? String(contentsOf: folder.appendingPathComponent("Local Extension Settings/marker"), encoding: .utf8)
+        expect(other != directory && otherPlain == Data("SID=arc-fixture-1".utf8) && marker == "Profile 1",
+               "Arc's other profile comes over too, into a profile of its own (\(other), \(marker ?? "no data"))")
+        profileCopyChecks()
+    }
+
+    /// The copy itself, as the import from the settings runs it: over a
+    /// profile that is there already, and with one Arc has no data for.
+    private func profileCopyChecks() {
+        let fm = FileManager.default
+        let arc = writeArcFixture()
+        let chromium = AppPaths.support.appendingPathComponent("ArcCopyTest", isDirectory: true)
+        defer { try? fm.removeItem(at: chromium) }
+        for name in ["Profile 5", "Profile 6"] {
+            let folder = chromium.appendingPathComponent(name)
+            try? fm.createDirectory(at: folder, withIntermediateDirectories: true)
+            try? Data("before".utf8).write(to: folder.appendingPathComponent("old"))
+        }
+        let copies = [ArcProfileImport.Copy(source: "Profile 9", target: "Profile 6", name: "Arc – Profile 9"),
+                      ArcProfileImport.Copy(source: "Default", target: "Default", name: "Persönlich"),
+                      ArcProfileImport.Copy(source: "Profile 1", target: "Profile 5", name: "Arc – Profile 1")]
+        guard let summary = try? ArcProfileImport.run(copies, into: chromium, from: arc.userData, key: arc.key,
+                                                      history: { _ in 0 }) else { return expect(false, "Arc's profiles copied") }
+        let folders = (try? fm.contentsOfDirectory(atPath: chromium.path)) ?? []
+        expect(summary.copied == ["Default", "Profile 5"] && summary.cookies == 2
+               && !fm.fileExists(atPath: chromium.appendingPathComponent("Profile 5/old").path)
+               && folders.contains { $0.hasPrefix("Profile 5 (vor Arc-Import") },
+               "each Arc profile is copied, and what its profile held before is kept (\(folders.sorted()))")
+        expect(summary.notCopied.map(\.name) == ["Arc – Profile 9"] && summary.text.contains("Arc – Profile 9")
+               && fm.fileExists(atPath: chromium.appendingPathComponent("Profile 6/old").path),
+               "a profile Arc has no data for is named and stays as it was (\(summary.text))")
     }
 
     private func appearanceStep(_ onboarding: OnboardingController, then next: @escaping () -> Void) {
@@ -129,8 +166,32 @@ extension SelfTest {
         again.window.cancelOperation(nil)
         expect(!again.window.isVisible && app.onboarding == nil && library.spaces.map(\.id) == spaces,
                "Esc on its first step leaves it and changes nothing")
-        OnboardingGoogleAccounts.testAnswer = nil
-        done()
+        partialImport(app: app) {
+            OnboardingGoogleAccounts.testAnswer = nil
+            done()
+        }
+    }
+
+    /// Importing again when Arc has lost its other profile's data: that
+    /// space keeps the logins it has, and the import says so.
+    private func partialImport(app: AppDelegate, then done: @escaping () -> Void) {
+        let arc = writeArcFixture()
+        try? FileManager.default.removeItem(at: arc.userData.appendingPathComponent("Profile 1"))
+        func directory(_ space: String) -> String? { library.spaces.first { $0.name == space }?.profileID }
+        let own = directory("Zuhause"), other = directory("Arbeit")
+        let onboarding = app.startOnboarding(mode: .rerun, arc: arc, focus: false)
+        let model = onboarding.model
+        onboarding.next()
+        onboarding.importEverything()
+        onboarding.next()
+        eventually({ model.progress == nil && model.sidebarImported }, timeout: 10) { _ in
+            self.expect(directory("Arbeit") == other && directory("Zuhause") != own
+                        && directory("Zuhause") == self.library.settings.arcDefaultProfile
+                        && model.loginsResult?.contains("Arc – Profile 1") == true,
+                        "a profile that does not come over keeps what it had, and is named (\(model.loginsResult ?? "-"))")
+            onboarding.onFinish = done
+            onboarding.finish()
+        }
     }
 
     /// `--onboarding-test --shots`: every step for a while, with a marker
@@ -163,11 +224,12 @@ extension SelfTest {
     // MARK: Fixture
 
     /// Arc's sidebar with three spaces on two profiles, favorites, a folder
-    /// and a today tab; Arc's profile with one cookie under a key of its own.
+    /// and a today tab; both profiles with one cookie under a key of their
+    /// own, and an extension's data.
     private func writeArcFixture() -> OnboardingArcSource {
         let folder = AppPaths.support.appendingPathComponent("ArcFixture", isDirectory: true)
-        let profile = folder.appendingPathComponent("Default", isDirectory: true)
-        try? FileManager.default.createDirectory(at: profile, withIntermediateDirectories: true)
+        try? FileManager.default.removeItem(at: folder)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let sidebar = folder.appendingPathComponent("StorableSidebar.json")
         func tab(_ id: String, _ url: String, _ title: String) -> String {
             #""\#(id)", {"id": "\#(id)", "data": {"tab": {"savedURL": "\#(url)", "savedTitle": "\#(title)"}}}"#
@@ -204,6 +266,15 @@ extension SelfTest {
         try? Data(json.utf8).write(to: sidebar)
 
         let key = ArcProfileImport.derivedKey(password: Data("arc-fixture".utf8))
+        writeArcProfile(folder.appendingPathComponent("Default", isDirectory: true), cookie: "SID=arc-fixture", key: key)
+        writeArcProfile(folder.appendingPathComponent("Profile 1", isDirectory: true), cookie: "SID=arc-fixture-1", key: key)
+        return OnboardingArcSource(sidebar: sidebar, userData: folder, key: key)
+    }
+
+    private func writeArcProfile(_ profile: URL, cookie: String, key: Data) {
+        let settings = profile.appendingPathComponent("Local Extension Settings", isDirectory: true)
+        try? FileManager.default.createDirectory(at: settings, withIntermediateDirectories: true)
+        try? Data(profile.lastPathComponent.utf8).write(to: settings.appendingPathComponent("marker"))
         try? Data("{}".utf8).write(to: profile.appendingPathComponent("Preferences"))
         let cookies = profile.appendingPathComponent("Cookies")
         var db: OpaquePointer?
@@ -211,13 +282,12 @@ extension SelfTest {
         sqlite3_exec(db, "CREATE TABLE cookies (host_key TEXT, encrypted_value BLOB)", nil, nil, nil)
         var insert: OpaquePointer?
         sqlite3_prepare_v2(db, "INSERT INTO cookies VALUES ('.google.com', ?1)", -1, &insert, nil)
-        let value = Data("v10".utf8) + (ArcProfileImport.aes(CCOperation(kCCEncrypt), Data("SID=arc-fixture".utf8), key: key) ?? Data())
+        let value = Data("v10".utf8) + (ArcProfileImport.aes(CCOperation(kCCEncrypt), Data(cookie.utf8), key: key) ?? Data())
         let transient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
         _ = value.withUnsafeBytes { sqlite3_bind_blob(insert, 1, $0.baseAddress, Int32(value.count), transient) }
         sqlite3_step(insert)
         sqlite3_finalize(insert)
         sqlite3_close(db)
-        return OnboardingArcSource(sidebar: sidebar, profile: profile, key: key)
     }
 
     private static func firstBlob(in database: URL, sql: String) -> Data? {

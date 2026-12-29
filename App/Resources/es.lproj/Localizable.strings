@@ -30,6 +30,7 @@
 "%@ spielt in Chromium gerade nicht" = "%@ no se reproduce en Chromium ahora mismo";
 "%@ spielt mit Safaris Engine" = "%@ se reproduce con el motor de Safari";
 "%@ · %lld Lesezeichen · %@" = "%@ · %lld marcadores · %@";
+"%@ – auf dieser Seite nicht aktiv" = "%@ – no activa en esta página";
 "%@-Lesezeichen" = "Marcadores de %@";
 "%@-Suche" = "Búsqueda en %@";
 "%@/s" = "%@/s";
@@ -95,7 +96,10 @@
 "Abspielen" = "Reproducir";
 "Absturzberichte" = "Informes de fallos";
 "Adresse bearbeiten (⌘L)" = "Editar dirección (⌘L)";
+"Adresse kopieren" = "Copiar dirección";
+"Adresse kopiert" = "Dirección copiada";
 "Adresse oben in der Sidebar" = "Dirección en la parte superior de la barra lateral";
+"Adresse ändern (⌥-Klick kopiert sie)" = "Editar dirección (⌥-clic la copia)";
 "Adresse öffnen …" = "Abrir dirección…";
 "Adressen mit http:// werden zuerst verschlüsselt geladen. Geht das nicht, fragt OpenArch, bevor die Seite unverschlüsselt öffnet." = "Las direcciones con http:// se cargan cifradas primero. Si eso no funciona, OpenArch pregunta antes de que la página se abra sin cifrar.";
 "Adressen, durch Kommas getrennt, z. B. „chat.firma.de, linear.app“." = "Direcciones separadas por comas, p. ej., “chat.firma.de, linear.app”.";
@@ -133,6 +137,7 @@
 "Andere" = "Otros";
 "Andere ausblenden" = "Ocultar otras";
 "Angehalten." = "Detenido.";
+"Angeheftet" = "Fijadas";
 "Angeheftete Tabs und Favoriten von Slack, Gmail, Outlook, WhatsApp, Telegram, Discord, Teams, Google Chat und ähnlichen Diensten schlafen nie ein, damit Nachrichten und Anrufe ankommen." = "Las pestañas fijadas y los favoritos de Slack, Gmail, Outlook, WhatsApp, Telegram, Discord, Teams, Google Chat y servicios similares nunca entran en reposo, para que lleguen los mensajes y las llamadas.";
 "Angeheftete und heutige Tabs mit langem Titel bekommen einen kurzen Namen wie „Gmail Inbox“. Den ganzen Titel zeigt die Vorschau des Tabs." = "Las pestañas fijadas y las de hoy con un título largo reciben un nombre corto, como “Gmail Inbox”. La vista previa de la pestaña muestra el título completo.";
 "Anhalten" = "Detener";
@@ -145,6 +150,7 @@
 "Apple Intelligence ist aus. Schalte es in den Systemeinstellungen unter „Apple Intelligence & Siri“ ein." = "Apple Intelligence está desactivado. Actívalo en Ajustes del Sistema, en “Apple Intelligence y Siri”.";
 "Arbeitet" = "Trabajando";
 "Arbeitet in %@ mit deinem Claude-Login, ohne API-Schlüssel. %@" = "Trabaja en %@ con tu inicio de sesión de Claude, sin clave de API. %@";
+"Arc hat auf diesem Mac keine Daten dafür." = "Arc no tiene datos de este perfil en este Mac.";
 "Arc schützt Logins und Passwörter mit einem Schlüssel im Schlüsselbund („Arc Safe Storage“). Damit OpenArch sie übernehmen kann, fragt macOS gleich einmal, ob OpenArch ihn lesen darf. Gib dein Mac-Passwort ein und wähle „Erlauben“." = "Arc protege los inicios de sesión y las contraseñas con una clave en el llavero (“Arc Safe Storage”). Para que OpenArch pueda importarlos, macOS te preguntará ahora una vez si OpenArch puede leerla. Introduce la contraseña de tu Mac y elige “Permitir”.";
 "Arc wird dafür beendet, falls es läuft. Seine Tabs und Daten bleiben unverändert." = "Para ello, se cerrará Arc si está abierto. Sus pestañas y datos no cambian.";
 "Arc – %@" = "Arc – %@";
@@ -253,6 +259,7 @@
 "Claude arbeitet …" = "Claude está trabajando…";
 "Claude bekommt Adresse, Titel und Text der Seite. Markierter Text wird zum Fokus, mit @ nimmst du weitere Tabs dazu. Läuft mit deinem Claude-Login, ohne API-Schlüssel." = "Claude recibe la dirección, el título y el texto de la página. El texto seleccionado pasa a ser el foco y con @ añades más pestañas. Funciona con tu inicio de sesión de Claude, sin clave de API.";
 "Claude denkt nach …" = "Claude está pensando…";
+"Claude fragen" = "Preguntar a Claude";
 "Claude sortiert %lld Tabs …" = "Claude está ordenando %lld pestañas…";
 "Comic Sans MS" = "Comic Sans MS";
 "Connectors" = "Conectores";
@@ -268,6 +275,7 @@
 "Das Modell von Apple Intelligence wird noch geladen. Versuch es später noch einmal." = "El modelo de Apple Intelligence todavía se está cargando. Vuelve a intentarlo más tarde.";
 "Das Passwort stimmt nicht." = "La contraseña no es correcta.";
 "Das Profil „%@“ mit seinen Logins und Cookies bleibt." = "El perfil “%@” se conserva con sus inicios de sesión y cookies.";
+"Das Profil „%@“ wurde nicht kopiert: %@" = "El perfil «%@» no se ha copiado: %@";
 "Das Update enthält keine passende OpenArch-App." = "La actualización no contiene una app de OpenArch válida.";
 "Das Update ist nicht mit OpenArchs Developer ID signiert." = "La actualización no está firmada con el Developer ID de OpenArch.";
 "Das Update kommt nicht aus OpenArchs Releases auf GitHub." = "La actualización no procede de las versiones publicadas de OpenArch en GitHub.";
@@ -379,6 +387,7 @@
 "Element untersuchen" = "Inspeccionar elemento";
 "Elemente ausblenden" = "Ocultar elementos";
 "Entfernen" = "Eliminar";
+"Entfernen …" = "Eliminar…";
 "Entladen" = "Descargar de la memoria";
 "Entwicklertools" = "Herramientas de desarrollo";
 "Er sieht nur verschlüsselte, signierte Daten und wer wann welche Freigabe abruft. Ein eigener Server ist relay/ aus OpenArchs Quellcode." = "Solo ve datos cifrados y firmados, y quién accede a qué elemento compartido y cuándo. Para un servidor propio, usa relay/ del código fuente de OpenArch.";
@@ -394,8 +403,10 @@
 "Erscheinungsbild" = "Apariencia";
 "Erstelle meinen Morning Brief für heute, {{DATUM}}, als eigenständige HTML-Seite." = "Crea mi Morning Brief de hoy, {{DATUM}}, como una página HTML independiente.";
 "Erstellen" = "Crear";
+"Erweiterung verwalten" = "Gestionar extensión";
 "Erweiterungen" = "Extensiones";
 "Erweiterungen im Chrome Web Store" = "Extensiones en Chrome Web Store";
+"Erweiterungen verwalten" = "Gestionar extensiones";
 "Es gibt noch keine Stable-Version." = "Todavía no hay ninguna versión Stable.";
 "Export aus Chrome, Edge, Brave, Firefox, Safari (Passwörter-App), 1Password oder Bitwarden." = "Exportación de Chrome, Edge, Brave, Firefox, Safari (app Contraseñas), 1Password o Bitwarden.";
 "Export und Import" = "Exportar e importar";
@@ -516,6 +527,7 @@
 "Keine App für %@: gefunden" = "No se ha encontrado ninguna app para %@:";
 "Keine Bilder in Downloads oder auf dem Schreibtisch" = "No hay imágenes en Descargas ni en el escritorio";
 "Keine Downloads" = "No hay descargas";
+"Keine Erweiterungen installiert" = "No hay extensiones instaladas";
 "Keine Extensions in Arc gefunden." = "No se encontraron extensiones en Arc.";
 "Keine Schreibrechte für %@." = "No hay permisos de escritura para %@.";
 "Keine Treffer" = "Sin coincidencias";
@@ -719,6 +731,7 @@
 "OpenArch übernimmt die neue Sprache beim nächsten Start. Tabs und Fenster bleiben dabei erhalten." = "OpenArch usará el nuevo idioma la próxima vez que se inicie. Las pestañas y ventanas se conservan.";
 "OpenArch-Einstellungen" = "Ajustes de OpenArch";
 "OpenArchAboutWarp" = "OpenArchAboutWarp";
+"Optionen" = "Opciones";
 "Ordner" = "Carpeta";
 "Ordner anlegen" = "Crear carpeta";
 "Ordner für neue Chats" = "Carpeta para chats nuevos";
@@ -844,6 +857,7 @@
 "Standort" = "Ubicación";
 "Starte OpenArch bitte noch einmal. Wenn es wieder passiert, hilft ein Neustart des Macs." = "Vuelve a abrir OpenArch. Si vuelve a ocurrir, reinicia el Mac.";
 "Status" = "Estado";
+"Stopp" = "Detener";
 "Storage.clearDataForOrigin" = "Storage.clearDataForOrigin";
 "Streamingdienste in Chromium" = "Servicios de streaming en Chromium";
 "Streamingdienste in Chromium abspielen" = "Reproducir servicios de streaming en Chromium";
@@ -929,6 +943,7 @@
 "Vorheriger Space" = "Space anterior";
 "Vorheriger Tab" = "Pestaña anterior";
 "Vorheriger Titel" = "Título anterior";
+"Vorheriger Treffer" = "Coincidencia anterior";
 "Vorschau beim Überfahren" = "Vista previa al pasar el cursor";
 "Vorschlag von Claude für die Tabs unter dem Strich in „%@“. Claude bekommt nur Titel und Adressen, angeheftete Tabs und Favoriten bleiben, wie sie sind." = "Propuesta de Claude para las pestañas debajo de la línea en “%@”. Claude solo recibe los títulos y las direcciones; las pestañas fijadas y los favoritos no cambian.";
 "Vorwärts" = "Adelante";
@@ -943,9 +958,12 @@
 "Was soll mit?" = "¿Qué quieres traer?";
 "Website-Daten gelöscht" = "Datos del sitio web eliminados";
 "Website-Daten löschen …" = "Eliminar datos del sitio web…";
+"Website-Einstellungen" = "Ajustes del sitio web";
+"Website-Einstellungen und Erweiterungen" = "Ajustes del sitio web y extensiones";
 "Website-Einstellungen …" = "Ajustes del sitio web…";
 "Website-Einstellungen: Berechtigungen, Zoom, Daten" = "Ajustes del sitio web: permisos, zoom, datos";
 "Weiter" = "Continuar";
+"Weitere Erweiterungen" = "Más extensiones";
 "Weitere Lesezeichen" = "Otros marcadores";
 "Weitere Seiten wach halten" = "Mantener activas otras páginas";
 "Weitersuchen" = "Buscar siguiente";

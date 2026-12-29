@@ -1,5 +1,7 @@
 #import "openarch/findbar.h"
 
+#include "openarch/internal.h"
+
 #include <memory>
 #include <string>
 
@@ -60,7 +62,7 @@ class FindResults : public find_in_page::FindResultObserver {
     self.layer.masksToBounds = YES;
 
     _field = [[NSSearchField alloc] initWithFrame:NSMakeRect(8, 6, 170, 24)];
-    _field.placeholderString = @"Auf der Seite suchen";
+    _field.placeholderString = openarch::Localized(@"Auf der Seite suchen");
     _field.delegate = self;
     _field.sendsSearchStringImmediately = YES;
     [self addSubview:_field];
@@ -78,9 +80,9 @@ class FindResults : public find_in_page::FindResultObserver {
       SEL action;
       CGFloat x;
     } buttons[] = {
-        {@"chevron.up", @"Vorheriger Treffer", @selector(previous:), 242},
-        {@"chevron.down", @"Nächster Treffer", @selector(next:), 266},
-        {@"xmark", @"Schließen", @selector(closeBar:), 292},
+        {@"chevron.up", openarch::Localized(@"Vorheriger Treffer"), @selector(previous:), 242},
+        {@"chevron.down", openarch::Localized(@"Nächster Treffer"), @selector(next:), 266},
+        {@"xmark", openarch::Localized(@"Schließen"), @selector(closeBar:), 292},
     };
     for (const auto& item : buttons) {
       NSButton* button = [NSButton buttonWithImage:[NSImage imageWithSystemSymbolName:item.symbol

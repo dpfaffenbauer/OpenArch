@@ -281,10 +281,18 @@ typedef NS_ENUM(NSInteger, OACDevToolsDock) {
 /// The pane hosting the given NSWindow, if any.
 + (nullable OACPane*)paneForWindow:(NSWindow*)window;
 
-/// Tabs Chrome opens by itself (an extension calling chrome.tabs.create, for
-/// example) would get a Chrome window of their own. With a handler set,
-/// OpenArch gets the URL instead and Chrome's window is closed. Popup windows
-/// and incognito windows are left alone.
+/// A tab Chrome opened by itself (an extension calling chrome.tabs.create,
+/// View Source, ...), as a page of its profile that already loads |url|. It
+/// is the tab Chrome made, with its id, so the extension can go on using it.
+/// The handler keeps |page| or closes it; |background| is YES for a tab that
+/// should not come to the front. Popup windows and incognito windows are
+/// left alone. Without a handler these tabs stay in Chrome's hidden window.
+@property(class, nonatomic, copy, nullable) void (^externalPageHandler)
+    (OACPane* page, NSString* url, BOOL background);
+
+/// An address for a new tab that comes without a page: the toolbar's
+/// "Erweiterungen verwalten", or a tab Chrome opened by itself for another
+/// app's address (mailto:, ...).
 @property(class, nonatomic, copy, nullable) void (^externalTabHandler)(NSString* url);
 
 /// Chrome's About page (chrome://help) is Chrome's, not OpenArch's. With a

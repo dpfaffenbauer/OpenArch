@@ -65,6 +65,7 @@
 0e02c164c7	Swap Panes	Intervertir les côtés	Intercambiar paneles	Inverti le pagine
 0e68e9a234	Addresses, separated by commas, e.g. “chat.company.com, linear.app”.	Adresses séparées par des virgules, par ex. « chat.firma.de, linear.app ».	Direcciones separadas por comas, p. ej., “chat.firma.de, linear.app”.	Indirizzi separati da virgole, ad es. “chat.firma.de, linear.app”.
 0eb5ac7cb6	Ask	Demander	Preguntar	Chiedi
+0f1799863a	Stop	Arrêter	Detener	Interrompi
 0f320b3883	New Google Sheet	Nouvelle feuille Google Sheets	Nueva hoja de cálculo de Google	Nuovo foglio Google Sheets
 0f51765afd	Arc's key	Clé d’Arc	Clave de Arc	Chiave di Arc
 0f5448773b	Not checked yet	Pas encore vérifié	Aún no comprobado	Non ancora controllato
@@ -81,6 +82,7 @@
 10f61c01d0	No account: the link is the key. Share folders and Spaces from their menu in the sidebar, as a link or QR code for iPhone. Live shares follow your changes; only this Mac can change them.	Sans compte : le lien est la clé. Partagez des dossiers et des Spaces depuis leur menu dans la barre latérale, sous forme de lien ou de code QR pour l’iPhone. Les partages en direct suivent vos modifications ; seul ce Mac peut les modifier.	Sin cuenta: el enlace es la clave. Comparte carpetas y Spaces desde su menú en la barra lateral, como enlace o código QR para el iPhone. El contenido compartido en directo sigue tus cambios; solo este Mac puede modificarlo.	Senza account: il link è la chiave. Condividi cartelle e Space dal loro menu nella barra laterale, come link o codice QR per iPhone. Le condivisioni live seguono le tue modifiche; solo questo Mac può modificarle.
 10fe389df5	Show Again	Réafficher	Volver a mostrar	Mostra di nuovo
 117320fd49	%lld folders created	%lld dossiers créés	%lld carpetas creadas	%lld cartelle create
+11c9e5211a	Website Settings	Réglages du site	Ajustes del sitio web	Impostazioni del sito
 120c15ec09	Remove rule	Supprimer la règle	Eliminar regla	Rimuovi regola
 1234d18666	Extensions in the Chrome Web Store	Extensions sur le Chrome Web Store	Extensiones en Chrome Web Store	Estensioni nel Chrome Web Store
 1235af9969	Edit URL…	Modifier l’URL…	Editar URL…	Modifica URL…
@@ -185,6 +187,7 @@
 2a0cb6b42a	Spotify	Spotify	Spotify	Spotify
 2a302b8ad0	Bookmarks menu	Menu des signets	Menú de marcadores	Menu dei segnalibri
 2a4645fe1d	Avenir Next	Avenir Next	Avenir Next	Avenir Next
+2a49d9c83d	Remove…	Supprimer…	Eliminar…	Rimuovi…
 2a4d562b1d	Tabs	Onglets	Pestañas	Schede
 2a7f9ae4bb	%@ open	%@ ouvert(s)	%@ abierta(s)	%@ aperta/e
 2aab8f1ae6	Claude is thinking…	Claude réfléchit…	Claude está pensando…	Claude sta pensando…
@@ -258,6 +261,7 @@
 36f732aa2a	Sleeping tabs	Onglets en veille	Pestañas en reposo	Schede in sospensione
 37035adcec	OpenArch is your default browser: links from other apps open here.	OpenArch est votre navigateur par défaut : les liens d’autres apps s’ouvrent ici.	OpenArch es tu navegador predeterminado: los enlaces de otras apps se abren aquí.	OpenArch è il tuo browser predefinito: i link da altre app si aprono qui.
 3779202e34	Zoom In	Zoom avant	Ampliar	Ingrandisci
+3789b70204	Options	Options	Opciones	Opzioni
 37d761e1cb	Open OpenArch	Ouvrir OpenArch	Abrir OpenArch	Apri OpenArch
 37e52feb23	Open as tab	Ouvrir dans un onglet	Abrir como pestaña	Apri come scheda
 37eda2a09c	%@ isn't playing in Chromium right now	%@ ne se lit pas dans Chromium pour le moment	%@ no se reproduce en Chromium ahora mismo	%@ al momento non riproduce in Chromium
@@ -283,6 +287,7 @@
 3c3065a0f8	Stop Sharing?	Arrêter le partage ?	¿Dejar de compartir?	Interrompere la condivisione?
 3c3a138bcc	Ask with	Poser les questions à	Preguntar a	Chiedi a
 3d063d1f57	No rules yet.	Aucune règle pour l’instant.	Aún no hay reglas.	Nessuna regola ancora.
+3d0e516dbd	Previous match	Résultat précédent	Coincidencia anterior	Corrispondenza precedente
 3d0f9707cf	Play DRM sites with Safari's engine	Lire les pages avec DRM avec le moteur de Safari	Reproducir páginas con DRM con el motor de Safari	Riproduci pagine DRM con il motore di Safari
 3d150cce85	This link comes from a newer version of OpenArch.	Ce lien provient d’une version plus récente d’OpenArch.	Este enlace procede de una versión más reciente de OpenArch.	Questo link proviene da una versione più recente di OpenArch.
 3d16903cf9	Click to warp	Cliquer pour le warp	Haz clic para el Warp	Fai clic per il warp
@@ -303,6 +308,7 @@
 3f97665007	Keep up to date	Maintenir à jour	Mantener actualizado	Mantieni aggiornato
 3fac47b17d	Hide elements	Masquer les éléments	Ocultar elementos	Nascondi elementi
 3fb57e8bc3	Netflix and Disney+ in Chromium	Netflix et Disney+ dans Chromium	Netflix y Disney+ en Chromium	Netflix e Disney+ in Chromium
+3fbb4fa6dd	Ask Claude	Demander à Claude	Preguntar a Claude	Chiedi a Claude
 3fbf8018db	Duplicate Tab	Dupliquer l’onglet	Duplicar pestaña	Duplica scheda
 3fd1e7ec87	The ZIP file could not be written.	Le fichier ZIP n’a pas pu être écrit.	No se ha podido escribir el archivo ZIP.	Non è stato possibile scrivere il file ZIP.
 3ff806771f	Bookmarks file (HTML)	Fichier de signets (HTML)	Archivo de marcadores (HTML)	File dei segnalibri (HTML)
@@ -312,6 +318,7 @@
 40e983281b	Microphone	Micro	Micrófono	Microfono
 4115474175	Open next to tab	Ouvrir à côté de l’onglet	Abrir junto a la pestaña	Apri accanto alla scheda
 413d798ef5	%@/s	%@/s	%@/s	%@/s
+4152da2db2	⌥⌘N opens a Little OpenArch window even while another app is in front. Change the shortcut under Keyboard.	⌥⌘N ouvre une fenêtre Little OpenArch même lorsqu’une autre app est au premier plan. Modifiez le raccourci sous Clavier.	⌥⌘N abre una ventana de Little OpenArch aunque otra app esté en primer plano. Cambia el atajo en Teclado.	⌥⌘N apre una finestra Little OpenArch anche quando un’altra app è in primo piano. Cambia la scorciatoia in Tastiera.
 416e8f6fe7	Default (%@)	Par défaut (%@)	Predeterminado (%@)	Predefinito (%@)
 4186a39a56	Unpin: move to the tabs below the line	Désépingler : vers les onglets sous la ligne	Dejar de fijar: pasa a las pestañas debajo de la línea	Non fissare: sposta tra le schede sotto la linea
 41c792ce62	On the left like in Arc, or on the right. Applies to all windows; the window controls stay at the top left.	À gauche comme dans Arc, ou à droite. S’applique à toutes les fenêtres ; les boutons de fenêtre restent en haut à gauche.	A la izquierda como en Arc, o a la derecha. Se aplica a todas las ventanas; los botones de la ventana siguen arriba a la izquierda.	A sinistra come in Arc, oppure a destra. Si applica a tutte le finestre; i pulsanti della finestra restano in alto a sinistra.
@@ -475,6 +482,7 @@
 67d4bdf75b	1 agent chat will be deleted.	1 discussion avec un agent sera supprimée.	Se eliminará 1 chat de agente.	Verrà eliminata 1 chat dell’agente.
 67e809007f	Pane %lld	Page %lld	Panel %lld	Pagina %lld
 6803d40995	No app found for %@:	Aucune app trouvée pour %@:	No se ha encontrado ninguna app para %@:	Nessuna app trovata per %@:
+6826627c47	No extensions installed	Aucune extension installée	No hay extensiones instaladas	Nessuna estensione installata
 6859fc24cd	Deleted; the link still shows the last version.	Supprimé ; le lien affiche toujours la dernière version.	Eliminado; el enlace sigue mostrando la última versión.	Eliminato; il link mostra ancora l’ultima versione.
 6879acbcec	Clean Up	Ranger	Ordenar	Riordina
 6903660d55	You're already following this share.	Vous suivez déjà ce partage.	Ya sigues este elemento compartido.	Segui già questa condivisione.
@@ -499,6 +507,7 @@
 6be1f09147	A profile with this name already exists.	Un profil portant ce nom existe déjà.	Ya existe un perfil con este nombre.	Esiste già un profilo con questo nome.
 6bec812b37	%lld links copied	%lld liens copiés	%lld enlaces copiados	%lld link copiati
 6c98fa5696	Glass effect	Effet verre	Efecto vidrio	Effetto vetro
+6d00e8abea	Arc has no data for it on this Mac.	Arc n’a pas de données pour ce profil sur ce Mac.	Arc no tiene datos de este perfil en este Mac.	Arc non ha dati per questo profilo su questo Mac.
 6d72f0905c	, %lld were already saved	, %lld étaient déjà enregistrés	, %lld ya estaban guardadas	, %lld erano già salvate
 6d8c9b124d	Space	Space	Space	Space
 6d97594d1d	Writes	Écrit	Escribe archivo	Scrive
@@ -578,6 +587,7 @@
 81211845d6	This page says	Cette page indique	Esta página dice	Questa pagina segnala
 815ac5f06d	The file could not be read.	Le fichier n’a pas pu être lu.	No se ha podido leer el archivo.	Impossibile leggere il file.
 81755774cd	The agent will be stopped and the chat removed.	L’agent sera arrêté et la discussion supprimée.	El agente se detendrá y el chat se eliminará.	L’agente verrà fermato e la chat rimossa.
+81b6e19ee3	The profile “%@” was not copied: %@	Le profil « %@ » n’a pas été copié : %@	El perfil «%@» no se ha copiado: %@	Il profilo “%@” non è stato copiato: %@
 81bfff2538	For new live shares. Leave empty for share.openarch.app; your own server must run relay/ from OpenArch's source code and use https.	Pour les nouveaux partages en direct. Laissez vide pour share.openarch.app ; un serveur personnel doit exécuter relay/ du code source d’OpenArch et utiliser https.	Para nuevos contenidos compartidos en directo. Déjalo vacío para usar share.openarch.app; un servidor propio debe ejecutar relay/ del código fuente de OpenArch y usar https.	Per le nuove condivisioni live. Lascia vuoto per share.openarch.app; un server personale deve eseguire relay/ dal codice sorgente di OpenArch e usare https.
 81f333daf4	in %@	dans %@	en %@	in %@
 823988c04a	JavaScript Console	Console JavaScript	Consola de JavaScript	Console JavaScript
@@ -596,6 +606,7 @@
 8600bfbc5e	Back to %@	Revenir à %@	Volver a %@	Torna a %@
 861387c8ff	Width	Largeur	Ancho	Larghezza
 86564c324b	Separate Space	Space dédié	Space propio	Space dedicato
+866067b6c9	Copy Address	Copier l’adresse	Copiar dirección	Copia indirizzo
 8673c6bce9	Your saved passwords and logins are encrypted with it. If you can restore it from a backup of your keychain, quit OpenArch and do that first. With a new key, your existing passwords and logins can no longer be read.	Elle chiffre vos mots de passe et connexions enregistrés. Si vous pouvez la récupérer depuis une sauvegarde de votre trousseau, quittez OpenArch et faites-le d’abord. Avec une nouvelle clé, les mots de passe et connexions existants ne pourront plus être lus.	Tus contraseñas e inicios de sesión guardados están cifrados con ella. Si puedes recuperarla de una copia de seguridad de tu llavero, sal de OpenArch y hazlo primero. Con una clave nueva ya no se podrán leer las contraseñas ni los inicios de sesión anteriores.	Con essa sono crittografati le password e i login salvati. Se puoi recuperarla da un backup del tuo portachiavi, esci da OpenArch e fallo prima. Con una nuova chiave le password e i login precedenti non si potranno più leggere.
 8740dab3b1	Next Split View Pane	Page suivante de Split View	Siguiente panel de la vista dividida	Pagina successiva della Split View
 876f061837	// Widevine is allowed (Settings › General › Protected content).\n	// Widevine is allowed (Réglages › Général › Contenu protégé).\n	// Widevine está permitido (Ajustes › General › Contenido protegido).\n	// Widevine è consentito (Impostazioni › Generale › Contenuti protetti).\n
@@ -640,6 +651,7 @@
 91fc742756	Open Address…	Ouvrir l’adresse…	Abrir dirección…	Apri indirizzo…
 921d42241b	No matches	Aucun résultat	Sin coincidencias	Nessuna corrispondenza
 92c7eee9e4	Delete Folder…	Supprimer le dossier…	Eliminar carpeta…	Elimina cartella…
+937dfa735a	Edit address (⌥-click copies it)	Modifier l’adresse (⌥-clic pour la copier)	Editar dirección (⌥-clic la copia)	Modifica indirizzo (⌥-clic lo copia)
 93f9fc36b7	Apple Intelligence is off. Turn it on in System Settings under “Apple Intelligence & Siri.”	Apple Intelligence est désactivé. Activez-le dans Réglages Système, sous « Apple Intelligence et Siri ».	Apple Intelligence está desactivado. Actívalo en Ajustes del Sistema, en “Apple Intelligence y Siri”.	Apple Intelligence è disattivata. Attivala in Impostazioni di Sistema, in “Apple Intelligence e Siri”.
 93fed5649c	New Folder with 1 Tab	Nouveau dossier avec 1 onglet	Nueva carpeta con 1 pestaña	Nuova cartella con 1 scheda
 9409eedce5	After 7 Days	Après 7 jours	Después de 7 días	Dopo 7 giorni
@@ -702,6 +714,7 @@
 9f8e6d6309	Memory	Mémoire	Memoria	Memoria
 9fe0383b0f	GitHub unreachable, try again	GitHub inaccessible, réessayer	No se puede acceder a GitHub; vuelve a intentarlo	GitHub non raggiungibile, riprova
 a019153bb8	Create Now	Créer maintenant	Crear ahora	Crea ora
+a090ce947e	Little OpenArch from Any App	Little OpenArch depuis n’importe quelle app	Little OpenArch desde cualquier app	Little OpenArch da qualsiasi app
 a0a8cb4ba5	Stop sharing “%@”?	Arrêter de partager « %@ » ?	¿Dejar de compartir “%@”?	Interrompere la condivisione di “%@”?
 a0aa20d8c2	Rename	Renommer	Renombrar	Rinomina
 a0ff41b3f3	Review Requests	Revues qui me sont demandées	Revisiones pendientes para mí	Review richieste a me
@@ -754,6 +767,7 @@ ab549f337b	Copy profile	Copier le profil	Copiar perfil	Copia profilo
 ab55c91d3d	%@\nThe folder stays as long as the chat is running: Claude Code can only resume the session there.	%@\nLe dossier reste fixe tant que la discussion existe : Claude Code ne peut poursuivre la session que là.	%@\nLa carpeta se mantiene mientras el chat esté activo: Claude Code solo puede continuar la sesión allí.	%@\nLa cartella rimane finché la chat è in corso: Claude Code continua la sessione solo lì.
 ab7e53c6eb	Scan Code	Scanner un code	Escanear código	Scansiona codice
 abc43d0a6b	Link…	Lien…	Enlace…	Link…
+abe32295c5	More Extensions	Autres extensions	Más extensiones	Altre estensioni
 ac4d73e743	Takes effect after restarting OpenArch.	Sera activé après un redémarrage d’OpenArch.	Se activará tras reiniciar OpenArch.	Diventa attivo dopo il riavvio di OpenArch.
 ac4ed9ff08	Search engine	Moteur de recherche	Motor de búsqueda	Motore di ricerca
 ac6ad1eeff	Website Settings…	Réglages du site…	Ajustes del sitio web…	Impostazioni del sito…
@@ -803,6 +817,7 @@ b6242813ef	Settings…	Réglages…	Ajustes…	Impostazioni…
 b626f2e459	Undo	Annuler	Deshacer	Annulla
 b642128e00	%@ in %@. Your browser window is waiting.	%@ dans %@. Votre fenêtre de navigateur vous attend.	%@ en %@. Tu ventana del navegador te espera.	%@ in %@. La finestra del browser ti aspetta.
 b677584ff8	Close Split View	Quitter Split View	Salir de la vista dividida	Chiudi Split View
+b68be7645f	%@ – not active on this page	%@ – inactive sur cette page	%@ – no activa en esta página	%@ – non attiva in questa pagina
 b68da43453	Permissions	Autorisations	Permisos	Permessi
 b69fd3659c	Deselect	Désélectionner	Deseleccionar	Deseleziona
 b752525ba0	Private window	Fenêtre privée	Ventana privada	Finestra privata
@@ -811,6 +826,7 @@ b79f70e35b	AI control	Contrôle par l’IA	Control por IA	Controllo IA
 b7ae22ea0b	once	une fois	una vez	una volta
 b81f3298d9	Archive	Archiver	Archivar	Archivia
 b85900e624	Stable: the released versions. If you're coming from Nightly, OpenArch waits until Stable catches up.	Stable : les versions publiées. Si vous venez de Nightly, OpenArch attend que Stable le rattrape.	Stable: las versiones publicadas. Si vienes de Nightly, OpenArch espera hasta que Stable se ponga al día.	Stable: le versioni pubblicate. Se arrivi da Nightly, OpenArch aspetta che Stable la raggiunga.
+b872fbc18f	Pinned	Épinglées	Fijadas	Fissate
 b88f97db22	Reopen Closed Window	Rouvrir la fenêtre fermée	Reabrir ventana cerrada	Riapri finestra chiusa
 b8a2d5b9d5	Arc protects logins and passwords with a key in your keychain (“Arc Safe Storage”). So that OpenArch can import them, macOS will ask once whether OpenArch may read it. Enter your Mac password and choose “Allow”.	Arc protège les connexions et les mots de passe avec une clé du trousseau (« Arc Safe Storage »). Pour qu’OpenArch puisse les importer, macOS va vous demander une fois si OpenArch peut la lire. Saisissez le mot de passe de votre Mac et choisissez « Autoriser ».	Arc protege los inicios de sesión y las contraseñas con una clave en el llavero (“Arc Safe Storage”). Para que OpenArch pueda importarlos, macOS te preguntará ahora una vez si OpenArch puede leerla. Introduce la contraseña de tu Mac y elige “Permitir”.	Arc protegge login e password con una chiave nel portachiavi (“Arc Safe Storage”). Perché OpenArch possa importarli, macOS ti chiederà tra poco se OpenArch può leggerla. Inserisci la password del Mac e scegli “Consenti”.
 b8fbf3c652	%lld folders	%lld dossiers	%lld carpetas	%lld cartelle
@@ -925,11 +941,13 @@ d25a7eba8b	Back to Saved URL	Revenir à l’URL enregistrée	Volver a la URL gua
 d26091a8f6	Working	En cours	Trabajando	Al lavoro
 d2911a6adb	Right	Droite	Derecha	Destra
 d2bb5cccfc	Your saved passwords and logins are encrypted with the key “%@” from your login keychain. This version of OpenArch isn't allowed to read it yet, so macOS will ask for your Mac password in a moment. Enter it and choose “Always Allow”.	Vos mots de passe et connexions enregistrés sont chiffrés avec la clé « %@ » de votre trousseau de session. Cette version d’OpenArch n’a pas encore le droit de la lire, c’est pourquoi macOS va vous demander le mot de passe de votre Mac. Saisissez-le et choisissez « Toujours autoriser ».	Tus contraseñas e inicios de sesión guardados están cifrados con la clave “%@” de tu llavero de inicio de sesión. Esta versión de OpenArch todavía no tiene permiso para leerla, así que macOS te pedirá ahora la contraseña de tu Mac. Introdúcela y elige “Permitir siempre”.	Le password e i login salvati sono crittografati con la chiave “%@” del tuo portachiavi login. Questa versione di OpenArch non può ancora leggerla, quindi macOS ti chiederà tra poco la password del Mac. Inseriscila e scegli “Consenti sempre”.
+d2be618211	Manage Extensions	Gérer les extensions	Gestionar extensiones	Gestisci estensioni
 d342b05600	Switch to Chat	Passer à la discussion	Ir al chat	Passa alla chat
 d37925ec4c	Copy	Copier	Copiar	Copia
 d3b9a86572	When you follow, the owner's changes appear automatically; the next update overwrites any changes you make.	Lorsque vous suivez le partage, les modifications du propriétaire apparaissent automatiquement ; la prochaine mise à jour écrase vos propres modifications.	Al seguir el contenido compartido, los cambios del propietario aparecen automáticamente; la siguiente actualización sobrescribe los cambios que hagas.	Se segui la condivisione, le modifiche del proprietario appaiono automaticamente; il prossimo aggiornamento sovrascrive le tue modifiche.
 d3cd961e9c	Allow Access…	Autoriser l’accès…	Permitir acceso…	Consenti accesso…
 d40196b023	Little OpenArch	Little OpenArch	Little OpenArch	Little OpenArch
+d41f701f66	Website settings and extensions	Réglages du site et extensions	Ajustes del sitio web y extensiones	Impostazioni del sito ed estensioni
 d48e5de8fb	Archive tabs below the line	Archiver les onglets sous la ligne	Archivar las pestañas debajo de la línea	Archivia le schede sotto la linea
 d4f15b360d	Stop Loading	Arrêter le chargement	Detener carga	Interrompi caricamento
 d56a4e77b4	Part of OpenArch crashed	Une partie d’OpenArch a planté	Una parte de OpenArch se ha cerrado inesperadamente	Una parte di OpenArch si è chiusa inaspettatamente
@@ -1051,6 +1069,7 @@ ef1bd7655f	My Pull Requests	Mes pull requests	Mis pull requests	Le mie pull requ
 ef528b1ede	Chat with Page	Discuter avec la page	Chatear con la página	Chatta con la pagina
 ef598fc512	You're sharing “%@”	Vous partagez « %@ »	Estás compartiendo “%@”	Stai condividendo “%@”
 efa3fa0c1c	Archive all tabs below the line	Archiver tous les onglets sous la ligne	Archivar todas las pestañas debajo de la línea	Archivia tutte le schede sotto la linea
+efac770325	Manage Extension	Gérer l’extension	Gestionar extensión	Gestisci estensione
 efb1e501b0	The Apple Intelligence model is still loading. Try again later.	Le modèle Apple Intelligence est toujours en cours de chargement. Réessayez plus tard.	El modelo de Apple Intelligence todavía se está cargando. Vuelve a intentarlo más tarde.	Il modello Apple Intelligence è ancora in fase di caricamento. Riprova più tardi.
 efbd14a928	No Git repository.	Pas de dépôt Git.	No es un repositorio Git.	Nessun repository Git.
 efc359c9ec	Nightly %lld	Nightly %lld	Nightly %lld	Nightly %lld
@@ -1087,6 +1106,7 @@ f620cacbc4	Bash	Bash	Bash	Bash
 f64d123a0b	Mute	Couper le son	Silenciar	Muto
 f68ef91a2e	Edit Space	Modifier le Space	Editar Space	Modifica Space
 f6aae8c5d9	You're sharing a window	Vous partagez une fenêtre	Estás compartiendo una ventana	Stai condividendo una finestra
+f6fac12a0c	Address copied	Adresse copiée	Dirección copiada	Indirizzo copiato
 f71a4a049f	after 24 hours	après 24 heures	después de 24 horas	dopo 24 ore
 f76f1a3fc4	The file is not a password CSV: the address and password columns are missing.	Le fichier n’est pas un CSV de mots de passe : les colonnes d’adresse et de mot de passe sont absentes.	El archivo no es un CSV de contraseñas: faltan las columnas de dirección y contraseña.	Il file non è un CSV di password: mancano le colonne per indirizzo e password.
 f788d0ed71	From another browser	Depuis un autre navigateur	Desde otro navegador	Da un altro browser
@@ -1132,5 +1152,3 @@ ff637165ee	Current	Actuel	Actual	Attuale
 ff655bff28	Pin Tab	Épingler l’onglet	Fijar pestaña	Fissa scheda
 ffa5a8a7e2	Delete	Supprimer	Eliminar	Elimina
 ffcbb22398	Remove from Favorites	Retirer des favoris	Quitar de favoritos	Rimuovi dai preferiti
-a090ce947e	Little OpenArch from Any App	Little OpenArch depuis n’importe quelle app	Little OpenArch desde cualquier app	Little OpenArch da qualsiasi app
-4152da2db2	⌥⌘N opens a Little OpenArch window even while another app is in front. Change the shortcut under Keyboard.	⌥⌘N ouvre une fenêtre Little OpenArch même lorsqu’une autre app est au premier plan. Modifiez le raccourci sous Clavier.	⌥⌘N abre una ventana de Little OpenArch aunque otra app esté en primer plano. Cambia el atajo en Teclado.	⌥⌘N apre una finestra Little OpenArch anche quando un’altra app è in primo piano. Cambia la scorciatoia in Tastiera.
