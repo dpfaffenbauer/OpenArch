@@ -277,6 +277,18 @@ final class SelfTest {
             }
             return
         }
+        // --extension-tabs-test: only tabs an extension opens (SelfTestExtensionTabs.swift).
+        if CommandLine.arguments.contains("--extension-tabs-test") {
+            populate()
+            after(0.5) { self.selectToday() }
+            after(4) {
+                self.extensionTabsTest {
+                    Swift.print("[selftest] DONE failures=\(self.failures.count) \(self.failures)")
+                    if !CommandLine.arguments.contains("--stay") { Self.quit() }
+                }
+            }
+            return
+        }
         // --ai-test: only the AI features (SelfTestAI.swift), in a few seconds.
         if CommandLine.arguments.contains("--ai-test") {
             populate()
@@ -502,7 +514,7 @@ final class SelfTest {
         if CommandLine.arguments.contains("--standalone") {
             // Compare: Wappalyzer's welcome page stays in a normal Chrome
             // window (not adopted into the sidebar); click its toolbar there.
-            OACPane.externalTabHandler = nil
+            OACPane.externalPageHandler = nil
             after(9) { self.clickStandaloneChromeWindow(round: 1) }
             return
         }
@@ -3097,6 +3109,8 @@ final class SelfTest {
     private var mediaChecks: [String] = []
     /// "<url> <answer>" of the probe's active tab check.
     private var activeChecks: [String] = []
+    /// "create <url> <answer>" and "remove <url> <answer>" of the probe.
+    private(set) var extensionTabChecks: [String] = []
 
     /// A boost recolors the page background and zaps the paragraphs, live and
     /// again after a reload; deleting it restores the page.
@@ -3142,6 +3156,10 @@ final class SelfTest {
         }
         if message.hasPrefix("[probe] active ") {
             activeChecks.append(String(message.dropFirst("[probe] active ".count)))
+            return
+        }
+        if message.hasPrefix("[probe] create ") || message.hasPrefix("[probe] remove ") {
+            extensionTabChecks.append(String(message.dropFirst("[probe] ".count)))
             return
         }
         if message.hasPrefix("[selftest-probe]") || message.hasPrefix("[probe] checks") {

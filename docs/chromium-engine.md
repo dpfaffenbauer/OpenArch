@@ -74,8 +74,13 @@ The shape follows Cra (github.com/VictorKildahl/cra, MIT,
   (`ExtensionActionRunner::RunAction`); popups open below the button
   (`CreatePopupHost`, an `ExtensionView` of OpenArch's, 25×25 to 800×600);
   side panels (`openPanelOnActionClick`) right of the page, 360 pt.
-- Tabs Chrome opens by itself (View Source, `chrome.tabs.create`) go to
-  `OACPane.externalTabHandler` and close in Chrome.
+- Tabs Chrome opens by itself (View Source, `chrome.tabs.create`): a pane
+  takes over the `WebContents` as it is and goes to
+  `OACPane.externalPageHandler`, which puts it into a space with the tab's
+  profile. It stays the same tab for Chrome, so the extension's tab id stays
+  good (#82). Only another app's address (`mailto:`) goes to
+  `externalTabHandler` as a URL, and a streaming service's to WebKit; their
+  tab closes in Chrome.
 - Pictures of hidden tabs for the tab switcher: a capturer count, the view
   lent to the window underneath for the moment.
 - A tab's history for the page that takes its place (`sessionState`,

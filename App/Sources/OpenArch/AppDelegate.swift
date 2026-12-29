@@ -93,6 +93,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             OACPane.externalTabHandler = { [weak self] url in
                 MainActor.assumeIsolated { _ = self?.mainBrowser?.openInNewTab(url) }
             }
+            OACPane.externalPageHandler = { [weak self] page, url, background in
+                MainActor.assumeIsolated {
+                    guard let self else { return page.close() }
+                    self.takeIn(page, url: url, background: background)
+                }
+            }
             // chrome://help: OpenArch's own About window, with both versions.
             OACPane.aboutPageHandler = { [weak self] in
                 MainActor.assumeIsolated { self?.showAbout(nil) }
@@ -419,6 +425,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             browser.openInNewTab(url)
             if !selfTest { NSApp.activate() }
         }
+    }
+
+    /// A tab Chrome opened by itself (an extension's chrome.tabs.create, View
+    /// Source): the same page becomes a tab of a space with its profile, so
+    /// the extension keeps the tab it opened and its logins. If no window
+    /// shows such a space, the tab waits in one without switching to it.
+    private func takeIn(_ page: OACPane, url: String, background: Bool) {
+        guard let main = mainBrowser else { return page.close() }
+        let profile = page.profile
+        let id = profile.directoryName
+        let windows = [main] + browsers.filter { !$0.isStandalone && $0 !== main }
+        let browser = windows.first { $0.state.space.profileID == id } ?? main
+        let current = browser.state.space
+        let space = current.profileID == id ? current : (library.spaces.first { $0.profileID == id } ?? current)
+        let select = !background && space === current
+        let tab: Item
+        if ProtectedMedia.engine(for: url, profile: profile) == .webKit {
+            // A streaming service plays in WebKit, which has no tab of Chrome's.
+            page.close()
+            tab = browser.openInNewTab(url, in: space, select: select)
+        } else {
+            tab = browser.adopt(page, into: space, url: url, title: page.title, favicon: page.favicon, select: select)
+        }
+        if !background, !select { space.activeItemID = tab.id }
     }
 
     /// The tab that already shows |url| (the fragment and a trailing slash

@@ -29,6 +29,8 @@ class WebContentsModalDialogHost;
 }
 
 @interface OACProfile (Internal)
+/// The OACProfile that has loaded |profile| (nil for a private one).
++ (OACProfile*)profileForChromeProfile:(Profile*)profile;
 /// Chrome's profile, once loaded (nullptr before).
 - (Profile*)chromeProfile;
 /// Loads the profile if needed, then runs |block| with it (nullptr when it
