@@ -94,6 +94,10 @@ The shape follows Cra (github.com/VictorKildahl/cra, MIT,
   tab. Private pages, which no tab strip holds, are tagged as tabs for it.
 - Chrome's language: the app bundle gets Chromium's (empty) `.lproj`
   folders, so Chrome picks the user's language, not English.
+- The layer's own texts (toolbar, find bar): `openarch::Localized(@"…")` with
+  the German text looks them up in OpenArch's tables through
+  `OACEngine.localizer`, which the app sets at launch. `scripts/localize.py`
+  collects these keys too, and reports a shown text without the call.
 
 ## Learned
 

@@ -2251,7 +2251,7 @@ final class SelfTest {
             func toolbarButtons(_ view: NSView) -> [NSButton] {
                 view.subviews.flatMap { ($0.className == "OAToolbarButton" ? [$0 as? NSButton].compactMap { $0 } : []) + toolbarButtons($0) }
             }
-            let forwardButton = little.pane.window?.contentView.map(toolbarButtons)?.first { $0.toolTip == "Vorwärts" }
+            let forwardButton = little.pane.window?.contentView.map(toolbarButtons)?.first { $0.toolTip == L("Vorwärts") }
             if let menu = forwardButton?.menu {
                 menu.delegate?.menuNeedsUpdate?(menu)
             }

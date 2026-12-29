@@ -63,6 +63,11 @@ OAC_EXPORT
 /// process exits. Without a handler Chromium opens a plain Chrome window.
 @property(class, nonatomic, copy, nullable) void (^relaunchHandler)(NSArray<NSString*>* arguments);
 
+/// Translates the texts the engine's own controls show (the toolbar, the
+/// find bar): gets the German text, returns it in OpenArch's language. Set
+/// it before the first page; without it they stay German.
+@property(class, nonatomic, copy, nullable) NSString* (^localizer)(NSString* key);
+
 @end
 
 NS_ASSUME_NONNULL_END

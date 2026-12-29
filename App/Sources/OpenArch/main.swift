@@ -28,6 +28,10 @@ guard OACEngine.loadFramework() else {
     fatalError("Could not load Chromium Framework")
 }
 
+// The toolbar above the page and the find bar are the engine's; their texts
+// come from OpenArch's tables like all others.
+OACEngine.localizer = { Localization.string($0) }
+
 // Must exist before Chrome starts (it subclasses Chrome's BrowserCrApplication).
 let app = OACApplication.shared
 let delegate = AppDelegate(selfTest: AppPaths.isSelfTest)

@@ -89,6 +89,12 @@ content::WebContents* FocusedContentsForBrowser(BrowserWindowInterface* browser)
 int64_t TaskIdForContents(content::WebContents* contents);
 void StopTaskManager();
 
+// A text the layer shows (toolbar, find bar) in OpenArch's language, from the
+// app's tables (OACEngine.localizer). |key| is the German text, as in the
+// app; scripts/localize.py collects the keys from these calls, so it has to
+// be a literal.
+NSString* Localized(NSString* key);
+
 std::string ToStdString(NSString* string);
 NSString* ToNSString(const std::string& string);
 NSString* ToNSString(const std::u16string& string);

@@ -30,6 +30,7 @@
 "%@ spielt in Chromium gerade nicht" = "%@ al momento non riproduce in Chromium";
 "%@ spielt mit Safaris Engine" = "%@ riproduce con il motore di Safari";
 "%@ · %lld Lesezeichen · %@" = "%@ · %lld segnalibri · %@";
+"%@ – auf dieser Seite nicht aktiv" = "%@ – non attiva in questa pagina";
 "%@-Lesezeichen" = "Segnalibri di %@";
 "%@-Suche" = "Ricerca %@";
 "%@/s" = "%@/s";
@@ -95,7 +96,10 @@
 "Abspielen" = "Riproduci";
 "Absturzberichte" = "Rapporti sugli arresti anomali";
 "Adresse bearbeiten (⌘L)" = "Modifica indirizzo (⌘L)";
+"Adresse kopieren" = "Copia indirizzo";
+"Adresse kopiert" = "Indirizzo copiato";
 "Adresse oben in der Sidebar" = "Indirizzo nella parte superiore della barra laterale";
+"Adresse ändern (⌥-Klick kopiert sie)" = "Modifica indirizzo (⌥-clic lo copia)";
 "Adresse öffnen …" = "Apri indirizzo…";
 "Adressen mit http:// werden zuerst verschlüsselt geladen. Geht das nicht, fragt OpenArch, bevor die Seite unverschlüsselt öffnet." = "Gli indirizzi con http:// vengono prima caricati in modo crittografato. Se non funziona, OpenArch chiede prima di aprire la pagina senza crittografia.";
 "Adressen, durch Kommas getrennt, z. B. „chat.firma.de, linear.app“." = "Indirizzi separati da virgole, ad es. “chat.firma.de, linear.app”.";
@@ -133,6 +137,7 @@
 "Andere" = "Altro";
 "Andere ausblenden" = "Nascondi altre";
 "Angehalten." = "Interrotto.";
+"Angeheftet" = "Fissate";
 "Angeheftete Tabs und Favoriten von Slack, Gmail, Outlook, WhatsApp, Telegram, Discord, Teams, Google Chat und ähnlichen Diensten schlafen nie ein, damit Nachrichten und Anrufe ankommen." = "Schede fissate e preferiti di Slack, Gmail, Outlook, WhatsApp, Telegram, Discord, Teams, Google Chat e servizi simili non vanno mai in sospensione, così messaggi e chiamate arrivano.";
 "Angeheftete und heutige Tabs mit langem Titel bekommen einen kurzen Namen wie „Gmail Inbox“. Den ganzen Titel zeigt die Vorschau des Tabs." = "Le schede fissate e di oggi con un titolo lungo ricevono un nome breve come “Gmail Inbox”. L’anteprima della scheda mostra il titolo completo.";
 "Anhalten" = "Interrompi";
@@ -253,6 +258,7 @@
 "Claude arbeitet …" = "Claude sta lavorando…";
 "Claude bekommt Adresse, Titel und Text der Seite. Markierter Text wird zum Fokus, mit @ nimmst du weitere Tabs dazu. Läuft mit deinem Claude-Login, ohne API-Schlüssel." = "Claude riceve indirizzo, titolo e testo della pagina. Il testo selezionato diventa il punto focale; con @ aggiungi altre schede. Funziona con il tuo login Claude, senza chiave API.";
 "Claude denkt nach …" = "Claude sta pensando…";
+"Claude fragen" = "Chiedi a Claude";
 "Claude sortiert %lld Tabs …" = "Claude sta ordinando %lld schede…";
 "Comic Sans MS" = "Comic Sans MS";
 "Connectors" = "Connettori";
@@ -379,6 +385,7 @@
 "Element untersuchen" = "Ispeziona elemento";
 "Elemente ausblenden" = "Nascondi elementi";
 "Entfernen" = "Rimuovi";
+"Entfernen …" = "Rimuovi…";
 "Entladen" = "Scarica dalla memoria";
 "Entwicklertools" = "Strumenti di sviluppo";
 "Er sieht nur verschlüsselte, signierte Daten und wer wann welche Freigabe abruft. Ein eigener Server ist relay/ aus OpenArchs Quellcode." = "Vede solo dati crittografati e firmati, e chi recupera quale condivisione e quando. Per un server proprio c’è relay/ nel codice sorgente di OpenArch.";
@@ -394,8 +401,10 @@
 "Erscheinungsbild" = "Aspetto";
 "Erstelle meinen Morning Brief für heute, {{DATUM}}, als eigenständige HTML-Seite." = "Crea il mio Morning Brief di oggi, {{DATUM}}, come pagina HTML autonoma.";
 "Erstellen" = "Crea";
+"Erweiterung verwalten" = "Gestisci estensione";
 "Erweiterungen" = "Estensioni";
 "Erweiterungen im Chrome Web Store" = "Estensioni nel Chrome Web Store";
+"Erweiterungen verwalten" = "Gestisci estensioni";
 "Es gibt noch keine Stable-Version." = "Non esiste ancora una versione Stable.";
 "Export aus Chrome, Edge, Brave, Firefox, Safari (Passwörter-App), 1Password oder Bitwarden." = "Esportazione da Chrome, Edge, Brave, Firefox, Safari (app Password), 1Password o Bitwarden.";
 "Export und Import" = "Esportazione e importazione";
@@ -516,6 +525,7 @@
 "Keine App für %@: gefunden" = "Nessuna app trovata per %@:";
 "Keine Bilder in Downloads oder auf dem Schreibtisch" = "Nessuna immagine in Download o sulla Scrivania";
 "Keine Downloads" = "Nessun download";
+"Keine Erweiterungen installiert" = "Nessuna estensione installata";
 "Keine Extensions in Arc gefunden." = "Nessuna estensione trovata in Arc.";
 "Keine Schreibrechte für %@." = "Nessuna autorizzazione di scrittura per %@.";
 "Keine Treffer" = "Nessuna corrispondenza";
@@ -719,6 +729,7 @@
 "OpenArch übernimmt die neue Sprache beim nächsten Start. Tabs und Fenster bleiben dabei erhalten." = "OpenArch adotta la nuova lingua al successivo avvio. Le schede e le finestre vengono mantenute.";
 "OpenArch-Einstellungen" = "Impostazioni di OpenArch";
 "OpenArchAboutWarp" = "OpenArchAboutWarp";
+"Optionen" = "Opzioni";
 "Ordner" = "Cartella";
 "Ordner anlegen" = "Crea cartella";
 "Ordner für neue Chats" = "Cartella per nuove chat";
@@ -844,6 +855,7 @@
 "Standort" = "Posizione";
 "Starte OpenArch bitte noch einmal. Wenn es wieder passiert, hilft ein Neustart des Macs." = "Avvia di nuovo OpenArch. Se succede ancora, riavvia il Mac.";
 "Status" = "Stato";
+"Stopp" = "Interrompi";
 "Storage.clearDataForOrigin" = "Storage.clearDataForOrigin";
 "Streamingdienste in Chromium" = "Servizi di streaming in Chromium";
 "Streamingdienste in Chromium abspielen" = "Riproduci i servizi di streaming in Chromium";
@@ -929,6 +941,7 @@
 "Vorheriger Space" = "Space precedente";
 "Vorheriger Tab" = "Scheda precedente";
 "Vorheriger Titel" = "Titolo precedente";
+"Vorheriger Treffer" = "Corrispondenza precedente";
 "Vorschau beim Überfahren" = "Anteprima al passaggio del mouse";
 "Vorschlag von Claude für die Tabs unter dem Strich in „%@“. Claude bekommt nur Titel und Adressen, angeheftete Tabs und Favoriten bleiben, wie sie sind." = "Proposta di Claude per le schede sotto la linea in “%@”. Claude riceve solo titoli e indirizzi; schede fissate e preferiti restano come sono.";
 "Vorwärts" = "Avanti";
@@ -943,9 +956,12 @@
 "Was soll mit?" = "Cosa vuoi portare con te?";
 "Website-Daten gelöscht" = "Dati del sito eliminati";
 "Website-Daten löschen …" = "Elimina dati del sito…";
+"Website-Einstellungen" = "Impostazioni del sito";
+"Website-Einstellungen und Erweiterungen" = "Impostazioni del sito ed estensioni";
 "Website-Einstellungen …" = "Impostazioni del sito…";
 "Website-Einstellungen: Berechtigungen, Zoom, Daten" = "Impostazioni del sito web: permessi, zoom, dati";
 "Weiter" = "Continua";
+"Weitere Erweiterungen" = "Altre estensioni";
 "Weitere Lesezeichen" = "Altri segnalibri";
 "Weitere Seiten wach halten" = "Mantieni attive altre pagine";
 "Weitersuchen" = "Trova successivo";
