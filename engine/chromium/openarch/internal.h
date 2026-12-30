@@ -29,6 +29,8 @@ class WebContentsModalDialogHost;
 }
 
 @interface OACProfile (Internal)
+/// The OACProfile that has loaded |profile| (nil for a private one).
++ (OACProfile*)profileForChromeProfile:(Profile*)profile;
 /// Chrome's profile, once loaded (nullptr before).
 - (Profile*)chromeProfile;
 /// Loads the profile if needed, then runs |block| with it (nullptr when it
@@ -88,6 +90,12 @@ content::WebContents* FocusedContentsForBrowser(BrowserWindowInterface* browser)
 // runs (-1 otherwise), and the end of measuring when Chrome shuts down.
 int64_t TaskIdForContents(content::WebContents* contents);
 void StopTaskManager();
+
+// A text the layer shows (toolbar, find bar) in OpenArch's language, from the
+// app's tables (OACEngine.localizer). |key| is the German text, as in the
+// app; scripts/localize.py collects the keys from these calls, so it has to
+// be a literal.
+NSString* Localized(NSString* key);
 
 std::string ToStdString(NSString* string);
 NSString* ToNSString(const std::string& string);

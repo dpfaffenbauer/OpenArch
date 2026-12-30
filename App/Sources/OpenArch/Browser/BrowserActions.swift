@@ -176,22 +176,26 @@ extension BrowserWindowController {
         return true
     }
 
-    /// Takes over a pane that lives elsewhere (Little OpenArch) as a new
-    /// today tab, without reloading the page.
-    func adopt(_ pane: any OACPage, into space: Space, url: String, title: String, favicon: NSImage?) {
+    /// Takes over a pane that lives elsewhere (Little OpenArch, a tab Chrome
+    /// opened by itself) as a new today tab, without reloading the page.
+    @discardableResult
+    func adopt(_ pane: any OACPage, into space: Space, url: String, title: String, favicon: NSImage?,
+               select shouldSelect: Bool = true) -> Item {
         let item = Item.tab(url: url, title: title)
         item.pane = pane
         item.liveURL = url
         item.liveTitle = title
         item.favicon = favicon
-        pane.delegate = self
-        pane.cornerRadius = 8
-        pane.activatesOnShow = AppPaths.panesActivate
-        pane.toolbarVisible = library.settings.showChromeToolbar
+        item.isLoading = pane.isLoading
+        item.canGoBack = pane.canGoBack
+        item.canGoForward = pane.canGoForward
+        item.loadedAt = Date()
+        configure(pane)
         registerPane(pane, for: item)
         space.today.insert(item, at: 0)
-        select(item)
+        if shouldSelect { select(item) }
         library.setNeedsSave()
+        return item
     }
 
     /// A separate window that comes back gets its tabs again, top to bottom.

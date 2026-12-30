@@ -15,21 +15,36 @@ import SQLite3
 /// encrypted again with OpenArch's ("OpenArch Safe Storage", SafeStorage).Chromium must not run while its profile
 /// changes, so the import runs at the next launch, before Chromium starts.
 enum ArcProfileImport {
-    static let arcProfile = FileManager.default.homeDirectoryForCurrentUser
-        .appendingPathComponent("Library/Application Support/Arc/User Data/Default")
+    /// Arc's profiles: "Default", "Profile 1", …
+    static let arcUserData = FileManager.default.homeDirectoryForCurrentUser
+        .appendingPathComponent("Library/Application Support/Arc/User Data")
     static let arcBundleID = "company.thebrowser.Browser"
-    private static let pendingKey = "pendingArcProfileImport"
-    /// The profile directory the scheduled import goes into ("Default"
-    /// unless the onboarding gave Arc's profile a directory of its own).
-    private static let targetKey = "pendingArcProfileImportTarget"
+    /// The scheduled copies, as JSON.
+    private static let pendingKey = "pendingArcProfileCopies"
     private static let resultKey = "arcProfileImportResult"
 
-    static var isAvailable: Bool {
-        FileManager.default.fileExists(atPath: arcProfile.appendingPathComponent("Preferences").path)
+    /// One of Arc's profiles and where it goes.
+    struct Copy: Codable, Equatable {
+        /// Arc's profile directory, below its "User Data".
+        var source: String
+        /// OpenArch's, below Chromium's user data directory.
+        var target: String
+        /// The OpenArch profile's name, for the summary.
+        var name: String
     }
 
-    static var isPending: Bool {
-        UserDefaults.standard.bool(forKey: pendingKey)
+    /// The copies that fill |data|'s profiles, from what ArcImporter said
+    /// about them.
+    static func copies(for data: LibraryData, summary: ArcImporter.Summary) -> [Copy] {
+        data.profiles.compactMap { profile in
+            summary.profileDirectories.first { $0.value == profile.id }
+                .map { Copy(source: $0.key, target: profile.id, name: profile.name) }
+        }
+    }
+
+    /// Whether Arc's profile |directory| has anything to copy.
+    static func hasData(_ directory: String, in userData: URL = arcUserData) -> Bool {
+        !entries(of: userData.appendingPathComponent(directory)).isEmpty
     }
 
     /// The summary of an import that ran at this launch, once.
@@ -40,9 +55,8 @@ enum ArcProfileImport {
 
     /// Asks for the import at the next launch and restarts OpenArch.
     @MainActor
-    static func scheduleAndRelaunch(into directory: String = "Default") {
-        UserDefaults.standard.set(true, forKey: pendingKey)
-        UserDefaults.standard.set(directory, forKey: targetKey)
+    static func scheduleAndRelaunch(_ copies: [Copy]) {
+        UserDefaults.standard.set(try? JSONEncoder().encode(copies), forKey: pendingKey)
         UserDefaults.standard.synchronize()
         let pid = ProcessInfo.processInfo.processIdentifier
         let relaunch = Process()
@@ -62,8 +76,17 @@ enum ArcProfileImport {
         var historyEntries = 0
         var extensions = 0
         var undecryptable = 0
+        /// OpenArch's directories of the profiles that came over.
+        var copied: Set<String> = []
+        /// The profiles that did not, and why.
+        var notCopied: [(name: String, reason: String)] = []
 
         var text: String {
+            ([counts] + notCopied.map { L("Das Profil „%@“ wurde nicht kopiert: %@", $0.name, $0.reason) })
+                .joined(separator: " ")
+        }
+
+        private var counts: String {
             L("%lld Cookies (Logins), %lld Passwörter, %lld Verlaufseinträge und %lld Extensions mit ihren Einstellungen.%@",
               cookies, passwords, historyEntries, extensions,
               undecryptable > 0 ? L(" %lld Werte ließen sich nicht entschlüsseln und wurden ausgelassen.", undecryptable) : "")
@@ -73,6 +96,7 @@ enum ArcProfileImport {
     enum ImportError: LocalizedError {
         case noKeychainAccess(String, OSStatus)
         case copyFailed(String)
+        case noData
 
         var errorDescription: String? {
             switch self {
@@ -80,6 +104,8 @@ enum ArcProfileImport {
                 L("Der Schlüssel „%@“ konnte nicht aus dem Schlüsselbund gelesen werden (%@). Ohne ihn lassen sich Logins und Passwörter nicht übernehmen.", service, String(status))
             case .copyFailed(let detail):
                 L("Das Arc-Profil konnte nicht kopiert werden: %@", detail)
+            case .noData:
+                L("Arc hat auf diesem Mac keine Daten dafür.")
             }
         }
     }
@@ -92,16 +118,15 @@ enum ArcProfileImport {
         "WebRTC Logs", "GCM Store", "LOCK", "LOG", "LOG.old", "SingletonLock", "SingletonCookie", "SingletonSocket",
     ]
 
-    /// Runs a scheduled import into |chromiumData|/Default. Call before
+    /// Runs a scheduled import into |chromiumData|'s profiles. Call before
     /// Chromium starts.
     static func runIfPending(chromiumData: URL, history: (URL) -> Int) {
-        guard isPending else { return }
-        UserDefaults.standard.set(false, forKey: pendingKey)
-        let directory = UserDefaults.standard.string(forKey: targetKey) ?? "Default"
-        UserDefaults.standard.removeObject(forKey: targetKey)
+        guard let scheduled = UserDefaults.standard.data(forKey: pendingKey) else { return }
+        UserDefaults.standard.removeObject(forKey: pendingKey)
         let message: String
         do {
-            let summary = try run(into: chromiumData.appendingPathComponent(directory), history: history)
+            let copies = try JSONDecoder().decode([Copy].self, from: scheduled)
+            let summary = try run(copies, into: chromiumData, history: history)
             message = L("Aus Arc übernommen: %@", summary.text)
         } catch {
             message = L("Der vollständige Import ist fehlgeschlagen. %@", error.localizedDescription)
@@ -109,29 +134,59 @@ enum ArcProfileImport {
         UserDefaults.standard.set(message, forKey: resultKey)
     }
 
-    /// |source| and |key|: Arc's profile and its key (the self-test brings
-    /// its own). |progress| hears what is being done, 0–1.
-    static func run(into target: URL, from source: URL = arcProfile, key: Data? = nil,
+    /// Copies each profile into |chromiumData|; one that cannot be copied is
+    /// named in the summary and does not stop the others. |userData| and
+    /// |key|: Arc's profiles and their key (the self-test brings its own).
+    /// |progress| hears what is being done, 0–1.
+    static func run(_ copies: [Copy], into chromiumData: URL, from userData: URL = arcUserData, key: Data? = nil,
                     progress: (@Sendable (Double, String) -> Void)? = nil, history: (URL) -> Int) throws -> Summary {
         progress?(0.05, L("Schlüssel von Arc"))
+        // Read once: macOS may ask each time.
         let arcKey = try key ?? keychainKey(service: "Arc Safe Storage")
+        var summary = Summary()
+        for (index, copy) in copies.enumerated() {
+            do {
+                guard hasData(copy.source, in: userData) else { throw ImportError.noData }
+                try run(into: chromiumData.appendingPathComponent(copy.target),
+                        from: userData.appendingPathComponent(copy.source), arcKey: arcKey, summary: &summary,
+                        progress: { value, label in
+                            progress?(0.1 + 0.9 * (Double(index) + value) / Double(copies.count), label)
+                        }, history: history)
+                summary.copied.insert(copy.target)
+            } catch {
+                summary.notCopied.append((copy.name, error.localizedDescription))
+            }
+        }
+        return summary
+    }
+
+    private static func run(into target: URL, from source: URL, arcKey: Data, summary: inout Summary,
+                            progress: (Double, String) -> Void, history: (URL) -> Int) throws {
         // The login keychain's key, or the mock key where this launch still
         // uses it (SafeStorage.prepare runs first).
         let openArchKey = SafeStorage.key
         let fm = FileManager.default
 
         // Keep what OpenArch had, just in case.
+        var backup: URL?
         if fm.fileExists(atPath: target.path) {
             let formatter = DateFormatter()
             formatter.dateFormat = "yyyy-MM-dd-HHmmss"
-            let backup = target.deletingLastPathComponent()
-                .appendingPathComponent("Default (vor Arc-Import \(formatter.string(from: Date())))")
-            try? fm.moveItem(at: target, to: backup)
+            let folder = target.deletingLastPathComponent()
+                .appendingPathComponent("\(target.lastPathComponent) (vor Arc-Import \(formatter.string(from: Date())))")
+            try fm.moveItem(at: target, to: folder)
+            backup = folder
         }
-        progress?(0.15, "Profil kopieren")
-        try cloneProfile(into: target, from: source)
+        progress(0.05, "Profil kopieren")
+        do {
+            try cloneProfile(into: target, from: source)
+        } catch {
+            // Not half a profile: what was there before comes back.
+            try? fm.removeItem(at: target)
+            if let backup { try? fm.moveItem(at: backup, to: target) }
+            throw error
+        }
 
-        var summary = Summary()
         let reencrypt: [(file: String, table: String, column: String, count: WritableKeyPath<Summary, Int>)] = [
             ("Cookies", "cookies", "encrypted_value", \.cookies),
             ("Login Data", "logins", "password_value", \.passwords),
@@ -139,7 +194,7 @@ enum ArcProfileImport {
             ("Web Data", "credit_cards", "card_number_encrypted", \.cards),
         ]
         for (index, entry) in reencrypt.enumerated() {
-            progress?(0.3 + 0.5 * Double(index) / Double(reencrypt.count),
+            progress(0.3 + 0.5 * Double(index) / Double(reencrypt.count),
                       entry.table == "cookies" ? L("Logins") : entry.table == "logins" ? L("Passwörter") : L("Formulardaten"))
             let url = target.appendingPathComponent(entry.file)
             guard fm.fileExists(atPath: url.path) else { continue }
@@ -148,20 +203,24 @@ enum ArcProfileImport {
             summary[keyPath: entry.count] += converted
             summary.undecryptable += failed
         }
-        progress?(0.85, "Verlauf")
-        summary.historyEntries = history(target.appendingPathComponent("History"))
-        summary.extensions = ((try? fm.contentsOfDirectory(atPath: target.appendingPathComponent("Extensions").path)) ?? [])
+        progress(0.85, "Verlauf")
+        summary.historyEntries += history(target.appendingPathComponent("History"))
+        summary.extensions += ((try? fm.contentsOfDirectory(atPath: target.appendingPathComponent("Extensions").path)) ?? [])
             .filter { $0.count == 32 }.count
-        return summary
+    }
+
+    /// What there is to copy in a profile.
+    private static func entries(of profile: URL) -> [String] {
+        ((try? FileManager.default.contentsOfDirectory(atPath: profile.path)) ?? [])
+            .filter { !skipped.contains($0) && !$0.hasPrefix(".") }
     }
 
     /// Copies Arc's profile without caches and session files. APFS clones:
     /// instant, and no extra space until files change.
-    static func cloneProfile(into target: URL, from profile: URL = arcProfile) throws {
+    static func cloneProfile(into target: URL, from profile: URL) throws {
         let fm = FileManager.default
         try fm.createDirectory(at: target, withIntermediateDirectories: true)
-        let entries = (try? fm.contentsOfDirectory(atPath: profile.path)) ?? []
-        for name in entries where !skipped.contains(name) && !name.hasPrefix(".") {
+        for name in entries(of: profile) {
             let source = profile.appendingPathComponent(name).path
             let destination = target.appendingPathComponent(name).path
             // Clone file by file (copy-on-write); copies only where APFS

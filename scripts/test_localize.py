@@ -45,6 +45,22 @@ class LocalizationExtractionTests(unittest.TestCase):
         # A localized string's key is shown, whatever precedes it.
         self.assertTrue(found["Alle Downloads"][1])
 
+    def test_engine_strings_are_looked_up(self):
+        text = '''_site.toolTip = openarch::Localized(@"Adresse kopieren");
+        _reload.toolTip = loading ? openarch::Localized(
+            @"Stopp") : @"Neu laden";
+        item = [[NSMenuItem alloc] initWithTitle:@"Optionen" action:nil keyEquivalent:@""];
+        image = [NSImage imageWithSystemSymbolName:@"link" accessibilityDescription:nil];
+        LOG(ERROR) << "nicht";  // @"Zurück"'''
+        self.assertEqual([(value, localized) for value, _, localized in localize.engine_strings(text)],
+                         [("Adresse kopieren", True), ("Stopp", True), ("Neu laden", False), ("Optionen", False)])
+
+    def test_sources_have_no_unlocalized_shown_strings(self):
+        problems = []
+        keys = localize.extract(problems)
+        self.assertEqual(problems, [])
+        self.assertIn("Angeheftet", keys)
+
     def test_every_extracted_key_has_translations(self):
         translations = localize.read_translations()
         for key in localize.extract():

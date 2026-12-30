@@ -946,7 +946,7 @@ final class BrowserWindowController: NSWindowController, NSWindowDelegate, OACPa
         }
     }
 
-    private func configure(_ page: any OACPage) {
+    func configure(_ page: any OACPage) {
         page.delegate = self
         page.cornerRadius = 8
         page.activatesOnShow = AppPaths.panesActivate
@@ -1120,11 +1120,12 @@ final class BrowserWindowController: NSWindowController, NSWindowDelegate, OACPa
         }
     }
 
-    /// Opens |url| in a new today tab, at the top or right after |source|.
+    /// Opens |url| in a new today tab, at the top or right after |source|, of
+    /// the current space or |space|.
     @discardableResult
-    func openInNewTab(_ url: String, after source: Item? = nil, select shouldSelect: Bool = true) -> Item {
+    func openInNewTab(_ url: String, after source: Item? = nil, in space: Space? = nil, select shouldSelect: Bool = true) -> Item {
         let item = Item.tab(url: InternalURL.resolve(url))
-        let today = state.space.today
+        let today = (space ?? state.space).today
         if let source, source.role == .today, source.container === today {
             let anchor = source.split ?? source
             let parent = anchor.parent

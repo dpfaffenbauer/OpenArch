@@ -14,7 +14,7 @@ Arc's own data is only read, never changed.
 On its first launch, if Arc is on the Mac, OpenArch offers the import as
 the second of its [first-launch steps](/start/install/#the-first-launch),
 with a picture of your Arc sidebar. There, **Alles übernehmen** needs no
-restart: Arc's logins go into a profile of their own that OpenArch's
+restart: the logins of each Arc profile go into a profile that OpenArch's
 Chromium has not opened yet, while you go on with the next steps (see
 below). Later, start the import from any of these:
 
@@ -60,11 +60,13 @@ Other kinds of entries in Arc's sidebar are left out.
 
 ## Alles übernehmen
 
-On top of the sidebar, **Alles übernehmen** brings:
+On top of the sidebar, **Alles übernehmen** brings, for each Arc profile your
+spaces use:
 
 - logins and cookies
 - saved passwords and payment cards
-- history, which the command bar then also finds (the newest 50,000 pages)
+- history, which the command bar then also finds (the newest 50,000 pages
+  of each profile)
 - website data: local storage, IndexedDB and service workers
 - the installed extensions, with their settings
 
@@ -78,7 +80,7 @@ This is what happens:
    keychain. That is the key Arc encrypts logins and passwords with. Allow
    it; without it, the full import stops with a message and you can start
    it again.
-4. Before its Chromium starts, OpenArch copies Arc's profile, leaving out
+4. Before its Chromium starts, OpenArch copies Arc's profiles, leaving out
    caches and Arc's open windows. The copy is an APFS clone: it is quick and
    takes no extra disk space until files change. Values Chromium encrypts
    (cookies, passwords, payment cards) are decrypted with Arc's key and
@@ -86,7 +88,8 @@ This is what happens:
    keychain (see [Data and privacy](/reference/data-and-privacy/#the-key-to-your-passwords-and-cookies)).
 5. The message **Import aus Arc** says how many cookies, passwords, history
    entries and extensions came over, and how many values could not be
-   decrypted and were left out.
+   decrypted and were left out. It also names each profile that was not
+   copied, and why.
 
 From the first launch's steps it goes without the restart: a step explains
 the keychain question, macOS asks right after **Weiter**, and the copy runs
@@ -95,17 +98,15 @@ the window. The last step shows the same counts.
 
 ## What to expect
 
-- **Logins are in your first profile.** The browser data comes from Arc's
-  default profile and goes into **Persönlich** (from the first launch, in a
-  profile folder of its own, such as `Profile 2`; a later import goes to the
-  same one). Spaces that used Arc's
-  default profile are signed in; spaces from other Arc profiles get a
-  profile of their own, but start signed out.
-- **Nothing of OpenArch's is deleted.** The browser data OpenArch had in its
-  first profile moves to a folder named `Default (vor Arc-Import …)` with
-  the date and time, in `~/Library/Application Support/OpenArch/Chromium`.
+- **Each space keeps its logins.** The browser data of Arc's default profile
+  goes into **Persönlich**, that of every other Arc profile into its "Arc – …"
+  profile. From the first launch, each gets a profile folder of its own, such
+  as `Profile 2`; a later import goes to the same ones.
+- **Nothing of OpenArch's is deleted.** The browser data OpenArch had in a
+  profile the import fills moves to a folder named after it, such as
+  `Default (vor Arc-Import …)` with the date and time, in `~/Library/Application Support/OpenArch/Chromium`.
 - **Arc stays as it was.** OpenArch reads Arc's sidebar file, reads its
-  favicons from a copy and clones its profile. It writes nothing into Arc's
+  favicons from a copy and clones its profiles. It writes nothing into Arc's
   folders, so you can keep using Arc alongside.
 
 :::note

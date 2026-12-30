@@ -28,7 +28,7 @@ An extension's button sits in Chrome's toolbar. As in Chrome, the puzzle piece t
 
 These work too:
 
-- **Tabs an extension opens** (`chrome.tabs`) open as OpenArch tabs, in the window you used last. Popup windows that an extension opens stay windows of their own.
+- **Tabs an extension opens** (`chrome.tabs`) open as OpenArch tabs, in a space with the extension's profile: the one you are in, or else another one, where the tab waits for you. Popup windows that an extension opens stay windows of their own.
 - **Content blockers** built on `declarativeNetRequest`.
 - **Native messaging**, with which extensions talk to an app on the Mac, such as 1Password, Google Drive or Apple Passwords. At every launch, OpenArch copies the connections that Arc and Chrome have set up (from their `NativeMessagingHosts` folders) into its own, so these extensions find their app without setup. A connection OpenArch already has is left as it is.
 

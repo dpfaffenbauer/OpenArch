@@ -26,6 +26,7 @@ OACEngineSettings* g_settings = nil;
 NSMutableArray<dispatch_block_t>* g_ready_blocks = nil;
 bool g_ready = false;
 void (^g_relaunch_handler)(NSArray<NSString*>*) = nil;
+NSString* (^g_localizer)(NSString*) = nil;
 // What AppController holds in Chrome: without it Chrome quits once no
 // browser window is left, and OpenArch's pages live in hidden ones.
 ScopedKeepAlive* g_keep_alive = nullptr;
@@ -33,6 +34,10 @@ ScopedKeepAlive* g_keep_alive = nullptr;
 }  // namespace
 
 namespace openarch {
+
+NSString* Localized(NSString* key) {
+  return g_localizer ? g_localizer(key) : key;
+}
 
 std::string ToStdString(NSString* string) {
   return string ? base::SysNSStringToUTF8(string) : std::string();
@@ -234,6 +239,14 @@ std::vector<std::string> EngineArguments(int argc, const char** argv) {
 
 + (void)setRelaunchHandler:(void (^)(NSArray<NSString*>*))handler {
   g_relaunch_handler = [handler copy];
+}
+
++ (NSString* (^)(NSString*))localizer {
+  return g_localizer;
+}
+
++ (void)setLocalizer:(NSString* (^)(NSString*))localizer {
+  g_localizer = [localizer copy];
 }
 
 @end

@@ -137,6 +137,15 @@ void ApplyPreference(Profile* profile, NSString* name, id value) {
   return profile;
 }
 
++ (OACProfile*)profileForChromeProfile:(Profile*)profile {
+  for (OACProfile* candidate in g_profiles.allValues) {
+    if (candidate->_profile == profile) {
+      return candidate;
+    }
+  }
+  return nil;
+}
+
 + (OACProfile*)makePrivateProfile {
   return [[OACProfile alloc]
       initWithDirectoryName:@""
